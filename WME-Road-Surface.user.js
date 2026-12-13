@@ -1,0 +1,2487 @@
+// ==UserScript==
+// @name         WME Road Surface
+// @name:fr      WME Road Surface
+// @name:de      WME Road Surface
+// @name:es      WME Road Surface
+// @name:it      WME Road Surface
+// @name:pt-BR   WME Road Surface
+// @name:pt      WME Road Surface
+// @name:he      WME Road Surface
+// @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNOSAyaDZsNyAyMEgyeiIgZmlsbD0iIzNhM2Y0NyIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik05LjI1IDIuN2g1LjVsMi4xIDUuNkg3LjE1eiIgZmlsbD0iI2Q0NzUwZiIvPjxwYXRoIGQ9Ik03LjE1IDguM2g5LjdsMS43NSA0LjlINS40eiIgZmlsbD0iIzlhYTNhYiIvPjxwYXRoIGQ9Ik02LjYgMTAuN2gxMC44TTEyIDguM3YyLjRNOS42IDEwLjd2Mi41TTE0LjQgMTAuN3YyLjUiIHN0cm9rZT0iIzZiNzM3YiIgc3Ryb2tlLXdpZHRoPSIuOCIvPjxwYXRoIGQ9Ik0xMC42IDQuNmguMDFNMTMgNS44aC4wMU0xMS42IDYuOWguMDEiIHN0cm9rZT0iIzdhM2QwNSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMiAxNXYyLjZNMTIgMTkuNnYxLjYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==
+// @namespace    https://github.com/DrSlump34
+// @version      0.02.09
+// @description  Shows road surface and road condition (Project Manta) on the map, counts them in the visible area and flags inconsistencies. Read only: it never edits the map. At startup it reads on GitHub its minimum version and its per-country rules; a withdrawn or modified copy does not start. It checks GreasyFork for updates once a day. Nothing about you or the map is sent.
+// @description:fr Montre le revêtement et l'état des routes (Project Manta) sur la carte, les compte dans la zone affichée et signale les incohérences. Lecture seule : il ne modifie jamais la carte. Au démarrage, il lit sur GitHub sa version minimale et ses règles par pays ; une version retirée ou modifiée ne démarre pas. Il cherche une mise à jour sur GreasyFork une fois par jour. Rien sur vous ni sur la carte n'est envoyé.
+// @description:de Zeigt Fahrbahnbelag und Straßenzustand (Project Manta) auf der Karte, zählt sie im sichtbaren Bereich und meldet Widersprüche. Nur lesend: ändert die Karte nie. Beim Start liest es auf GitHub seine Mindestversion und seine Länderregeln; eine zurückgezogene oder veränderte Kopie startet nicht. Einmal täglich sucht es auf GreasyFork nach Updates. Es wird nichts über Sie oder die Karte gesendet.
+// @description:es Muestra el firme y el estado de las vías (Project Manta) en el mapa, los cuenta en la zona visible y señala las incoherencias. Solo lectura: nunca modifica el mapa. Al iniciarse, lee en GitHub su versión mínima y sus reglas por país; una versión retirada o modificada no se inicia. Busca actualizaciones en GreasyFork una vez al día. No se envía nada sobre usted ni sobre el mapa.
+// @description:it Mostra il fondo stradale e lo stato delle strade (Project Manta) sulla mappa, li conta nell'area visibile e segnala le incoerenze. Sola lettura: non modifica mai la mappa. All'avvio legge su GitHub la sua versione minima e le regole per paese; una versione ritirata o modificata non si avvia. Cerca aggiornamenti su GreasyFork una volta al giorno. Non viene inviato nulla su di te né sulla mappa.
+// @description:pt-BR Mostra o tipo de pavimento e a condição das vias (Project Manta) no mapa, conta-os na área visível e aponta as incoerências. Somente leitura: nunca altera o mapa. Ao iniciar, lê no GitHub sua versão mínima e suas regras por país; uma versão retirada ou modificada não inicia. Procura atualizações no GreasyFork uma vez por dia. Nada sobre você ou o mapa é enviado.
+// @description:pt Mostra o pavimento e o estado das estradas (Project Manta) no mapa, conta-os na área visível e assinala as incoerências. Só leitura: nunca altera o mapa. Ao arrancar, lê no GitHub a sua versão mínima e as suas regras por país; uma versão retirada ou modificada não arranca. Procura atualizações no GreasyFork uma vez por dia. Nada sobre si ou sobre o mapa é enviado.
+// @description:he מציג את סוג פני הכביש ואת מצב הדרך (Project Manta) על המפה, סופר אותם באזור המוצג ומסמן חוסר עקביות. קריאה בלבד: לעולם אינו משנה את המפה. בהפעלה הוא קורא ב-GitHub את הגרסה המינימלית שלו ואת הכללים לפי מדינה; גרסה שהוסרה או שונתה לא תופעל. הוא מחפש עדכונים ב-GreasyFork פעם ביום. שום מידע עליך או על המפה אינו נשלח.
+// @author       DrSlump34
+// @copyright    DrSlump34 2026
+// @license      MIT
+// @homepageURL  https://github.com/DrSlump34/WME-Road-Surface
+// @supportURL   https://github.com/DrSlump34/WME-Road-Surface/issues
+// @match        https://www.waze.com/*/editor*
+// @match        https://www.waze.com/editor*
+// @match        https://beta.waze.com/*/editor*
+// @match        https://beta.waze.com/editor*
+// @exclude      https://www.waze.com/*user/*editor/*
+// @exclude      https://www.waze.com/discuss/*
+// @exclude      https://www.waze.com/editor/sdk/*
+// @exclude      https://beta.waze.com/*user/*editor/*
+// @exclude      https://beta.waze.com/editor/sdk/*
+// @grant        GM_xmlhttpRequest
+// @grant        unsafeWindow
+// @connect      update.greasyfork.org
+// @connect      raw.githubusercontent.com
+// @run-at       document-idle
+// ==/UserScript==
+
+/*  Project Manta (2026) remplace la case « Non bitumée » par deux attributs de segment : le revêtement
+ *  (11 valeurs) et l'état (Bon / Mauvais). WME les affiche segment par segment ; ce script les montre
+ *  d'un coup sur la carte, les compte dans la zone affichée et repère ce qui ne tient pas debout.
+ *
+ *  LECTURE SEULE. Le SDK de WME ne donne encore ni le revêtement ni l'état (mesuré en bêta v2.385,
+ *  13/12/2026) : ils sont lus dans le modèle interne de WME, et UNIQUEMENT dans « l'adaptateur »
+ *  ci-dessous. Tout le reste passe par le SDK. Le jour où le SDK les donnera, seul l'adaptateur change.
+ *  Si l'adaptateur ne trouve pas les attributs, le script le dit et se met en sommeil : il n'affiche
+ *  jamais rien de faux.
+ */
+
+(function _wmeIntegre() {
+    'use strict';
+
+    const SCRIPT_ID = 'wme-road-surface';
+    const SCRIPT_NAME = 'WME Road Surface';
+    const VERSION = (typeof GM_info !== 'undefined' && GM_info.script && GM_info.script.version) || 'dev';
+    const OPTS_KEY = 'wrs.opts';
+    const CALQUE = 'wrs-revetement';
+    const COUCHE_ID = 'wrs-couche';
+    const FICHE_ID = 'wrs-fiche';
+    const URL_GH = 'https://github.com/DrSlump34/WME-Road-Surface';
+    const URL_REGLES = 'https://raw.githubusercontent.com/DrSlump34/WME-Road-Surface/master/regles.json';
+
+    const pw = (typeof unsafeWindow !== 'undefined') ? unsafeWindow : window;
+
+    // L'icône du script (@icon, onglet, en-tête, fiche, bouton de carte), dessinée à la main d'après le visuel de ChatGPT
+    // (ICON.png) pour rester lisible à 16-18 px : une route en perspective, trois revêtements — gravier, pavés, bitume
+    // et son tiret. Bord blanc : le thème sombre mangerait la route sombre. Planche : icone/planche.html.
+    const icone = h => '<svg xmlns="http://www.w3.org/2000/svg" width="' + h + '" height="' + h + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+        '<path d="M9 2h6l7 20H2z" fill="#3a3f47" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/><path d="M9.25 2.7h5.5l2.1 5.6H7.15z" fill="#d4750f"/><path d="M7.15 8.3h9.7l1.75 4.9H5.4z" fill="#9aa3ab"/><path d="M6.6 10.7h10.8M12 8.3v2.4M9.6 10.7v2.5M14.4 10.7v2.5" stroke="#6b737b" stroke-width=".8"/><path d="M10.6 4.6h.01M13 5.8h.01M11.6 6.9h.01" stroke="#7a3d05" stroke-width="1.2" stroke-linecap="round"/><path d="M12 15v2.6M12 19.6v1.6" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>';
+
+    let sdk = null;
+    const log = m => console.log('[WRS] ' + m);
+    const dejaDit = new Set();
+    const logUneFois = (cle, m) => { if (!dejaDit.has(cle)) { dejaDit.add(cle); log(m); } };
+
+    // =====================================================================
+    //  I18N — détection sur la locale de WME, repli sur l'anglais
+    // =====================================================================
+    // Les NOMS des revêtements et des états ne sont pas ici : ils sont lus dans WME (I18n), pour que
+    // l'éditeur retrouve exactement les mots de son panneau de segment. Repli anglais : NOMS_REPLI.
+
+    const DICO = {
+        en: {
+            sbHint: 'Shows road surface and road condition (Project Manta) on the map, and flags inconsistencies.',
+            secCalque: 'Layer',
+            lblCalque: 'Show the layer',
+            lblFiche: 'Card for the selected segments',
+            modeRev: 'Surface',
+            modeEtat: 'Condition',
+            modeDeux: 'Both',
+            modeInhab: 'Unusual',
+            modeHint: '“Unusual” hides the default case ({P1} + {E1}).',
+            secZone: 'Visible area',
+            famPaved: 'Paved',
+            famUnpaved: 'Unpaved',
+            famEtat: 'Condition',
+            zoneVide: 'No segment loaded here (zoom in).',
+            btnCsv: 'Copy the table',
+            csvOk: 'Copied.',
+            csvKo: 'Copy refused by the browser.',
+            secCtl: 'Checks',
+            ctlTerre: 'Off-road segment paved or in good condition',
+            ctlRapide: 'Freeway, major highway or ramp unpaved',
+            ctlDrapeau: 'Surface and “Unpaved” flag disagree',
+            ctlMauvais: 'Poor condition on a freeway or major highway',
+            ctlCourt: (m) => 'Surface changes on a short stretch (under ' + m + ' m)',
+            ctlTip: 'Click: show the first one',
+            btnSuivant: 'Show next',
+            ctlAucun: 'Nothing to check in this area.',
+            secAide: 'Help',
+            hCommentT: 'How does it work?',
+            hCommentB: '<p>The script reads the surface and the condition of every segment loaded on screen, colors them on a layer of its own and counts them.</p><p>Modes: <b>Surface</b> colors every surface, <b>Condition</b> marks only Poor roads (red dashes), <b>Both</b> combines them, <b>Unusual</b> hides {P1} + {E1}, the default case.</p><p>The checks list segments that are probably wrong. Click a line, or <b>Show next</b>: the segment is selected and centered, and the card on the map tells you why.</p><p>Routing today: an unpaved surface is treated like the old “Unpaved” box; the condition has no effect yet.</p>',
+            hReglesT: 'Rules for your country',
+            hReglesB: (p) => '<p>Country: <b>' + p + '</b>. Road types and thresholds of the checks follow this country’s rules, published with the script. They can change without a new version.</p>',
+            lnkDiscuss: 'Discussion',
+            foot: 'The script never edits the map.',
+            sommeilAbsent: 'This WME does not provide road surface yet (Project Manta). The script waits and shows nothing.',
+            sommeilIllisible: 'Road surface cannot be read in this WME version. The script is asleep and shows nothing rather than something false.',
+            ficheTitre: 'Road Surface',
+            ficheRev: 'Surface',
+            ficheEtat: 'Condition',
+            ficheEffetNb: 'Routing today: like the old “Unpaved” box. The condition has no effect yet.',
+            ficheEffetAucun: 'Routing today: no effect. The condition has no effect yet.',
+            ficheMulti: (n) => n + ' segments selected',
+            ficheCtl: (i, n) => 'Check ' + i + ' of ' + n,
+            ficheFermer: 'Close',
+            ficheSuivant: 'Next',
+            majBtn: (v) => 'Version ' + v + ' is available.',
+            majInstall: 'Install',
+            lblNonLus: 'Not read (surface unknown)',
+            lblSansEtat: 'Condition not set',
+            ficheNonLu: 'The surface of this segment cannot be read.',
+            ficheType: 'Type',
+            ficheBoucle: 'Last one reached: back to the first.',
+            csvVide: 'Nothing to copy in this area.',
+            reglesPropres: 'These values are specific to this country.',
+            reglesDefaut: 'No specific rules for this country: these are the default values.',
+            reglesInjoignable: 'The country rules could not be loaded: these are the default values.',
+            reglesValeurs: (a, b, c, m) => 'Unpaved check: ' + a + '. Poor condition check: ' + b + '. Off-road check: ' + c + '. Short section: under ' + m + ' m.',
+            calqueNom: 'Road surface (WRS)',
+            tipCalque: 'Shows or hides the colored layer. Same as its box in the map Layers menu.',
+            tipFiche: 'Shows a small card on the map when segments are selected: surface, condition, routing effect, and why a check flags it.',
+            tipModeRev: 'Colors every segment by its surface; the condition is not shown.',
+            tipModeEtat: 'Marks only segments in Poor condition (red dashes); surfaces are not colored.',
+            tipModeDeux: 'Colors every surface and adds red dashes on Poor segments.',
+            tipModeInhab: 'Like “Both”, but hides {P1} + {E1}, the default case: only what stands out remains.',
+            tipCsv: 'Copies the table of the visible area (surface, condition, segments, meters), one value per column when pasted into a spreadsheet.',
+            tipSuivant: 'Selects and centers the next flagged segment, all checks together.',
+            tipCtlTerre: 'Off-road segments are converted to {S8} + {E2} by Project Manta. A paved one, or one in Good condition, was probably changed by mistake.',
+            tipCtlRapide: 'Freeways, major highways and ramps are almost always paved. The road types concerned depend on your country’s rules.',
+            tipCtlDrapeau: 'WME keeps the old “Unpaved” flag in step with the surface. If they disagree, one of them is wrong.',
+            tipCtlMauvais: 'A freeway or major highway in Poor condition is rare: check that it is real (works, damaged section).',
+            tipCtlCourt: (m) => 'A short segment whose surface differs from both neighbours of the same street. Cutting a road for a few meters of surface is rarely useful: under ' + m + ' m it is probably a slip.',
+            hCouleursT: 'The colors',
+            hCouleursB: 'Each surface has its own color, on a white edge so that it reads on the satellite view too. Paved surfaces are in cool colors (greys, blues, violets), unpaved ones in warm colors (orange, ochre, brown, olive). Poor condition: red dashes edged with white. Paved and unpaved stay distinct for the three common color blindnesses; within one family two surfaces may look alike: the name (card, table) is what counts.',
+            hCtlT: 'The checks, one by one',
+            hFicheT: 'The card on the map',
+            hFicheB: '<p>The side panel closes as soon as you select something on the map: the card takes over. It shows the surface and the condition of the selected segment, with the same words as WME, and what this changes for routing today.</p><p>With several segments selected, it gives the breakdown. When you go through the checks, it tells why the segment is flagged and offers <b>Next</b>.</p><p>Close it with <b>×</b>: it comes back at the next selection.</p>',
+            hLimitesT: 'What the script does not do',
+            hLimitesB: '<p><b>It never edits the map.</b> To change a surface, use the segment panel of WME.</p><p>The WME SDK does not provide surface and condition yet: the script reads them in WME itself, in one single place, and goes to sleep if WME changes. In a WME without Project Manta it waits and shows nothing.</p><p>It only sees the segments WME has loaded: zoom in to see more. The kilometers count the whole length of every segment touching the screen, or passing very close to it.</p>',
+        },
+        fr: {
+            sbHint: 'Montre le revêtement et l’état des routes (Project Manta) sur la carte, et repère les incohérences.',
+            secCalque: 'Calque',
+            lblCalque: 'Afficher le calque',
+            lblFiche: 'Fiche des segments sélectionnés',
+            modeRev: 'Revêtement',
+            modeEtat: 'État',
+            modeDeux: 'Les deux',
+            modeInhab: 'L’inhabituel',
+            modeHint: '« L’inhabituel » masque le cas par défaut ({P1} + {E1}).',
+            secZone: 'Zone affichée',
+            famPaved: 'Bitumés',
+            famUnpaved: 'Non bitumés',
+            famEtat: 'État',
+            zoneVide: 'Aucun segment chargé ici (zoomez).',
+            btnCsv: 'Copier le tableau',
+            csvOk: 'Copié.',
+            csvKo: 'Copie refusée par le navigateur.',
+            secCtl: 'Contrôles',
+            ctlTerre: 'Chemin de terre bitumé ou en bon état',
+            ctlRapide: 'Autoroute, voie rapide ou bretelle non bitumée',
+            ctlDrapeau: 'Revêtement et case « Non bitumée » en désaccord',
+            ctlMauvais: 'Mauvais état sur autoroute ou voie rapide',
+            ctlCourt: (m) => 'Revêtement changé sur un tronçon court (moins de ' + m + ' m)',
+            ctlTip: 'Clic : voir le premier',
+            btnSuivant: 'Voir le suivant',
+            ctlAucun: 'Rien à vérifier dans cette zone.',
+            secAide: 'Aide',
+            hCommentT: 'Comment ça marche ?',
+            hCommentB: '<p>Le script lit le revêtement et l’état de chaque segment chargé à l’écran, les colore sur un calque à lui et les compte.</p><p>Modes : <b>Revêtement</b> colore tous les revêtements, <b>État</b> ne marque que les routes en Mauvais état (tirets rouges), <b>Les deux</b> combine, <b>L’inhabituel</b> masque {P1} + {E1}, le cas par défaut.</p><p>Les contrôles listent les segments probablement faux. Cliquez une ligne, ou <b>Voir le suivant</b> : le segment est sélectionné et centré, et la fiche sur la carte dit pourquoi.</p><p>Routage aujourd’hui : un revêtement non bitumé compte comme l’ancienne case « Non bitumée » ; l’état n’a pas encore d’effet.</p>',
+            hReglesT: 'Règles de votre pays',
+            hReglesB: (p) => '<p>Pays : <b>' + p + '</b>. Les types de route et les seuils des contrôles suivent les règles de ce pays, publiées avec le script. Elles peuvent changer sans nouvelle version.</p>',
+            lnkDiscuss: 'Discussion',
+            foot: 'Le script ne modifie jamais la carte.',
+            sommeilAbsent: 'Ce WME ne fournit pas encore le revêtement (Project Manta). Le script attend et n’affiche rien.',
+            sommeilIllisible: 'Le revêtement est illisible dans cette version de WME. Le script se met en sommeil plutôt que d’afficher quelque chose de faux.',
+            ficheTitre: 'Road Surface',
+            ficheRev: 'Revêtement',
+            ficheEtat: 'État',
+            ficheEffetNb: 'Routage aujourd’hui : comme l’ancienne case « Non bitumée ». L’état n’a pas encore d’effet.',
+            ficheEffetAucun: 'Routage aujourd’hui : aucun effet. L’état n’a pas encore d’effet.',
+            ficheMulti: (n) => n + ' segments sélectionnés',
+            ficheCtl: (i, n) => 'Contrôle ' + i + ' sur ' + n,
+            ficheFermer: 'Fermer',
+            ficheSuivant: 'Suivant',
+            majBtn: (v) => 'La version ' + v + ' est disponible.',
+            majInstall: 'Installer',
+            lblNonLus: 'Non lus (revêtement inconnu)',
+            lblSansEtat: 'État non renseigné',
+            ficheNonLu: 'Le revêtement de ce segment est illisible.',
+            ficheType: 'Type',
+            ficheBoucle: 'Dernier atteint : reprise au premier.',
+            csvVide: 'Rien à copier dans cette zone.',
+            reglesPropres: 'Ces valeurs sont propres à ce pays.',
+            reglesDefaut: 'Pas de règle propre à ce pays : ce sont les valeurs par défaut.',
+            reglesInjoignable: 'Les règles des pays n’ont pas pu être chargées : ce sont les valeurs par défaut.',
+            reglesValeurs: (a, b, c, m) => 'Contrôle « non bitumé » : ' + a + '. Contrôle « mauvais état » : ' + b + '. Contrôle « chemin de terre » : ' + c + '. Tronçon court : moins de ' + m + ' m.',
+            calqueNom: 'Revêtement (WRS)',
+            tipCalque: 'Affiche ou masque le calque coloré. Même effet que sa case dans le menu « Calques » de la carte.',
+            tipFiche: 'Affiche une petite fiche sur la carte quand des segments sont sélectionnés : revêtement, état, effet sur le routage, et pourquoi un contrôle le signale.',
+            tipModeRev: 'Colore chaque segment selon son revêtement ; l’état n’est pas montré.',
+            tipModeEtat: 'Ne marque que les segments en Mauvais état (tirets rouges) ; les revêtements ne sont pas colorés.',
+            tipModeDeux: 'Colore tous les revêtements et ajoute des tirets rouges sur les segments en Mauvais état.',
+            tipModeInhab: 'Comme « Les deux », mais masque {P1} + {E1}, le cas par défaut : il ne reste que ce qui sort de l’ordinaire.',
+            tipCsv: 'Copie le tableau de la zone affichée (revêtement, état, segments, mètres) : collé dans un tableur, chaque valeur tombe dans sa colonne.',
+            tipSuivant: 'Sélectionne et centre le prochain segment signalé, tous contrôles confondus.',
+            tipCtlTerre: 'Project Manta convertit les Chemins de terre en {S8} + {E2}. Un chemin de terre bitumé, ou en bon état, a sans doute été modifié par erreur.',
+            tipCtlRapide: 'Autoroutes, voies rapides et bretelles sont presque toujours bitumées. Les types de route concernés dépendent des règles de votre pays.',
+            tipCtlDrapeau: 'WME garde l’ancienne case « Non bitumée » accordée au revêtement. S’ils se contredisent, l’un des deux est faux.',
+            tipCtlMauvais: 'Une autoroute ou une voie rapide en Mauvais état est rare : vérifiez que c’est réel (travaux, tronçon dégradé).',
+            tipCtlCourt: (m) => 'Un segment court dont le revêtement diffère de ses deux voisins de la même rue. Couper une voie pour quelques mètres de revêtement sert rarement : sous ' + m + ' m, c’est sans doute une erreur.',
+            hCouleursT: 'Les couleurs',
+            hCouleursB: 'Chaque revêtement a sa couleur, sur un liseré blanc pour rester lisible sur le satellite. Les bitumés sont en couleurs froides (gris, bleus, violets), les non bitumés en couleurs chaudes (orange, ocre, brun, olive). Mauvais état : tirets rouges bordés de blanc. Bitumés et non bitumés restent distincts pour les trois daltonismes courants ; à l’intérieur d’une famille, deux revêtements peuvent se ressembler : le nom (fiche, tableau) fait foi.',
+            hCtlT: 'Les contrôles, un par un',
+            hFicheT: 'La fiche sur la carte',
+            hFicheB: '<p>Le panneau latéral se ferme dès qu’on sélectionne quelque chose sur la carte : la fiche prend le relais. Elle montre le revêtement et l’état du segment sélectionné, avec les mots de WME, et ce que cela change pour le routage aujourd’hui.</p><p>Avec plusieurs segments sélectionnés, elle donne la répartition. Pendant le parcours des contrôles, elle dit pourquoi le segment est signalé et propose <b>Suivant</b>.</p><p>Fermez-la avec <b>×</b> : elle revient à la sélection suivante.</p>',
+            hLimitesT: 'Ce que le script ne fait pas',
+            hLimitesB: '<p><b>Il ne modifie jamais la carte.</b> Pour changer un revêtement, passez par le panneau du segment de WME.</p><p>Le SDK de WME ne fournit pas encore le revêtement ni l’état : le script les lit dans WME même, à un seul endroit, et se met en sommeil si WME change. Dans un WME sans Project Manta, il attend et n’affiche rien.</p><p>Il ne voit que les segments chargés par WME : zoomez pour en voir plus. Les kilomètres comptent la longueur entière de chaque segment qui touche l’écran ou passe tout près.</p>',
+        },
+        de: {
+            sbHint: 'Zeigt Fahrbahnbelag und Straßenzustand (Project Manta) auf der Karte und findet Widersprüche.',
+            secCalque: 'Ebene',
+            lblCalque: 'Ebene anzeigen',
+            lblFiche: 'Karte der ausgewählten Segmente',
+            modeRev: 'Belag',
+            modeEtat: 'Zustand',
+            modeDeux: 'Beides',
+            modeInhab: 'Auffälliges',
+            modeHint: '„Auffälliges“ blendet den Normalfall ({P1} + {E1}) aus.',
+            secZone: 'Sichtbarer Bereich',
+            famPaved: 'Befestigt',
+            famUnpaved: 'Unbefestigt',
+            famEtat: 'Zustand',
+            zoneVide: 'Hier ist kein Segment geladen (hineinzoomen).',
+            btnCsv: 'Tabelle kopieren',
+            csvOk: 'Kopiert.',
+            csvKo: 'Kopieren vom Browser abgelehnt.',
+            secCtl: 'Prüfungen',
+            ctlTerre: 'Feldweg befestigt oder in gutem Zustand',
+            ctlRapide: 'Autobahn, Schnellstraße oder Rampe unbefestigt',
+            ctlDrapeau: 'Belag und Kästchen „Unbefestigt“ widersprechen sich',
+            ctlMauvais: 'Schlechter Zustand auf Autobahn oder Schnellstraße',
+            ctlCourt: (m) => 'Belagwechsel auf kurzem Abschnitt (unter ' + m + ' m)',
+            ctlTip: 'Klick: das erste anzeigen',
+            btnSuivant: 'Nächstes zeigen',
+            ctlAucun: 'In diesem Bereich gibt es nichts zu prüfen.',
+            secAide: 'Hilfe',
+            hCommentT: 'Wie funktioniert es?',
+            hCommentB: '<p>Das Skript liest Belag und Zustand jedes geladenen Segments, färbt sie auf einer eigenen Ebene ein und zählt sie.</p><p>Modi: <b>Belag</b> färbt jeden Belag, <b>Zustand</b> markiert nur schlechte Straßen (rote Striche), <b>Beides</b> kombiniert, <b>Auffälliges</b> blendet {P1} + {E1} aus, den Normalfall.</p><p>Die Prüfungen listen vermutlich falsche Segmente. Klicken Sie eine Zeile oder <b>Nächstes zeigen</b>: das Segment wird ausgewählt und zentriert, die Karte nennt den Grund.</p><p>Routing heute: ein unbefestigter Belag zählt wie das alte Kästchen „Unbefestigt“; der Zustand wirkt noch nicht.</p>',
+            hReglesT: 'Regeln Ihres Landes',
+            hReglesB: (p) => '<p>Land: <b>' + p + '</b>. Straßentypen und Schwellen der Prüfungen folgen den Regeln dieses Landes, die mit dem Skript veröffentlicht werden. Sie können sich ohne neue Version ändern.</p>',
+            lnkDiscuss: 'Diskussion',
+            foot: 'Das Skript ändert die Karte nie.',
+            sommeilAbsent: 'Dieses WME liefert den Belag noch nicht (Project Manta). Das Skript wartet und zeigt nichts an.',
+            sommeilIllisible: 'Der Belag ist in dieser WME-Version nicht lesbar. Das Skript ruht, statt etwas Falsches anzuzeigen.',
+            ficheTitre: 'Road Surface',
+            ficheRev: 'Belag',
+            ficheEtat: 'Zustand',
+            ficheEffetNb: 'Routing heute: wie das alte Kästchen „Unbefestigt“. Der Zustand wirkt noch nicht.',
+            ficheEffetAucun: 'Routing heute: keine Wirkung. Der Zustand wirkt noch nicht.',
+            ficheMulti: (n) => n + ' Segmente ausgewählt',
+            ficheCtl: (i, n) => 'Prüfung ' + i + ' von ' + n,
+            ficheFermer: 'Schließen',
+            ficheSuivant: 'Weiter',
+            majBtn: (v) => 'Version ' + v + ' ist verfügbar.',
+            majInstall: 'Installieren',
+            lblNonLus: 'Nicht gelesen (Belag unbekannt)',
+            lblSansEtat: 'Zustand nicht angegeben',
+            ficheNonLu: 'Der Belag dieses Segments ist nicht lesbar.',
+            ficheType: 'Typ',
+            ficheBoucle: 'Letztes erreicht: zurück zum ersten.',
+            csvVide: 'Nichts zu kopieren in diesem Bereich.',
+            reglesPropres: 'Diese Werte gelten eigens für dieses Land.',
+            reglesDefaut: 'Keine eigenen Regeln für dieses Land: es gelten die Standardwerte.',
+            reglesInjoignable: 'Die Länderregeln konnten nicht geladen werden: es gelten die Standardwerte.',
+            reglesValeurs: (a, b, c, m) => 'Prüfung „unbefestigt“: ' + a + '. Prüfung „schlechter Zustand“: ' + b + '. Prüfung „Feldweg“: ' + c + '. Kurzer Abschnitt: unter ' + m + ' m.',
+            calqueNom: 'Fahrbahnbelag (WRS)',
+            tipCalque: 'Blendet die farbige Ebene ein oder aus. Gleiche Wirkung wie ihr Kästchen im Menü „Ebenen“ der Karte.',
+            tipFiche: 'Zeigt bei ausgewählten Segmenten eine kleine Karte auf der Karte: Belag, Zustand, Wirkung auf das Routing und warum eine Prüfung sie meldet.',
+            tipModeRev: 'Färbt jedes Segment nach seinem Belag; der Zustand wird nicht gezeigt.',
+            tipModeEtat: 'Markiert nur Segmente in schlechtem Zustand (rote Striche); Beläge werden nicht gefärbt.',
+            tipModeDeux: 'Färbt alle Beläge und fügt rote Striche auf schlechten Segmenten hinzu.',
+            tipModeInhab: 'Wie „Beides“, blendet aber {P1} + {E1} aus, den Normalfall: es bleibt nur, was auffällt.',
+            tipCsv: 'Kopiert die Tabelle des sichtbaren Bereichs (Belag, Zustand, Segmente, Meter); in eine Tabellenkalkulation eingefügt, landet jeder Wert in seiner Spalte.',
+            tipSuivant: 'Wählt das nächste gemeldete Segment aus und zentriert es, alle Prüfungen zusammen.',
+            tipCtlTerre: 'Project Manta wandelt Feldwege in {S8} + {E2} um. Ein befestigter Feldweg oder einer in gutem Zustand wurde wohl versehentlich geändert.',
+            tipCtlRapide: 'Autobahnen, Schnellstraßen und Rampen sind fast immer befestigt. Die betroffenen Straßentypen hängen von den Regeln Ihres Landes ab.',
+            tipCtlDrapeau: 'WME hält das alte Kästchen „Unbefestigt“ im Einklang mit dem Belag. Widersprechen sie sich, ist eines davon falsch.',
+            tipCtlMauvais: 'Eine Autobahn oder Schnellstraße in schlechtem Zustand ist selten: prüfen Sie, ob es stimmt (Baustelle, beschädigter Abschnitt).',
+            tipCtlCourt: (m) => 'Ein kurzes Segment, dessen Belag sich von beiden Nachbarn derselben Straße unterscheidet. Eine Straße für wenige Meter Belag zu teilen, bringt selten etwas: unter ' + m + ' m ist es wohl ein Versehen.',
+            hCouleursT: 'Die Farben',
+            hCouleursB: 'Jeder Belag hat seine Farbe, auf einem weißen Rand, damit er auch auf dem Satellitenbild lesbar bleibt. Befestigte Beläge in kühlen Farben (Grau, Blau, Violett), unbefestigte in warmen Farben (Orange, Ocker, Braun, Oliv). Schlechter Zustand: rote, weiß umrandete Striche. Befestigt und unbefestigt bleiben bei den drei häufigen Farbsehschwächen unterscheidbar; innerhalb einer Familie können sich zwei Beläge ähneln: der Name (kleine Karte, Tabelle) zählt.',
+            hCtlT: 'Die Prüfungen im Einzelnen',
+            hFicheT: 'Die Karte auf der Karte',
+            hFicheB: '<p>Der Seitenbereich schließt sich, sobald Sie etwas auf der Karte auswählen: die kleine Karte übernimmt. Sie zeigt Belag und Zustand des ausgewählten Segments mit den Worten von WME und was das heute für das Routing ändert.</p><p>Bei mehreren Segmenten zeigt sie die Verteilung. Beim Durchgehen der Prüfungen nennt sie den Grund und bietet <b>Weiter</b> an.</p><p>Mit <b>×</b> schließen: sie kommt bei der nächsten Auswahl wieder.</p>',
+            hLimitesT: 'Was das Skript nicht tut',
+            hLimitesB: '<p><b>Es ändert die Karte nie.</b> Um einen Belag zu ändern, nutzen Sie den Segmentbereich von WME.</p><p>Das WME-SDK liefert Belag und Zustand noch nicht: das Skript liest sie in WME selbst, an einer einzigen Stelle, und ruht, falls sich WME ändert. In einem WME ohne Project Manta wartet es und zeigt nichts.</p><p>Es sieht nur die von WME geladenen Segmente: hineinzoomen, um mehr zu sehen. Die Kilometer zählen die ganze Länge jedes Segments, das den Bildschirm berührt oder sehr nah daran vorbeiführt.</p>',
+        },
+        es: {
+            sbHint: 'Muestra el firme y el estado de las vías (Project Manta) en el mapa y detecta incoherencias.',
+            secCalque: 'Capa',
+            lblCalque: 'Mostrar la capa',
+            lblFiche: 'Ficha de los segmentos seleccionados',
+            modeRev: 'Firme',
+            modeEtat: 'Estado',
+            modeDeux: 'Ambos',
+            modeInhab: 'Lo inusual',
+            modeHint: '«Lo inusual» oculta el caso por defecto ({P1} + {E1}).',
+            secZone: 'Zona visible',
+            famPaved: 'Pavimentados',
+            famUnpaved: 'Sin pavimentar',
+            famEtat: 'Estado',
+            zoneVide: 'No hay segmentos cargados aquí (acerque el zoom).',
+            btnCsv: 'Copiar la tabla',
+            csvOk: 'Copiado.',
+            csvKo: 'El navegador ha rechazado la copia.',
+            secCtl: 'Controles',
+            ctlTerre: 'Camino de tierra pavimentado o en buen estado',
+            ctlRapide: 'Autopista, autovía o ramal sin pavimentar',
+            ctlDrapeau: 'Firme y casilla «Sin pavimentar» en desacuerdo',
+            ctlMauvais: 'Mal estado en autopista o autovía',
+            ctlCourt: (m) => 'Cambio de firme en un tramo corto (menos de ' + m + ' m)',
+            ctlTip: 'Clic: ver el primero',
+            btnSuivant: 'Ver el siguiente',
+            ctlAucun: 'Nada que revisar en esta zona.',
+            secAide: 'Ayuda',
+            hCommentT: '¿Cómo funciona?',
+            hCommentB: '<p>El script lee el firme y el estado de cada segmento cargado en pantalla, los colorea en una capa propia y los cuenta.</p><p>Modos: <b>Firme</b> colorea todos los firmes, <b>Estado</b> solo marca las vías en mal estado (trazos rojos), <b>Ambos</b> combina, <b>Lo inusual</b> oculta {P1} + {E1}, el caso por defecto.</p><p>Los controles listan segmentos probablemente erróneos. Haga clic en una línea o en <b>Ver el siguiente</b>: el segmento se selecciona y se centra, y la ficha del mapa explica por qué.</p><p>Enrutamiento hoy: un firme sin pavimentar cuenta como la antigua casilla «Sin pavimentar»; el estado aún no tiene efecto.</p>',
+            hReglesT: 'Reglas de su país',
+            hReglesB: (p) => '<p>País: <b>' + p + '</b>. Los tipos de vía y los umbrales de los controles siguen las reglas de este país, publicadas con el script. Pueden cambiar sin nueva versión.</p>',
+            lnkDiscuss: 'Debate',
+            foot: 'El script nunca modifica el mapa.',
+            sommeilAbsent: 'Este WME aún no proporciona el firme (Project Manta). El script espera y no muestra nada.',
+            sommeilIllisible: 'El firme no se puede leer en esta versión de WME. El script se suspende en lugar de mostrar algo falso.',
+            ficheTitre: 'Road Surface',
+            ficheRev: 'Firme',
+            ficheEtat: 'Estado',
+            ficheEffetNb: 'Enrutamiento hoy: como la antigua casilla «Sin pavimentar». El estado aún no tiene efecto.',
+            ficheEffetAucun: 'Enrutamiento hoy: sin efecto. El estado aún no tiene efecto.',
+            ficheMulti: (n) => n + ' segmentos seleccionados',
+            ficheCtl: (i, n) => 'Control ' + i + ' de ' + n,
+            ficheFermer: 'Cerrar',
+            ficheSuivant: 'Siguiente',
+            majBtn: (v) => 'La versión ' + v + ' está disponible.',
+            majInstall: 'Instalar',
+            lblNonLus: 'No leídos (firme desconocido)',
+            lblSansEtat: 'Estado sin indicar',
+            ficheNonLu: 'El firme de este segmento no se puede leer.',
+            ficheType: 'Tipo',
+            ficheBoucle: 'Último alcanzado: se vuelve al primero.',
+            csvVide: 'Nada que copiar en esta zona.',
+            reglesPropres: 'Estos valores son propios de este país.',
+            reglesDefaut: 'No hay reglas propias de este país: son los valores por defecto.',
+            reglesInjoignable: 'No se pudieron cargar las reglas de los países: son los valores por defecto.',
+            reglesValeurs: (a, b, c, m) => 'Control «sin pavimentar»: ' + a + '. Control «mal estado»: ' + b + '. Control «camino de tierra»: ' + c + '. Tramo corto: menos de ' + m + ' m.',
+            calqueNom: 'Firme (WRS)',
+            tipCalque: 'Muestra u oculta la capa de colores. Mismo efecto que su casilla en el menú «Capas» del mapa.',
+            tipFiche: 'Muestra una pequeña ficha en el mapa cuando hay segmentos seleccionados: firme, estado, efecto en el enrutamiento y por qué un control lo señala.',
+            tipModeRev: 'Colorea cada segmento según su firme; el estado no se muestra.',
+            tipModeEtat: 'Solo marca los segmentos en mal estado (trazos rojos); los firmes no se colorean.',
+            tipModeDeux: 'Colorea todos los firmes y añade trazos rojos en los segmentos en mal estado.',
+            tipModeInhab: 'Como «Ambos», pero oculta {P1} + {E1}, el caso por defecto: solo queda lo que se sale de lo normal.',
+            tipCsv: 'Copia la tabla de la zona visible (firme, estado, segmentos, metros); al pegarla en una hoja de cálculo, cada valor cae en su columna.',
+            tipSuivant: 'Selecciona y centra el siguiente segmento señalado, todos los controles juntos.',
+            tipCtlTerre: 'Project Manta convierte los caminos de tierra en {S8} + {E2}. Uno pavimentado, o en buen estado, probablemente se cambió por error.',
+            tipCtlRapide: 'Autopistas, autovías y ramales casi siempre están pavimentados. Los tipos de vía afectados dependen de las reglas de su país.',
+            tipCtlDrapeau: 'WME mantiene la antigua casilla «Sin pavimentar» acorde con el firme. Si se contradicen, uno de los dos está mal.',
+            tipCtlMauvais: 'Una autopista o autovía en mal estado es rara: compruebe que es real (obras, tramo deteriorado).',
+            tipCtlCourt: (m) => 'Un segmento corto cuyo firme difiere de sus dos vecinos de la misma calle. Cortar una vía por unos metros de firme rara vez sirve: por debajo de ' + m + ' m, probablemente es un error.',
+            hCouleursT: 'Los colores',
+            hCouleursB: 'Cada firme tiene su color, sobre un borde blanco para que se lea también en la vista satélite. Los pavimentados van en colores fríos (grises, azules, violetas), los no pavimentados en colores cálidos (naranja, ocre, marrón, oliva). Mal estado: trazos rojos bordeados de blanco. Pavimentados y no pavimentados siguen siendo distintos para los tres daltonismos comunes; dentro de una familia, dos firmes pueden parecerse: el nombre (ficha, tabla) es lo que cuenta.',
+            hCtlT: 'Los controles, uno por uno',
+            hFicheT: 'La ficha en el mapa',
+            hFicheB: '<p>El panel lateral se cierra en cuanto se selecciona algo en el mapa: la ficha toma el relevo. Muestra el firme y el estado del segmento seleccionado, con las palabras de WME, y lo que eso cambia hoy en el enrutamiento.</p><p>Con varios segmentos seleccionados, da el reparto. Al recorrer los controles, dice por qué se señala el segmento y ofrece <b>Siguiente</b>.</p><p>Ciérrela con <b>×</b>: vuelve en la siguiente selección.</p>',
+            hLimitesT: 'Lo que el script no hace',
+            hLimitesB: '<p><b>Nunca modifica el mapa.</b> Para cambiar un firme, use el panel del segmento de WME.</p><p>El SDK de WME aún no proporciona el firme ni el estado: el script los lee en el propio WME, en un único lugar, y se suspende si WME cambia. En un WME sin Project Manta, espera y no muestra nada.</p><p>Solo ve los segmentos cargados por WME: acerque el zoom para ver más. Los kilómetros cuentan la longitud entera de cada segmento que toca la pantalla o pasa muy cerca.</p>',
+        },
+        it: {
+            sbHint: 'Mostra il fondo stradale e lo stato delle strade (Project Manta) sulla mappa e trova le incoerenze.',
+            secCalque: 'Livello',
+            lblCalque: 'Mostra il livello',
+            lblFiche: 'Scheda dei segmenti selezionati',
+            modeRev: 'Fondo',
+            modeEtat: 'Stato',
+            modeDeux: 'Entrambi',
+            modeInhab: 'L’insolito',
+            modeHint: '«L’insolito» nasconde il caso predefinito ({P1} + {E1}).',
+            secZone: 'Area visibile',
+            famPaved: 'Asfaltati',
+            famUnpaved: 'Non asfaltati',
+            famEtat: 'Stato',
+            zoneVide: 'Nessun segmento caricato qui (aumenta lo zoom).',
+            btnCsv: 'Copia la tabella',
+            csvOk: 'Copiato.',
+            csvKo: 'Copia rifiutata dal browser.',
+            secCtl: 'Controlli',
+            ctlTerre: 'Strada sterrata asfaltata o in buono stato',
+            ctlRapide: 'Autostrada, superstrada o rampa non asfaltata',
+            ctlDrapeau: 'Fondo e casella «Non asfaltata» in disaccordo',
+            ctlMauvais: 'Cattivo stato su autostrada o superstrada',
+            ctlCourt: (m) => 'Cambio di fondo su un tratto breve (meno di ' + m + ' m)',
+            ctlTip: 'Clic: vedi il primo',
+            btnSuivant: 'Vedi il successivo',
+            ctlAucun: 'Niente da controllare in quest’area.',
+            secAide: 'Aiuto',
+            hCommentT: 'Come funziona?',
+            hCommentB: '<p>Lo script legge il fondo e lo stato di ogni segmento caricato sullo schermo, li colora su un livello proprio e li conta.</p><p>Modalità: <b>Fondo</b> colora tutti i fondi, <b>Stato</b> segna solo le strade in cattivo stato (trattini rossi), <b>Entrambi</b> combina, <b>L’insolito</b> nasconde {P1} + {E1}, il caso predefinito.</p><p>I controlli elencano segmenti probabilmente errati. Clicca una riga o <b>Vedi il successivo</b>: il segmento viene selezionato e centrato, e la scheda sulla mappa spiega perché.</p><p>Instradamento oggi: un fondo non asfaltato conta come la vecchia casella «Non asfaltata»; lo stato non ha ancora effetto.</p>',
+            hReglesT: 'Regole del tuo paese',
+            hReglesB: (p) => '<p>Paese: <b>' + p + '</b>. I tipi di strada e le soglie dei controlli seguono le regole di questo paese, pubblicate con lo script. Possono cambiare senza nuova versione.</p>',
+            lnkDiscuss: 'Discussione',
+            foot: 'Lo script non modifica mai la mappa.',
+            sommeilAbsent: 'Questo WME non fornisce ancora il fondo stradale (Project Manta). Lo script attende e non mostra nulla.',
+            sommeilIllisible: 'Il fondo stradale non è leggibile in questa versione di WME. Lo script si sospende invece di mostrare qualcosa di falso.',
+            ficheTitre: 'Road Surface',
+            ficheRev: 'Fondo',
+            ficheEtat: 'Stato',
+            ficheEffetNb: 'Instradamento oggi: come la vecchia casella «Non asfaltata». Lo stato non ha ancora effetto.',
+            ficheEffetAucun: 'Instradamento oggi: nessun effetto. Lo stato non ha ancora effetto.',
+            ficheMulti: (n) => n + ' segmenti selezionati',
+            ficheCtl: (i, n) => 'Controllo ' + i + ' di ' + n,
+            ficheFermer: 'Chiudi',
+            ficheSuivant: 'Successivo',
+            majBtn: (v) => 'La versione ' + v + ' è disponibile.',
+            majInstall: 'Installa',
+            lblNonLus: 'Non letti (fondo sconosciuto)',
+            lblSansEtat: 'Stato non indicato',
+            ficheNonLu: 'Il fondo di questo segmento non è leggibile.',
+            ficheType: 'Tipo',
+            ficheBoucle: 'Ultimo raggiunto: si riparte dal primo.',
+            csvVide: 'Niente da copiare in quest’area.',
+            reglesPropres: 'Questi valori sono propri di questo paese.',
+            reglesDefaut: 'Nessuna regola propria per questo paese: sono i valori predefiniti.',
+            reglesInjoignable: 'Non è stato possibile caricare le regole dei paesi: sono i valori predefiniti.',
+            reglesValeurs: (a, b, c, m) => 'Controllo «non asfaltato»: ' + a + '. Controllo «cattivo stato»: ' + b + '. Controllo «strada sterrata»: ' + c + '. Tratto corto: sotto ' + m + ' m.',
+            calqueNom: 'Fondo stradale (WRS)',
+            tipCalque: 'Mostra o nasconde il livello colorato. Stesso effetto della sua casella nel menu «Livelli» della mappa.',
+            tipFiche: 'Mostra una piccola scheda sulla mappa quando ci sono segmenti selezionati: fondo, stato, effetto sull’instradamento e perché un controllo lo segnala.',
+            tipModeRev: 'Colora ogni segmento secondo il fondo; lo stato non è mostrato.',
+            tipModeEtat: 'Segna solo i segmenti in cattivo stato (trattini rossi); i fondi non sono colorati.',
+            tipModeDeux: 'Colora tutti i fondi e aggiunge trattini rossi sui segmenti in cattivo stato.',
+            tipModeInhab: 'Come «Entrambi», ma nasconde {P1} + {E1}, il caso predefinito: resta solo ciò che si nota.',
+            tipCsv: 'Copia la tabella dell’area visibile (fondo, stato, segmenti, metri); incollata in un foglio di calcolo, ogni valore va nella sua colonna.',
+            tipSuivant: 'Seleziona e centra il prossimo segmento segnalato, tutti i controlli insieme.',
+            tipCtlTerre: 'Project Manta converte le strade sterrate in {S8} + {E2}. Una asfaltata, o in buono stato, è stata probabilmente cambiata per errore.',
+            tipCtlRapide: 'Autostrade, superstrade e rampe sono quasi sempre asfaltate. I tipi di strada interessati dipendono dalle regole del tuo paese.',
+            tipCtlDrapeau: 'WME tiene la vecchia casella «Non asfaltata» in accordo con il fondo. Se si contraddicono, uno dei due è sbagliato.',
+            tipCtlMauvais: 'Un’autostrada o superstrada in cattivo stato è rara: verifica che sia reale (lavori, tratto dissestato).',
+            tipCtlCourt: (m) => 'Un segmento corto il cui fondo differisce dai due vicini della stessa via. Tagliare una strada per pochi metri di fondo serve di rado: sotto ' + m + ' m, è probabilmente un errore.',
+            hCouleursT: 'I colori',
+            hCouleursB: 'Ogni fondo ha il suo colore, su un bordo bianco per restare leggibile anche sul satellite. Gli asfaltati in colori freddi (grigi, blu, viola), i non asfaltati in colori caldi (arancio, ocra, marrone, oliva). Cattivo stato: trattini rossi bordati di bianco. Asfaltati e non asfaltati restano distinti per i tre daltonismi più comuni; all’interno di una famiglia due fondi possono somigliarsi: fa fede il nome (scheda, tabella).',
+            hCtlT: 'I controlli, uno per uno',
+            hFicheT: 'La scheda sulla mappa',
+            hFicheB: '<p>Il pannello laterale si chiude appena si seleziona qualcosa sulla mappa: la scheda prende il suo posto. Mostra il fondo e lo stato del segmento selezionato, con le parole di WME, e cosa cambia oggi per l’instradamento.</p><p>Con più segmenti selezionati, dà la ripartizione. Durante il giro dei controlli, dice perché il segmento è segnalato e propone <b>Successivo</b>.</p><p>Chiudila con <b>×</b>: torna alla selezione seguente.</p>',
+            hLimitesT: 'Cosa lo script non fa',
+            hLimitesB: '<p><b>Non modifica mai la mappa.</b> Per cambiare un fondo, usa il pannello del segmento di WME.</p><p>L’SDK di WME non fornisce ancora fondo e stato: lo script li legge in WME stesso, in un solo punto, e si sospende se WME cambia. In un WME senza Project Manta attende e non mostra nulla.</p><p>Vede solo i segmenti caricati da WME: aumenta lo zoom per vederne di più. I chilometri contano l’intera lunghezza di ogni segmento che tocca lo schermo o vi passa molto vicino.</p>',
+        },
+        'pt-BR': {
+            sbHint: 'Mostra o tipo de pavimento e a condição das vias (Project Manta) no mapa e aponta incoerências.',
+            secCalque: 'Camada',
+            lblCalque: 'Mostrar a camada',
+            lblFiche: 'Ficha dos segmentos selecionados',
+            modeRev: 'Pavimento',
+            modeEtat: 'Condição',
+            modeDeux: 'Ambos',
+            modeInhab: 'O incomum',
+            modeHint: '“O incomum” oculta o caso padrão ({P1} + {E1}).',
+            secZone: 'Área visível',
+            famPaved: 'Pavimentados',
+            famUnpaved: 'Não pavimentados',
+            famEtat: 'Condição',
+            zoneVide: 'Nenhum segmento carregado aqui (aproxime o zoom).',
+            btnCsv: 'Copiar a tabela',
+            csvOk: 'Copiado.',
+            csvKo: 'Cópia recusada pelo navegador.',
+            secCtl: 'Verificações',
+            ctlTerre: 'Estrada de terra pavimentada ou em boa condição',
+            ctlRapide: 'Rodovia expressa, rodovia principal ou acesso não pavimentado',
+            ctlDrapeau: 'Pavimento e caixa “Não pavimentada” em desacordo',
+            ctlMauvais: 'Condição ruim em rodovia expressa ou principal',
+            ctlCourt: (m) => 'Troca de pavimento num trecho curto (menos de ' + m + ' m)',
+            ctlTip: 'Clique: ver o primeiro',
+            btnSuivant: 'Ver o próximo',
+            ctlAucun: 'Nada a verificar nesta área.',
+            secAide: 'Ajuda',
+            hCommentT: 'Como funciona?',
+            hCommentB: '<p>O script lê o pavimento e a condição de cada segmento carregado na tela, colore-os numa camada própria e conta-os.</p><p>Modos: <b>Pavimento</b> colore todos os pavimentos, <b>Condição</b> marca só as vias em condição ruim (traços vermelhos), <b>Ambos</b> combina, <b>O incomum</b> oculta {P1} + {E1}, o caso padrão.</p><p>As verificações listam segmentos provavelmente errados. Clique numa linha ou em <b>Ver o próximo</b>: o segmento é selecionado e centralizado, e a ficha no mapa diz por quê.</p><p>Roteamento hoje: um pavimento não pavimentado conta como a antiga caixa “Não pavimentada”; a condição ainda não tem efeito.</p>',
+            hReglesT: 'Regras do seu país',
+            hReglesB: (p) => '<p>País: <b>' + p + '</b>. Os tipos de via e os limites das verificações seguem as regras deste país, publicadas com o script. Podem mudar sem nova versão.</p>',
+            lnkDiscuss: 'Discussão',
+            foot: 'O script nunca altera o mapa.',
+            sommeilAbsent: 'Este WME ainda não fornece o pavimento (Project Manta). O script aguarda e não mostra nada.',
+            sommeilIllisible: 'O pavimento não pode ser lido nesta versão do WME. O script fica em espera em vez de mostrar algo falso.',
+            ficheTitre: 'Road Surface',
+            ficheRev: 'Pavimento',
+            ficheEtat: 'Condição',
+            ficheEffetNb: 'Roteamento hoje: como a antiga caixa “Não pavimentada”. A condição ainda não tem efeito.',
+            ficheEffetAucun: 'Roteamento hoje: nenhum efeito. A condição ainda não tem efeito.',
+            ficheMulti: (n) => n + ' segmentos selecionados',
+            ficheCtl: (i, n) => 'Verificação ' + i + ' de ' + n,
+            ficheFermer: 'Fechar',
+            ficheSuivant: 'Próximo',
+            majBtn: (v) => 'A versão ' + v + ' está disponível.',
+            majInstall: 'Instalar',
+            lblNonLus: 'Não lidos (pavimento desconhecido)',
+            lblSansEtat: 'Condição não informada',
+            ficheNonLu: 'O pavimento deste segmento não pode ser lido.',
+            ficheType: 'Tipo',
+            ficheBoucle: 'Último alcançado: de volta ao primeiro.',
+            csvVide: 'Nada para copiar nesta área.',
+            reglesPropres: 'Estes valores são próprios deste país.',
+            reglesDefaut: 'Não há regras próprias deste país: são os valores padrão.',
+            reglesInjoignable: 'Não foi possível carregar as regras dos países: são os valores padrão.',
+            reglesValeurs: (a, b, c, m) => 'Verificação “não pavimentado”: ' + a + '. Verificação “condição ruim”: ' + b + '. Verificação “estrada de terra”: ' + c + '. Trecho curto: menos de ' + m + ' m.',
+            calqueNom: 'Pavimento (WRS)',
+            tipCalque: 'Mostra ou oculta a camada colorida. Mesmo efeito da caixa dela no menu “Camadas” do mapa.',
+            tipFiche: 'Mostra uma pequena ficha no mapa quando há segmentos selecionados: pavimento, condição, efeito no roteamento e por que uma verificação o aponta.',
+            tipModeRev: 'Colore cada segmento conforme o pavimento; a condição não é mostrada.',
+            tipModeEtat: 'Marca só os segmentos em condição ruim (traços vermelhos); os pavimentos não são coloridos.',
+            tipModeDeux: 'Colore todos os pavimentos e acrescenta traços vermelhos nos segmentos em condição ruim.',
+            tipModeInhab: 'Como “Ambos”, mas oculta {P1} + {E1}, o caso padrão: só fica o que chama a atenção.',
+            tipCsv: 'Copia a tabela da área visível (pavimento, condição, segmentos, metros); colada numa planilha, cada valor cai na sua coluna.',
+            tipSuivant: 'Seleciona e centraliza o próximo segmento apontado, todas as verificações juntas.',
+            tipCtlTerre: 'O Project Manta converte as estradas de terra em {S8} + {E2}. Uma pavimentada, ou em boa condição, provavelmente foi alterada por engano.',
+            tipCtlRapide: 'Rodovias expressas, rodovias principais e acessos quase sempre são pavimentados. Os tipos de via em questão dependem das regras do seu país.',
+            tipCtlDrapeau: 'O WME mantém a antiga caixa “Não pavimentada” de acordo com o pavimento. Se eles se contradizem, um dos dois está errado.',
+            tipCtlMauvais: 'Uma rodovia expressa ou principal em condição ruim é rara: verifique se é real (obras, trecho danificado).',
+            tipCtlCourt: (m) => 'Um segmento curto cujo pavimento difere dos dois vizinhos da mesma rua. Cortar uma via por poucos metros de pavimento raramente é útil: abaixo de ' + m + ' m, provavelmente é um engano.',
+            hCouleursT: 'As cores',
+            hCouleursB: 'Cada pavimento tem sua cor, sobre uma borda branca para continuar legível na vista de satélite. Os pavimentados em cores frias (cinzas, azuis, violetas), os não pavimentados em cores quentes (laranja, ocre, marrom, oliva). Condição ruim: traços vermelhos com borda branca. Pavimentados e não pavimentados continuam distintos para os três daltonismos comuns; dentro de uma família, dois pavimentos podem se parecer: vale o nome (ficha, tabela).',
+            hCtlT: 'As verificações, uma a uma',
+            hFicheT: 'A ficha no mapa',
+            hFicheB: '<p>O painel lateral fecha assim que algo é selecionado no mapa: a ficha assume. Ela mostra o pavimento e a condição do segmento selecionado, com as palavras do WME, e o que isso muda hoje no roteamento.</p><p>Com vários segmentos selecionados, dá a distribuição. Ao percorrer as verificações, diz por que o segmento foi apontado e oferece <b>Próximo</b>.</p><p>Feche-a com <b>×</b>: ela volta na próxima seleção.</p>',
+            hLimitesT: 'O que o script não faz',
+            hLimitesB: '<p><b>Ele nunca altera o mapa.</b> Para mudar um pavimento, use o painel do segmento do WME.</p><p>O SDK do WME ainda não fornece pavimento e condição: o script os lê no próprio WME, num único lugar, e fica em espera se o WME mudar. Num WME sem Project Manta, ele aguarda e não mostra nada.</p><p>Ele só vê os segmentos carregados pelo WME: aproxime o zoom para ver mais. Os quilômetros contam o comprimento inteiro de cada segmento que toca a tela ou passa bem perto dela.</p>',
+        },
+        'pt-PT': {
+            sbHint: 'Mostra o pavimento e o estado das estradas (Project Manta) no mapa e assinala incoerências.',
+            secCalque: 'Camada',
+            lblCalque: 'Mostrar a camada',
+            lblFiche: 'Ficha dos segmentos selecionados',
+            modeRev: 'Pavimento',
+            modeEtat: 'Estado',
+            modeDeux: 'Ambos',
+            modeInhab: 'O invulgar',
+            modeHint: '«O invulgar» oculta o caso por omissão ({P1} + {E1}).',
+            secZone: 'Área visível',
+            famPaved: 'Pavimentados',
+            famUnpaved: 'Não pavimentados',
+            famEtat: 'Estado',
+            zoneVide: 'Nenhum segmento carregado aqui (aproxime o zoom).',
+            btnCsv: 'Copiar a tabela',
+            csvOk: 'Copiado.',
+            csvKo: 'Cópia recusada pelo navegador.',
+            secCtl: 'Verificações',
+            ctlTerre: 'Caminho de terra pavimentado ou em bom estado',
+            ctlRapide: 'Autoestrada, via rápida ou ramal não pavimentado',
+            ctlDrapeau: 'Pavimento e caixa «Não pavimentada» em desacordo',
+            ctlMauvais: 'Mau estado em autoestrada ou via rápida',
+            ctlCourt: (m) => 'Mudança de pavimento num troço curto (menos de ' + m + ' m)',
+            ctlTip: 'Clique: ver o primeiro',
+            btnSuivant: 'Ver o seguinte',
+            ctlAucun: 'Nada a verificar nesta área.',
+            secAide: 'Ajuda',
+            hCommentT: 'Como funciona?',
+            hCommentB: '<p>O script lê o pavimento e o estado de cada segmento carregado no ecrã, colore-os numa camada própria e conta-os.</p><p>Modos: <b>Pavimento</b> colore todos os pavimentos, <b>Estado</b> marca só as estradas em mau estado (traços vermelhos), <b>Ambos</b> combina, <b>O invulgar</b> oculta {P1} + {E1}, o caso por omissão.</p><p>As verificações listam segmentos provavelmente errados. Clique numa linha ou em <b>Ver o seguinte</b>: o segmento é selecionado e centrado, e a ficha no mapa diz porquê.</p><p>Encaminhamento hoje: um pavimento não pavimentado conta como a antiga caixa «Não pavimentada»; o estado ainda não tem efeito.</p>',
+            hReglesT: 'Regras do seu país',
+            hReglesB: (p) => '<p>País: <b>' + p + '</b>. Os tipos de via e os limiares das verificações seguem as regras deste país, publicadas com o script. Podem mudar sem nova versão.</p>',
+            lnkDiscuss: 'Discussão',
+            foot: 'O script nunca altera o mapa.',
+            sommeilAbsent: 'Este WME ainda não fornece o pavimento (Project Manta). O script aguarda e não mostra nada.',
+            sommeilIllisible: 'O pavimento não pode ser lido nesta versão do WME. O script fica em pausa em vez de mostrar algo falso.',
+            ficheTitre: 'Road Surface',
+            ficheRev: 'Pavimento',
+            ficheEtat: 'Estado',
+            ficheEffetNb: 'Encaminhamento hoje: como a antiga caixa «Não pavimentada». O estado ainda não tem efeito.',
+            ficheEffetAucun: 'Encaminhamento hoje: nenhum efeito. O estado ainda não tem efeito.',
+            ficheMulti: (n) => n + ' segmentos selecionados',
+            ficheCtl: (i, n) => 'Verificação ' + i + ' de ' + n,
+            ficheFermer: 'Fechar',
+            ficheSuivant: 'Seguinte',
+            majBtn: (v) => 'A versão ' + v + ' está disponível.',
+            majInstall: 'Instalar',
+            lblNonLus: 'Não lidos (pavimento desconhecido)',
+            lblSansEtat: 'Estado não indicado',
+            ficheNonLu: 'O pavimento deste segmento não pode ser lido.',
+            ficheType: 'Tipo',
+            ficheBoucle: 'Último atingido: regresso ao primeiro.',
+            csvVide: 'Nada para copiar nesta área.',
+            reglesPropres: 'Estes valores são próprios deste país.',
+            reglesDefaut: 'Não há regras próprias deste país: são os valores por omissão.',
+            reglesInjoignable: 'Não foi possível carregar as regras dos países: são os valores por omissão.',
+            reglesValeurs: (a, b, c, m) => 'Verificação «não pavimentado»: ' + a + '. Verificação «mau estado»: ' + b + '. Verificação «caminho de terra»: ' + c + '. Troço curto: menos de ' + m + ' m.',
+            calqueNom: 'Pavimento (WRS)',
+            tipCalque: 'Mostra ou oculta a camada colorida. Mesmo efeito que a sua caixa no menu «Camadas» do mapa.',
+            tipFiche: 'Mostra uma pequena ficha no mapa quando há segmentos selecionados: pavimento, estado, efeito no encaminhamento e porque uma verificação o assinala.',
+            tipModeRev: 'Colore cada segmento segundo o pavimento; o estado não é mostrado.',
+            tipModeEtat: 'Marca só os segmentos em mau estado (traços vermelhos); os pavimentos não são coloridos.',
+            tipModeDeux: 'Colore todos os pavimentos e acrescenta traços vermelhos nos segmentos em mau estado.',
+            tipModeInhab: 'Como «Ambos», mas oculta {P1} + {E1}, o caso por omissão: só fica o que se destaca.',
+            tipCsv: 'Copia a tabela da área visível (pavimento, estado, segmentos, metros); colada numa folha de cálculo, cada valor fica na sua coluna.',
+            tipSuivant: 'Seleciona e centra o próximo segmento assinalado, todas as verificações juntas.',
+            tipCtlTerre: 'O Project Manta converte os caminhos de terra em {S8} + {E2}. Um pavimentado, ou em bom estado, foi provavelmente alterado por engano.',
+            tipCtlRapide: 'Autoestradas, vias rápidas e ramais são quase sempre pavimentados. Os tipos de via em causa dependem das regras do seu país.',
+            tipCtlDrapeau: 'O WME mantém a antiga caixa «Não pavimentada» de acordo com o pavimento. Se se contradizem, um dos dois está errado.',
+            tipCtlMauvais: 'Uma autoestrada ou via rápida em mau estado é rara: verifique se é real (obras, troço degradado).',
+            tipCtlCourt: (m) => 'Um segmento curto cujo pavimento difere dos dois vizinhos da mesma rua. Cortar uma via por poucos metros de pavimento raramente é útil: abaixo de ' + m + ' m, é provavelmente um engano.',
+            hCouleursT: 'As cores',
+            hCouleursB: 'Cada pavimento tem a sua cor, sobre uma orla branca para se manter legível na vista de satélite. Os pavimentados em cores frias (cinzentos, azuis, violetas), os não pavimentados em cores quentes (laranja, ocre, castanho, azeitona). Mau estado: traços vermelhos orlados de branco. Pavimentados e não pavimentados mantêm-se distintos para os três daltonismos comuns; dentro de uma família, dois pavimentos podem parecer-se: vale o nome (ficha, tabela).',
+            hCtlT: 'As verificações, uma a uma',
+            hFicheT: 'A ficha no mapa',
+            hFicheB: '<p>O painel lateral fecha-se assim que algo é selecionado no mapa: a ficha toma o lugar. Mostra o pavimento e o estado do segmento selecionado, com as palavras do WME, e o que isso muda hoje no encaminhamento.</p><p>Com vários segmentos selecionados, dá a distribuição. Ao percorrer as verificações, diz porque o segmento foi assinalado e propõe <b>Seguinte</b>.</p><p>Feche-a com <b>×</b>: volta na seleção seguinte.</p>',
+            hLimitesT: 'O que o script não faz',
+            hLimitesB: '<p><b>Nunca altera o mapa.</b> Para mudar um pavimento, use o painel do segmento do WME.</p><p>O SDK do WME ainda não fornece pavimento nem estado: o script lê-os no próprio WME, num único sítio, e fica em pausa se o WME mudar. Num WME sem Project Manta, aguarda e não mostra nada.</p><p>Só vê os segmentos carregados pelo WME: aproxime o zoom para ver mais. Os quilómetros contam o comprimento inteiro de cada segmento que toca o ecrã ou passa muito perto.</p>',
+        },
+        he: {
+            sbHint: 'מציג את סוג פני הכביש ואת מצב הדרך (Project Manta) על המפה ומאתר חוסר עקביות.',
+            secCalque: 'שכבה',
+            lblCalque: 'הצגת השכבה',
+            lblFiche: 'כרטיס המקטעים הנבחרים',
+            modeRev: 'פני כביש',
+            modeEtat: 'מצב',
+            modeDeux: 'שניהם',
+            modeInhab: 'החריג',
+            modeHint: '"החריג" מסתיר את מקרה ברירת המחדל ({P1} + {E1}).',
+            secZone: 'האזור המוצג',
+            famPaved: 'סלולים',
+            famUnpaved: 'לא סלולים',
+            famEtat: 'מצב',
+            zoneVide: 'אין כאן מקטעים טעונים (יש להתקרב).',
+            btnCsv: 'העתקת הטבלה',
+            csvOk: 'הועתק.',
+            csvKo: 'הדפדפן סירב להעתקה.',
+            secCtl: 'בדיקות',
+            ctlTerre: 'דרך עפר סלולה או במצב טוב',
+            ctlRapide: 'כביש מהיר, כביש ראשי או מחלף לא סלולים',
+            ctlDrapeau: 'פני הכביש והתיבה "לא סלול" סותרים',
+            ctlMauvais: 'מצב גרוע בכביש מהיר או ראשי',
+            ctlCourt: (m) => 'שינוי פני כביש בקטע קצר (פחות מ-' + m + ' מ\')',
+            ctlTip: 'לחיצה: הצגת הראשון',
+            btnSuivant: 'הצגת הבא',
+            ctlAucun: 'אין מה לבדוק באזור זה.',
+            secAide: 'עזרה',
+            hCommentT: 'איך זה עובד?',
+            hCommentB: '<p>הסקריפט קורא את פני הכביש ואת המצב של כל מקטע טעון במסך, צובע אותם בשכבה משלו וסופר אותם.</p><p>מצבים: <b>פני כביש</b> צובע את כל סוגי פני הכביש, <b>מצב</b> מסמן רק דרכים במצב גרוע (קווים אדומים), <b>שניהם</b> משלב, <b>החריג</b> מסתיר {P1} + {E1}, מקרה ברירת המחדל.</p><p>הבדיקות מציגות מקטעים שכנראה שגויים. לחצו על שורה או על <b>הצגת הבא</b>: המקטע נבחר וממורכז, והכרטיס על המפה מסביר למה.</p><p>ניווט היום: פני כביש לא סלולים נחשבים כמו התיבה הישנה "לא סלול"; למצב אין עדיין השפעה.</p>',
+            hReglesT: 'הכללים של המדינה שלך',
+            hReglesB: (p) => '<p>מדינה: <b><bdi>' + p + '</bdi></b>. סוגי הדרכים והספים של הבדיקות נקבעים לפי כללי המדינה, המתפרסמים עם הסקריפט. הם יכולים להשתנות ללא גרסה חדשה.</p>',
+            lnkDiscuss: 'דיון',
+            foot: 'הסקריפט לעולם אינו משנה את המפה.',
+            sommeilAbsent: 'WME זה עדיין אינו מספק את פני הכביש (Project Manta). הסקריפט ממתין ואינו מציג דבר.',
+            sommeilIllisible: 'לא ניתן לקרוא את פני הכביש בגרסה זו של WME. הסקריפט נרדם במקום להציג משהו שגוי.',
+            ficheTitre: 'Road Surface',
+            ficheRev: 'פני כביש',
+            ficheEtat: 'מצב',
+            ficheEffetNb: 'ניווט היום: כמו התיבה הישנה "לא סלול". למצב אין עדיין השפעה.',
+            ficheEffetAucun: 'ניווט היום: ללא השפעה. למצב אין עדיין השפעה.',
+            ficheMulti: (n) => n + ' מקטעים נבחרו',
+            ficheCtl: (i, n) => 'בדיקה ' + i + ' מתוך ' + n,
+            ficheFermer: 'סגירה',
+            ficheSuivant: 'הבא',
+            majBtn: (v) => 'גרסה ' + v + ' זמינה.',
+            majInstall: 'התקנה',
+            lblNonLus: 'לא נקראו (פני כביש לא ידועים)',
+            lblSansEtat: 'מצב לא צוין',
+            ficheNonLu: 'לא ניתן לקרוא את פני הכביש של מקטע זה.',
+            ficheType: 'סוג',
+            ficheBoucle: 'הגענו לאחרון: חוזרים לראשון.',
+            csvVide: 'אין מה להעתיק באזור זה.',
+            reglesPropres: 'ערכים אלה ייחודיים למדינה זו.',
+            reglesDefaut: 'אין כללים ייחודיים למדינה זו: אלה ערכי ברירת המחדל.',
+            reglesInjoignable: 'לא ניתן היה לטעון את כללי המדינות: אלה ערכי ברירת המחדל.',
+            reglesValeurs: (a, b, c, m) => 'בדיקת "לא סלול": ' + a + '. בדיקת "מצב גרוע": ' + b + '. בדיקת "דרך עפר": ' + c + '. קטע קצר: פחות מ-' + m + ' מ\'.',
+            calqueNom: 'פני כביש (WRS)',
+            tipCalque: 'מציג או מסתיר את השכבה הצבעונית. אותה השפעה כמו התיבה שלה בתפריט "שכבות" של המפה.',
+            tipFiche: 'מציג כרטיס קטן על המפה כשנבחרים מקטעים: פני כביש, מצב, השפעה על הניווט ולמה בדיקה מסמנת אותו.',
+            tipModeRev: 'צובע כל מקטע לפי פני הכביש; המצב אינו מוצג.',
+            tipModeEtat: 'מסמן רק מקטעים במצב גרוע (קווים אדומים); פני הכביש אינם נצבעים.',
+            tipModeDeux: 'צובע את כל סוגי פני הכביש ומוסיף קווים אדומים על מקטעים במצב גרוע.',
+            tipModeInhab: 'כמו "שניהם", אבל מסתיר {P1} + {E1}, מקרה ברירת המחדל: נשאר רק מה שבולט.',
+            tipCsv: 'מעתיק את טבלת האזור המוצג (פני כביש, מצב, מקטעים, מטרים); בהדבקה בגיליון אלקטרוני כל ערך נכנס לעמודה שלו.',
+            tipSuivant: 'בוחר וממרכז את המקטע המסומן הבא, כל הבדיקות יחד.',
+            tipCtlTerre: 'Project Manta ממיר דרכי עפר ל"{S8} + {E2}". דרך עפר סלולה, או במצב טוב, שונתה כנראה בטעות.',
+            tipCtlRapide: 'כבישים מהירים, כבישים ראשיים ומחלפים כמעט תמיד סלולים. סוגי הדרכים הרלוונטיים תלויים בכללי המדינה שלך.',
+            tipCtlDrapeau: 'WME שומר את התיבה הישנה "לא סלול" בהתאמה לפני הכביש. אם הם סותרים, אחד מהם שגוי.',
+            tipCtlMauvais: 'כביש מהיר או ראשי במצב גרוע הוא נדיר: בדקו שזה אמיתי (עבודות, קטע פגום).',
+            tipCtlCourt: (m) => 'מקטע קצר שפני הכביש שלו שונים משני השכנים באותו רחוב. לחתוך דרך בשביל כמה מטרים של פני כביש מועיל לעתים רחוקות: מתחת ל-' + m + ' מ\' זו כנראה טעות.',
+            hCouleursT: 'הצבעים',
+            hCouleursB: 'לכל סוג פני כביש צבע משלו, על שוליים לבנים כדי שיהיה קריא גם בתצוגת הלוויין. סלולים בצבעים קרים (אפורים, כחולים, סגולים), לא סלולים בצבעים חמים (כתום, אוקר, חום, זית). מצב גרוע: קווים אדומים עם שוליים לבנים. סלול ולא סלול נשארים נבדלים בשלושת סוגי עיוורון הצבעים הנפוצים; בתוך אותה משפחה שני סוגים עשויים להיראות דומים: השם (כרטיס, טבלה) הוא הקובע.',
+            hCtlT: 'הבדיקות, אחת אחת',
+            hFicheT: 'הכרטיס על המפה',
+            hFicheB: '<p>הלוח הצדדי נסגר ברגע שבוחרים משהו במפה: הכרטיס מחליף אותו. הוא מציג את פני הכביש ואת המצב של המקטע הנבחר, במילים של WME, ומה זה משנה היום לניווט.</p><p>כשנבחרים כמה מקטעים, הוא מציג את ההתפלגות. בזמן מעבר על הבדיקות, הוא מסביר למה המקטע מסומן ומציע <b>הבא</b>.</p><p>סגרו אותו עם <b>×</b>: הוא יחזור בבחירה הבאה.</p>',
+            hLimitesT: 'מה הסקריפט אינו עושה',
+            hLimitesB: '<p><b>הוא לעולם אינו משנה את המפה.</b> כדי לשנות פני כביש, השתמשו בלוח המקטע של WME.</p><p>ה-SDK של WME עדיין אינו מספק פני כביש ומצב: הסקריפט קורא אותם ב-WME עצמו, במקום אחד בלבד, ונרדם אם WME משתנה. ב-WME ללא Project Manta הוא ממתין ואינו מציג דבר.</p><p>הוא רואה רק מקטעים ש-WME טען: התקרבו כדי לראות יותר. הקילומטרים סופרים את האורך המלא של כל מקטע שנוגע במסך או עובר קרוב מאוד אליו.</p>',
+        },
+    };
+
+    const detectLang = async () => {
+        try {
+            let code = '';
+            try { code = (await sdk.Settings.getLocale())?.localeCode || ''; } catch (e) { }
+            const l = (code || document.documentElement.lang || navigator.language || 'en').toLowerCase();
+            if (l.startsWith('pt')) return l.includes('br') ? 'pt-BR' : 'pt-PT';
+            if (l.startsWith('he') || l.startsWith('iw')) return 'he';
+            return ['fr', 'de', 'es', 'it', 'en'].find(c => l.startsWith(c)) || 'en';
+        } catch (e) { return 'en'; }
+    };
+    let _lang = 'en';
+    const t = (key, ...args) => {
+        const v = (DICO[_lang] && DICO[_lang][key]) || DICO.en[key];
+        const r = typeof v === 'function' ? v(...args) : v !== undefined ? v : key;
+        // {P1} {S8} {E1} {E2} : les mots mêmes de WME (Bitumé, Non bitumé, Bien, Mauvais), pour ne pas dire
+        // « Bon » dans l'aide quand le tableau et le panneau de WME disent « Bien ».
+        return typeof r === 'string' && r.includes('{') ? r.replace(/\{(P1|S8|E1|E2)\}/g, (x, k) => k === 'P1' ? nomSurface(1) : k === 'S8' ? nomSurface(8) : nomEtat(k === 'E1' ? 1 : 2)) : r;
+    };
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    // =====================================================================
+    //  Revêtements et états — codes de WME (mesurés en bêta, 13/12/2026)
+    // =====================================================================
+
+    // Code ⇒ clé de traduction de WME (edit.segment.surface.<clé>). 1 à 7 : bitumés ; 8 à 11 : non bitumés
+    // (la liste [UNPAVED, GRAVEL, DIRT, SAND] est codée en dur dans WME).
+    const SURFACES = { 1: 'paved', 2: 'asphalt', 3: 'concrete', 4: 'chipseal', 5: 'brick', 6: 'sett', 7: 'cobblestone', 8: 'unpaved', 9: 'gravel', 10: 'dirt', 11: 'sand' };
+    const ETATS = { 1: 'good', 2: 'poor' };
+    const NOMS_REPLI = {
+        paved: 'Paved', asphalt: 'Asphalt', concrete: 'Concrete', chipseal: 'Chip seal', brick: 'Brick', sett: 'Sett', cobblestone: 'Cobblestone',
+        unpaved: 'Unpaved', gravel: 'Gravel', dirt: 'Dirt', sand: 'Sand', good: 'Good', poor: 'Poor',
+    };
+    const nonBitume = s => s >= 8 && s <= 11;
+    // Palette du calque, passée au banc (tools/banc-palette.js) : chaque couleur à 3:1 au moins sur le liseré blanc
+    // posé sous le trait (trait opaque), et les deux FAMILLES séparables en vision normale comme pour les trois
+    // daltonismes. À l'intérieur d'une famille, deux revêtements peuvent se confondre pour un daltonien : le nom
+    // (fiche, tableau) fait foi.
+    // Bitumés : gris, bleus, violets, vert foncé (teintes froides) ; non bitumés : orange, ocre, brun, olive.
+    // Les couleurs « parlantes » (brique rouge, sable jaune) ont été écartées : jaune pâle invisible sur le blanc,
+    // rouge brique confondu avec l'orange par les daltoniens (banc du 13/12/2026).
+    const COULEURS = {
+        1: '#5f6f76', 2: '#222634', 3: '#0a8696', 4: '#046db2', 5: '#454cc1', 6: '#351b82', 7: '#0c6e62',
+        8: '#d4750f', 9: '#a47d09', 10: '#41281b', 11: '#6c6a19',
+    };
+    const COULEUR_MAUVAIS = '#d50000';
+
+    // Les noms affichés par WME dans la langue de l'éditeur ; à défaut, l'anglais.
+    function nomWme(groupe, cle) {
+        try {
+            const tr = pw.I18n && pw.I18n.translations && pw.I18n.translations[pw.I18n.locale];
+            const v = tr && tr.edit && tr.edit.segment && tr.edit.segment[groupe] && tr.edit.segment[groupe][cle];
+            if (typeof v === 'string' && v) return v;
+        } catch (e) { }
+        return NOMS_REPLI[cle] || cle;
+    }
+    const nomSurface = s => SURFACES[s] ? nomWme('surface', SURFACES[s]) : '?';
+    const nomEtat = c => ETATS[c] ? nomWme('road_condition', ETATS[c]) : '?';
+    // Type de route : le nom de WME (segment.road_types.<code>, mesuré en bêta le 13/12/2026), sinon le code.
+    function nomType(rt) {
+        try {
+            const tr = pw.I18n && pw.I18n.translations && pw.I18n.translations[pw.I18n.locale];
+            const v = tr && tr.segment && tr.segment.road_types && tr.segment.road_types[rt];
+            if (typeof v === 'string' && v) return v;
+        } catch (e) { }
+        return '#' + rt;
+    }
+
+    // =====================================================================
+    //  L'ADAPTATEUR — le SEUL endroit qui lit le modèle interne de WME
+    // =====================================================================
+    // Rend { surface, cond } (codes numériques), ou null si l'objet n'est pas lisible.
+    // ⚠️ À remplacer par le SDK dès qu'il exposera ces deux champs.
+    const adaptateur = {
+        etat: 'inconnu',    // 'ok' | 'absent' (WME sans Manta) | 'illisible' (WME a changé)
+        // Une exception de WME ne doit jamais remonter : le segment est alors « non lu », compté comme tel.
+        // sdkSeg : le segment du SDK, essayé d'abord — le jour où le SDK exposera ces deux champs, l'adaptateur s'efface.
+        lire: (id, sdkSeg) => {
+            try {
+                if (sdkSeg && Number.isInteger(sdkSeg.surface) && SURFACES[sdkSeg.surface]) {
+                    const c = sdkSeg.roadCondition;
+                    return { surface: sdkSeg.surface, cond: Number.isInteger(c) && ETATS[c] ? c : null };
+                }
+                const W = pw.W;
+                const seg = W && W.model && W.model.segments && W.model.segments.getObjectById ? W.model.segments.getObjectById(id) : null;
+                if (!seg || !seg.attributes) return null;
+                const s = seg.attributes.surface, c = seg.attributes.roadCondition;
+                if (!Number.isInteger(s) || !SURFACES[s]) return null;
+                return { surface: s, cond: Number.isInteger(c) && ETATS[c] ? c : null };
+            } catch (e) { return null; }
+        },
+        // Le démarrage du SDK, lu ici et seulement ici quand SDK_INITIALIZED manque (anciens WME).
+        sdkPret: () => { try { const W = pw.W; return !!(W && W.userscripts && W.userscripts.state && W.userscripts.state.isReady); } catch (e) { return false; } },
+        // Diagnostic sur un échantillon des segments chargés.
+        diagnostiquer: (ids) => {
+            try { return adaptateur.diagnostiquerSansFilet(ids); } catch (e) { logUneFois('diag:' + e.message, 'diagnostic : ' + e.message); return (adaptateur.etat = 'illisible'); }
+        },
+        // segs : les segments du SDK (ou leurs seuls identifiants). Le SDK est essayé d'abord : le jour où il expose le
+        // revêtement, le script vit sans W (retiré de WME le 05/01/2027) ; sans W ni SDK lisible, il dort.
+        diagnostiquerSansFilet: (segs) => {
+            const W = pw.W;
+            const wOk = !!(W && W.model && W.model.segments && typeof W.model.segments.getObjectById === 'function');
+            if (!segs.length) return wOk ? adaptateur.etat : (adaptateur.etat = 'illisible');
+            let vus = 0, avecCle = 0, avecValeur = 0, lisibles = 0;
+            for (const x of segs.slice(0, 200)) {
+                const sdkSeg = x && typeof x === 'object' ? x : null, id = sdkSeg ? sdkSeg.id : x;
+                if (sdkSeg && Number.isInteger(sdkSeg.surface) && SURFACES[sdkSeg.surface]) { vus++; avecCle++; avecValeur++; lisibles++; continue; }
+                if (!wOk) continue;
+                const seg = W.model.segments.getObjectById(id);
+                if (!seg || !seg.attributes) continue;
+                vus++;
+                if ('surface' in seg.attributes) { avecCle++; if (seg.attributes.surface != null) avecValeur++; }
+                if (adaptateur.lire(id, sdkSeg)) lisibles++;
+            }
+            if (!vus) return wOk ? adaptateur.etat : (adaptateur.etat = 'illisible');
+            // Clé absente : WME sans Manta… sauf si ses traductions connaissent le revêtement, auquel cas l'attribut a
+            // changé de nom (illisible). Clé présente mais toujours vide : rien n'est encore saisi (absent, pas illisible).
+            let mantaConnu = false;
+            try { const tr = pw.I18n && pw.I18n.translations && pw.I18n.translations[pw.I18n.locale]; mantaConnu = !!(tr && tr.edit && tr.edit.segment && tr.edit.segment.fields && tr.edit.segment.fields.surface); } catch (e) { }
+            adaptateur.etat = !avecCle ? (mantaConnu ? 'illisible' : 'absent') : !avecValeur ? 'absent' : lisibles ? 'ok' : 'illisible';
+            return adaptateur.etat;
+        },
+    };
+
+    // =====================================================================
+    //  Règles par pays — fichier publié avec le script, défauts ci-dessous
+    // =====================================================================
+    // Types de route : 3 autoroute, 4 bretelle, 6 voie rapide (Major Highway), 8 chemin de terre (Off-road).
+    const REGLES_DEFAUT = { rapide: [3, 4, 6], mauvaisRapide: [3, 6], terre: [8], court: 50 };
+    let reglesPays = {};          // { <id du pays>: { …surcharges } }, lu sur GitHub
+    let reglesEtat = 'attente';   // 'attente' | 'ok' | 'echec' : dit à l'aide d'où viennent les valeurs affichées
+    let paysCourant = null;       // { id, name }
+    const regles = () => Object.assign({}, REGLES_DEFAUT, (paysCourant && Object.prototype.hasOwnProperty.call(reglesPays, paysCourant.id) && reglesPays[paysCourant.id]) || {});
+    const reglesPropres = () => !!(paysCourant && Object.prototype.hasOwnProperty.call(reglesPays, paysCourant.id));
+    // Le fichier vient du réseau : on ne garde que des champs connus, de la bonne forme. Le reste est ignoré.
+    function nettoyerRegles(pays) {
+        const out = {};
+        const types = v => Array.isArray(v) && v.length <= 30 && v.every(x => Number.isInteger(x) && x > 0 && x < 100);
+        for (const [id, r] of Object.entries(pays)) {
+            if (!/^\d+$/.test(id) || !r || typeof r !== 'object') continue;
+            const o = {};
+            for (const k of ['rapide', 'mauvaisRapide', 'terre']) if (types(r[k])) o[k] = r[k].slice();
+            if (Number.isFinite(r.court) && r.court >= 5 && r.court <= 500) o.court = r.court;
+            if (Object.keys(o).length) out[id] = o;
+        }
+        return out;
+    }
+    function lireReglesPays() {
+        if (typeof GM_xmlhttpRequest !== 'function') return;
+        try {
+            GM_xmlhttpRequest({
+                method: 'GET', url: URL_REGLES + '?t=' + Date.now(), timeout: 8000,
+                onload: r => {
+                    if (r.status !== 200) { reglesEtat = 'echec'; rendreOnglet(); return; }
+                    try {
+                        const j = JSON.parse(r.responseText);
+                        if (j && j.pays && typeof j.pays === 'object') { reglesPays = nettoyerRegles(j.pays); reglesEtat = 'ok'; planifier(); }
+                        else { reglesEtat = 'echec'; rendreOnglet(); }
+                    } catch (e) { reglesEtat = 'echec'; rendreOnglet(); logUneFois('regles', 'règles illisibles : ' + e.message); }
+                },
+                onerror: () => { reglesEtat = 'echec'; rendreOnglet(); }, ontimeout: () => { reglesEtat = 'echec'; rendreOnglet(); },
+            });
+        } catch (e) { reglesEtat = 'echec'; }
+    }
+
+    // =====================================================================
+    //  Options
+    // =====================================================================
+    const CONTROLES = ['terre', 'rapide', 'drapeau', 'mauvais', 'court'];
+    const NOM_CTL = { terre: 'ctlTerre', rapide: 'ctlRapide', drapeau: 'ctlDrapeau', mauvais: 'ctlMauvais', court: 'ctlCourt' };
+    const TIP_CTL = { terre: 'tipCtlTerre', rapide: 'tipCtlRapide', drapeau: 'tipCtlDrapeau', mauvais: 'tipCtlMauvais', court: 'tipCtlCourt' };
+    const OPTS_DEFAUT = { calque: true, fiche: true, mode: 'inhab' };
+    let opts = Object.assign({}, OPTS_DEFAUT);
+    function lireOpts() {
+        try {
+            const o = JSON.parse(localStorage.getItem(OPTS_KEY) || '{}') || {};
+            return {
+                calque: typeof o.calque === 'boolean' ? o.calque : OPTS_DEFAUT.calque,
+                fiche: typeof o.fiche === 'boolean' ? o.fiche : OPTS_DEFAUT.fiche,
+                mode: ['rev', 'etat', 'deux', 'inhab'].includes(o.mode) ? o.mode : OPTS_DEFAUT.mode,
+            };
+        } catch (e) { return Object.assign({}, OPTS_DEFAUT); }
+    }
+    function ecrireOpts() { try { localStorage.setItem(OPTS_KEY, JSON.stringify(opts)); } catch (e) { } }
+
+    // =====================================================================
+    //  Analyse de la zone affichée
+    // =====================================================================
+
+    // Le résultat de la dernière analyse : tout l'affichage en découle.
+    let analyse = { etat: 'inconnu', stats: null, alertes: {}, parId: new Map() };
+
+    const dansEmprise = (geom, e) => {
+        const c = geom && geom.coordinates;
+        if (!c || !c.length) return false;
+        let w = Infinity, s = Infinity, ea = -Infinity, n = -Infinity;
+        for (const [x, y] of c) { if (x < w) w = x; if (x > ea) ea = x; if (y < s) s = y; if (y > n) n = y; }
+        return !(ea < e[0] || w > e[2] || n < e[1] || s > e[3]);
+    };
+
+    // Pur : prend les segments (forme du SDK + revêtement lu), rend statistiques et alertes.
+    // Séparé de WME pour être éprouvé hors du navigateur (tools/banc-analyse.js).
+    function analyser(segs, r) {
+        const stats = { surf: {}, cond: { 1: { n: 0, m: 0 }, 2: { n: 0, m: 0 } }, sansEtat: { n: 0, m: 0 }, nonLus: { n: 0, m: 0 }, n: 0, m: 0, combi: {} };
+        for (const k of Object.keys(SURFACES)) stats.surf[k] = { n: 0, m: 0 };
+        const alertes = {};
+        for (const k of CONTROLES) alertes[k] = [];
+        const parNoeud = new Map();
+        const ajouter = (nd, s) => { if (nd == null) return; if (!parNoeud.has(nd)) parNoeud.set(nd, []); parNoeud.get(nd).push(s); };
+        for (const s of segs) { ajouter(s.fromNodeId, s); ajouter(s.toNodeId, s); }
+        for (const s of segs) {
+            if (!s.visible) continue;
+            const L = Number(s.length) || 0;
+            stats.n++; stats.m += L;
+            stats.surf[s.surface].n++; stats.surf[s.surface].m += L;
+            if (s.cond) { stats.cond[s.cond].n++; stats.cond[s.cond].m += L; } else { stats.sansEtat.n++; stats.sansEtat.m += L; }
+            const ck = s.surface + '-' + (s.cond || 0);
+            if (!stats.combi[ck]) stats.combi[ck] = { surface: s.surface, cond: s.cond, n: 0, m: 0 };
+            stats.combi[ck].n++; stats.combi[ck].m += L;
+            const nb = nonBitume(s.surface);
+            if (r.terre.includes(s.roadType) && (!nb || s.cond === 1)) alertes.terre.push(s.id);
+            if (r.rapide.includes(s.roadType) && nb) alertes.rapide.push(s.id);
+            if (typeof s.unpaved === 'boolean' && s.unpaved !== nb) alertes.drapeau.push(s.id);
+            if (r.mauvaisRapide.includes(s.roadType) && s.cond === 2) alertes.mauvais.push(s.id);
+            // Tronçon court : les deux voisins de MÊME rue (un à chaque bout) s'accordent entre eux, pas avec lui.
+            // Rue sans nom : WME donne le même identifiant à toutes les voies sans nom d'une commune (329 segments au
+            // Tampon, mesuré le 13/12/2026) : ce n'est pas « la même rue », le contrôle s'abstient. Il s'abstient aussi
+            // quand un bout touche plusieurs segments de la rue : le voisin n'est pas désigné sans ambiguïté.
+            if (L > 0 && L < r.court && s.primaryStreetId != null && !s.rueVide) {
+                const voisin = nd => { const v = (parNoeud.get(nd) || []).filter(o => o !== s && o.primaryStreetId === s.primaryStreetId); return v.length === 1 ? v[0] : null; };
+                const a = voisin(s.fromNodeId), b = voisin(s.toNodeId);
+                if (a && b && a.surface === b.surface && a.surface !== s.surface) alertes.court.push(s.id);
+            }
+        }
+        return { stats, alertes };
+    }
+
+    let planif = null;
+    function planifier(ms) {
+        clearTimeout(planif);
+        planif = setTimeout(() => { analyserZone().catch(e => logUneFois('analyse', 'analyse : ' + e.message)); }, ms == null ? 250 : ms);
+    }
+
+    let generation = 0;
+    const ruesVides = new Map();    // id de rue ⇒ true si sans nom (ou illisible : on s'abstient)
+    async function rueVide(id) {
+        if (ruesVides.has(id)) return ruesVides.get(id);
+        let v = true;
+        try { const r = await sdk.DataModel.Streets.getById({ streetId: id }); v = !r || !r.name; } catch (e) { v = true; }
+        ruesVides.set(id, v);
+        return v;
+    }
+    // Une analyse qui échoue n'affiche JAMAIS l'ancienne : elle vide le calque et met le script en sommeil.
+    async function poserEchec() {
+        analyse = { etat: 'illisible', stats: null, alertes: {}, parId: new Map() };
+        await dessinerCalque();
+        rendreOnglet();
+        await rendreFiche();
+    }
+    async function analyserZone() {
+        const g = ++generation;
+        let tous, emprise;
+        try {
+            tous = await sdk.DataModel.Segments.getAll();
+            emprise = await sdk.Map.getMapExtent();
+        } catch (e) {
+            if (g !== generation) return;
+            logUneFois('sdk:' + e.message, 'lecture de la zone : ' + e.message);
+            return poserEchec();
+        }
+        if (g !== generation) return;   // une analyse plus récente est partie
+        try { const p = await sdk.DataModel.Countries.getTopCountry(); if (p && p.id != null) paysCourant = { id: p.id, name: p.name || String(p.id) }; } catch (e) { }
+        if (g !== generation) return;
+        try {
+            const etat = adaptateur.diagnostiquer(tous);
+            const segs = [];
+            const parId = new Map();
+            const nonLus = { n: 0, m: 0 };
+            const r = regles();
+            if (etat === 'ok') {
+                for (const s of tous) {
+                    const visible = dansEmprise(s.geometry, emprise);
+                    const v = adaptateur.lire(s.id, s);
+                    if (!v) { if (visible) { nonLus.n++; nonLus.m += Number(s.length) || 0; } continue; }
+                    const fa = s.flagAttributes;
+                    const o = {
+                        id: s.id, roadType: s.roadType, length: s.length, fromNodeId: s.fromNodeId, toNodeId: s.toNodeId,
+                        primaryStreetId: s.primaryStreetId, geometry: s.geometry,
+                        // Clé absente ⇒ inconnu (pas « faux ») : le contrôle « drapeau » ne juge que ce qu'il voit.
+                        unpaved: fa && typeof fa.unpaved === 'boolean' ? fa.unpaved : undefined,
+                        surface: v.surface, cond: v.cond, visible, rueVide: false,
+                    };
+                    segs.push(o); parId.set(o.id, o);
+                }
+                // Le nom de rue n'est demandé que pour les segments courts : ce sont les seuls que « court » examine.
+                for (const o of segs) if (o.visible && o.primaryStreetId != null && (Number(o.length) || 0) < r.court) o.rueVide = await rueVide(o.primaryStreetId);
+                if (g !== generation) return;
+            }
+            const res = analyser(segs, r);
+            res.stats.nonLus = nonLus;
+            analyse = { etat, stats: res.stats, alertes: res.alertes, parId };
+        } catch (e) {
+            if (g !== generation) return;
+            logUneFois('analyse:' + e.message, 'analyse : ' + e.message);
+            return poserEchec();
+        }
+        await dessinerCalque();
+        rendreOnglet();
+        await rendreFiche();
+    }
+
+    // =====================================================================
+    //  Le calque
+    // =====================================================================
+
+    // Que montrer d'un segment selon le mode : couleur du revêtement (ou rien), tirets « Mauvais » (ou non).
+    function aspect(s, mode) {
+        const habituel = s.surface === 1 && s.cond !== 2;
+        const couleur = mode === 'etat' ? null : (mode === 'inhab' && habituel) ? null : COULEURS[s.surface];
+        const tirets = mode !== 'rev' && s.cond === 2;
+        return { couleur, tirets };
+    }
+
+    async function poserCalque() {
+        await sdk.Map.addLayer({
+            layerName: CALQUE,
+            styleContext: {
+                coul: ctx => ctx.feature.properties.c,
+                ep: ctx => ctx.feature.properties.w,
+                tiret: ctx => ctx.feature.properties.d,
+            },
+            styleRules: [{ style: { strokeColor: '${coul}', strokeWidth: '${ep}', strokeDashstyle: '${tiret}', strokeOpacity: 1, strokeLinecap: 'round', pointerEvents: 'none' } }],
+        });
+        try { await sdk.Map.setLayerVisibility({ layerName: CALQUE, visibility: !!opts.calque }); } catch (e) { logUneFois('vis', 'visibilité du calque : ' + e.message); }
+        try {
+            await sdk.LayerSwitcher.addLayerCheckbox({ name: t('calqueNom') });
+            await sdk.LayerSwitcher.setLayerCheckboxChecked({ name: t('calqueNom'), isChecked: !!opts.calque });
+            sdk.Events.on({
+                eventName: 'wme-layer-checkbox-toggled', eventHandler: async () => {
+                    try {
+                        const coche = await sdk.LayerSwitcher.isLayerCheckboxChecked({ name: t('calqueNom') });
+                        if (coche !== opts.calque) basculerCalque(coche);
+                    } catch (e) { }
+                },
+            });
+        } catch (e) { logUneFois('case', 'case du gestionnaire de calques : ' + e.message); }
+    }
+
+    async function basculerCalque(v) {
+        opts.calque = !!v; ecrireOpts();
+        try { await sdk.Map.setLayerVisibility({ layerName: CALQUE, visibility: opts.calque }); } catch (e) { }
+        await dessinerCalque();
+        try { await sdk.LayerSwitcher.setLayerCheckboxChecked({ name: t('calqueNom'), isChecked: opts.calque }); } catch (e) { }
+        const cb = document.getElementById('wrs-opt-calque');
+        if (cb) cb.checked = opts.calque;
+        majFab();
+    }
+
+    // Les dessins passent l'un après l'autre : deux dessins mêlés ajouteraient les entités deux fois.
+    let dessin = Promise.resolve();
+    function dessinerCalque() {
+        dessin = dessin.then(dessinerMaintenant).catch(e => logUneFois('dessin:' + e.message, 'calque : ' + e.message));
+        return dessin;
+    }
+    // Dessin INCRÉMENTAL : seuls les segments qui apparaissent, disparaissent ou changent d'aspect (ou de tracé)
+    // sont retirés et ajoutés. Tout redessiner à chaque déplacement coûtait ~1 s de gel en mode « Les deux »
+    // (Saint-Denis, zoom 15, 2 540 segments colorés : trois tâches de ~350 ms par déplacement, mesuré le 13/12/2026).
+    const dessines = new Map();   // id de segment ⇒ { cle, fids }
+    const traitsDe = (s, a) => {
+        const f = [];
+        // Liseré blanc sous la couleur : le trait reste lisible sur le satellite comme sur le fond clair.
+        if (a.couleur) {
+            f.push({ type: 'Feature', id: 'wrs-l-' + s.id, geometry: s.geometry, properties: { c: '#ffffff', w: 11, d: 'solid' } });
+            f.push({ type: 'Feature', id: 'wrs-s-' + s.id, geometry: s.geometry, properties: { c: a.couleur, w: 7, d: 'solid' } });
+        }
+        // Tirets rouges bordés de blanc : rouge seul sur orange (non bitumé) ne se voyait pas (essai en bêta, 13/12).
+        // WME étire le motif NOMMÉ selon l'épaisseur ('dash' = 4 × w : rouge w3 ⇒ 12,12), mais pas un motif
+        // écrit en chiffres, rendu tel quel (relevé dans le DOM le 13/12/2026 : « 2 2 » ⇒ 2,2). Le liseré
+        // blanc reçoit donc « 12 12 » en pixels : même pas que le rouge, chaque tiret a son liseré.
+        if (a.tirets) {
+            f.push({ type: 'Feature', id: 'wrs-h-' + s.id, geometry: s.geometry, properties: { c: '#ffffff', w: 6, d: '12 12' } });
+            f.push({ type: 'Feature', id: 'wrs-c-' + s.id, geometry: s.geometry, properties: { c: COULEUR_MAUVAIS, w: 3, d: 'dash' } });
+        }
+        return f;
+    };
+    // L'empreinte d'un segment dessiné : son aspect et son tracé (nombre de points, premier, milieu, dernier).
+    const empreinte = (s, a) => {
+        const c = s.geometry.coordinates, m = c[c.length >> 1];
+        return (a.couleur || '') + '|' + a.tirets + '|' + c.length + '|' + c[0] + '|' + m + '|' + c[c.length - 1];
+    };
+    async function toutVider() {
+        dessines.clear();
+        try { await sdk.Map.removeAllFeaturesFromLayer({ layerName: CALQUE }); } catch (e) { logUneFois('vider', 'calque : ' + e.message); }
+    }
+    async function ajouterTraits(f) {
+        if (!f.length) return;
+        // Sans validation (O(n²) sinon, mesuré sur les gros lots) ; repli sur la méthode validée si elle disparaît.
+        if (typeof sdk.Map.dangerouslyAddFeaturesToLayerWithoutValidation === 'function') await sdk.Map.dangerouslyAddFeaturesToLayerWithoutValidation({ layerName: CALQUE, features: f });
+        else await sdk.Map.addFeaturesToLayer({ layerName: CALQUE, features: f });
+    }
+    async function dessinerMaintenant() {
+        // Calque masqué ou script en sommeil : rien de dessiné (il sera dessiné quand on le réaffiche).
+        if (analyse.etat !== 'ok' || !opts.calque) { if (dessines.size) await toutVider(); return; }
+        const voulu = new Map();
+        for (const s of analyse.parId.values()) {
+            if (!s.visible || !s.geometry || s.geometry.type !== 'LineString' || !s.geometry.coordinates.length) continue;
+            const a = aspect(s, opts.mode);
+            if (a.couleur || a.tirets) voulu.set(s.id, { s, a, cle: empreinte(s, a) });
+        }
+        const retirer = [];
+        for (const [id, d] of dessines) {
+            const v = voulu.get(id);
+            if (!v || v.cle !== d.cle) { retirer.push(...d.fids); dessines.delete(id); }
+        }
+        const ajout = [];
+        for (const [id, v] of voulu) {
+            if (dessines.has(id)) continue;
+            const f = traitsDe(v.s, v.a);
+            ajout.push(...f);
+            dessines.set(id, { cle: v.cle, fids: f.map(x => x.id) });
+        }
+        if (retirer.length) {
+            try { await sdk.Map.removeFeaturesFromLayer({ layerName: CALQUE, featureIds: retirer }); }
+            catch (e) {
+                // Repli : tout redessiner plutôt que laisser un trait périmé.
+                logUneFois('retirer:' + e.message, 'calque (retrait) : ' + e.message);
+                await toutVider();
+                const tout = [];
+                for (const [id, v] of voulu) { const f = traitsDe(v.s, v.a); tout.push(...f); dessines.set(id, { cle: v.cle, fids: f.map(x => x.id) }); }
+                await ajouterTraits(tout);
+                return;
+            }
+        }
+        await ajouterTraits(ajout);
+    }
+
+    // =====================================================================
+    //  Parcours des contrôles
+    // =====================================================================
+    let parcours = null;          // { ctl, ids, i } : le contrôle parcouru, sa liste figée, la position
+
+    async function montrer(id) {
+        const s = analyse.parId.get(id);
+        if (!s) return;
+        const c = s.geometry.coordinates, m = c[Math.floor(c.length / 2)];
+        const centre = c.length % 2 ? { lon: m[0], lat: m[1] } : { lon: (c[c.length / 2 - 1][0] + m[0]) / 2, lat: (c[c.length / 2 - 1][1] + m[1]) / 2 };
+        // Centrer seulement si la sélection a réussi : sinon la carte bouge vers un segment qui n'est pas montré.
+        try { await sdk.Editing.setSelection({ selection: { ids: [id], objectType: 'segment' } }); } catch (e) { log('sélection : ' + e.message); return; }
+        try { await sdk.Map.setMapCenter({ lonLat: centre }); } catch (e) { log('centrage : ' + e.message); }
+    }
+    // Un contrôle donné, ou tous ceux qui ont des alertes (dans l'ordre de la liste), à la suite.
+    function idsDe(ctl) {
+        if (ctl) return analyse.alertes[ctl] || [];
+        const vus = new Set(), out = [];
+        for (const k of CONTROLES) for (const id of analyse.alertes[k] || []) if (!vus.has(id)) { vus.add(id); out.push(id); }
+        return out;
+    }
+    // ctl : une clé = (re)commencer ce contrôle ; null = tous à la suite (ou continuer s'il y a un parcours) ;
+    // undefined = continuer le parcours en cours.
+    // La liste est FIGÉE au départ : centrer la carte relance l'analyse, qui ne voit que la nouvelle zone. À chaque
+    // pas, on en retire les segments CORRIGÉS (visibles et plus signalés) ; après le dernier, on repart au premier
+    // en le disant.
+    async function suivant(ctl) {
+        let p;
+        if (ctl === undefined || (ctl === null && parcours)) {
+            if (!parcours) return;
+            const encore = new Set(idsDe(parcours.ctl));
+            const courant = parcours.ids[parcours.i];
+            const corrige = id => { const o = analyse.parId.get(id); return !!(o && o.visible && !encore.has(id)); };
+            const ids = parcours.ids.filter(id => !corrige(id));
+            const k = ids.indexOf(courant);
+            const i = k >= 0 ? k + 1 : parcours.ids.slice(0, parcours.i).filter(id => !corrige(id)).length;
+            p = { ctl: parcours.ctl, ids, i, boucle: false };
+        } else p = { ctl, ids: idsDe(ctl).slice(), i: 0, boucle: false };
+        if (!p.ids.length) { parcours = null; await rendreFiche(); rendreOnglet(); return; }
+        // Un segment qui n'est plus chargé (carte déplacée loin entre-temps) est sauté.
+        for (let k = 0; k < p.ids.length; k++, p.i++) {
+            if (p.i >= p.ids.length) { p.i = 0; if (p.ids.length > 1 || k > 0) p.boucle = true; }
+            if (analyse.parId.has(p.ids[p.i])) { parcours = p; await montrer(p.ids[p.i]); return; }
+        }
+        parcours = null; await rendreFiche();
+    }
+    const motifsDe = id => CONTROLES.filter(k => (analyse.alertes[k] || []).includes(id));
+
+    // =====================================================================
+    //  La fiche sur la carte (le panneau latéral disparaît dès qu'on sélectionne)
+    // =====================================================================
+
+    function couche() {
+        let c = document.getElementById(COUCHE_ID);
+        if (c) return c;
+        const hote = document.querySelector('.edit-area-main') || document.body;
+        c = document.createElement('div');
+        c.id = COUCHE_ID;
+        c.style.cssText = hote === document.body ? 'position:fixed;inset:0;pointer-events:none;z-index:1000' : 'position:absolute;inset:0;pointer-events:none;z-index:1';
+        hote.appendChild(c);
+        return c;
+    }
+    let ficheFermee = false;
+    // La fiche se pose en bas à gauche de la carte, mais jamais SOUS un élément de WME : sous WME Studio, le panneau du
+    // segment flotte sur la carte au lieu de se fermer (fiche cachée dessous, vu le 13/12/2026) ; en hébreu, WME
+    // retourne la page et la fiche passait sous la colonne des boutons de la carte (vu le même jour). On la décale à
+    // droite de chaque obstacle qu'elle toucherait.
+    function placerFiche(f) {
+        try {
+            const c = couche(), rc = c.getBoundingClientRect();
+            const fw = f.offsetWidth || 250, fh = f.offsetHeight || 150;
+            const bas = rc.height - 72, haut = bas - fh;
+            const obst = ['sidebar', 'overlay-buttons'].map(id => document.getElementById(id)).filter(Boolean)
+                .map(e => e.getBoundingClientRect()).filter(r => r.width > 0 && r.height > 0)
+                .map(r => ({ g: r.left - rc.left, d: r.right - rc.left, h: r.top - rc.top, b: r.bottom - rc.top }));
+            let x = 12;
+            for (let k = 0; k < 4; k++) {
+                const o = obst.find(o => o.g < x + fw && o.d > x && o.h < bas && o.b > haut);
+                if (!o) break;
+                x = Math.round(o.d + 12);
+            }
+            if (x + fw > rc.width - 12) x = 12;   // pas de place à côté : retour au bord plutôt que hors de l'écran
+            f.style.left = x + 'px';
+            f.style.right = 'auto';
+        } catch (e) { }
+        suivreObstacles();
+    }
+    // Studio ouvre son panneau APRÈS l'événement de sélection : la fiche, placée trop tôt, restait dessous (essai de
+    // la 0.02.05, 13/12/2026). On la replace donc chaque fois que le panneau ou les boutons changent de taille.
+    let obsObstacles = null;
+    function suivreObstacles() {
+        const RO = window.ResizeObserver;
+        if (obsObstacles || typeof RO !== 'function') return;
+        const els = ['sidebar', 'overlay-buttons'].map(id => document.getElementById(id)).filter(Boolean);
+        if (!els.length) return;
+        obsObstacles = new RO(() => {
+            const f = document.getElementById(FICHE_ID);
+            if (f && !f.hidden) placerFiche(f);
+        });
+        for (const e of els) obsObstacles.observe(e);
+    }
+    let refocus = false;          // « Suivant » cliqué au clavier : rendre le focus au nouveau bouton
+
+    async function rendreFiche() {
+        let sel = null;
+        try { sel = await sdk.Editing.getSelection(); } catch (e) { }
+        const ids = sel && sel.objectType === 'segment' ? sel.ids || [] : [];
+        let f = document.getElementById(FICHE_ID);
+        if (!opts.fiche || analyse.etat !== 'ok' || !ids.length || ficheFermee) { if (f) f.hidden = true; return; }
+        if (!f) {
+            f = document.createElement('div');
+            f.id = FICHE_ID;
+            f.setAttribute('role', 'region');
+            f.setAttribute('aria-label', SCRIPT_NAME);
+            couche().appendChild(f);
+            f.addEventListener('click', ev => {
+                if (ev.target.closest('[data-wrs="fermer"]')) { ficheFermee = true; f.hidden = true; }
+                else if (ev.target.closest('[data-wrs="suivant"]')) { refocus = true; suivant(); }
+            });
+        }
+        f.dir = _lang === 'he' ? 'rtl' : 'ltr';
+        const lus = ids.map(id => analyse.parId.get(id)).filter(Boolean);
+        let corps = '';
+        if (ids.length === 1 && !lus.length) {
+            corps = `<p class="wrs-fi-multi">${esc(t('ficheNonLu'))}</p>`;
+        } else if (ids.length === 1) {
+            const s = lus[0];
+            // La famille entre parenthèses, avec le mot de WME (Bitumé / Non bitumé), sauf pour ces deux génériques.
+            const fam = s.surface === 1 || s.surface === 8 ? '' : ' (' + nomSurface(nonBitume(s.surface) ? 8 : 1) + ')';
+            corps = `<dl class="wrs-fi-dl"><dt>${esc(t('ficheType'))}</dt><dd><bdi>${esc(nomType(s.roadType))}</bdi></dd>` +
+                `<dt>${esc(t('ficheRev'))}</dt><dd><span class="wrs-puce" style="background:${COULEURS[s.surface]}"></span><bdi>${esc(nomSurface(s.surface) + fam)}</bdi></dd>` +
+                `<dt>${esc(t('ficheEtat'))}</dt><dd>${s.cond === 2 ? '<span class="wrs-puce wrs-puce-mauvais"></span>' : ''}${esc(s.cond ? nomEtat(s.cond) : '?')}</dd></dl>` +
+                `<p class="wrs-fi-effet">${esc(nonBitume(s.surface) ? t('ficheEffetNb') : t('ficheEffetAucun'))}</p>`;
+        } else if (ids.length > 1) {
+            const rep = {};
+            for (const s of lus) { const k = nomSurface(s.surface) + (s.cond === 2 ? ' · ' + nomEtat(2) : ''); rep[k] = (rep[k] || 0) + 1; }
+            const nl = ids.length - lus.length;
+            if (nl) rep[t('lblNonLus')] = nl;
+            corps = `<p class="wrs-fi-multi">${esc(t('ficheMulti', ids.length))}</p><ul class="wrs-fi-rep">` +
+                Object.entries(rep).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<li><bdi>${esc(k)}</bdi><b>${n}</b></li>`).join('') + '</ul>';
+        }
+        let alerte = '';
+        if (lus.length === 1) {
+            const motifs = motifsDe(lus[0].id);
+            if (motifs.length) alerte = `<div class="wrs-fi-alerte">${motifs.map(k => esc(t(NOM_CTL[k], regles().court))).join('<br>')}</div>`;
+        }
+        let pied = '';
+        if (parcours) {
+            const n = parcours.ids.length;
+            pied = (parcours.boucle ? `<p class="wrs-fi-boucle" role="status">${esc(t('ficheBoucle'))}</p>` : '') +
+                `<div class="wrs-fi-pied"><span>${esc(t('ficheCtl', parcours.i + 1, n))}</span><button type="button" class="wrs-btn" data-wrs="suivant" title="${esc(t('tipSuivant'))}">${esc(t('ficheSuivant'))} ›</button></div>`;
+        }
+        f.innerHTML = `<div class="wrs-fi-titre"><span class="wrs-fi-ico">${icone(14)}</span>${esc(t('ficheTitre'))}<button type="button" class="wrs-fi-x" data-wrs="fermer" aria-label="${esc(t('ficheFermer'))}" title="${esc(t('ficheFermer'))}">×</button></div>${alerte}${corps}${pied}`;
+        f.hidden = !corps && !alerte;
+        placerFiche(f);
+        if (refocus) { refocus = false; const b = f.querySelector('[data-wrs="suivant"]'); if (b && !f.hidden) b.focus(); }
+    }
+
+    // =====================================================================
+    //  CSV
+    // =====================================================================
+    // Tabulations : un collage dans Excel, Sheets ou LibreOffice range chaque valeur dans sa colonne. Longueurs en
+    // MÈTRES ENTIERS : aucun séparateur décimal ni de milliers, donc aucune lecture fausse selon la langue du tableur.
+    function tableau() {
+        const st = analyse.stats;
+        if (!st || !st.n) return '';
+        const cel = v => String(v).replace(/[\t\r\n]+/g, ' ').replace(/^[=+\-@]/, "'$&");
+        const l = [['surface_code', 'surface', 'condition_code', 'condition', 'segments', 'm'].join('\t')];
+        for (const c of Object.values(st.combi).sort((a, b) => a.surface - b.surface || (a.cond || 0) - (b.cond || 0)))
+            l.push([c.surface, nomSurface(c.surface), c.cond || '', c.cond ? nomEtat(c.cond) : '', c.n, Math.round(c.m)].map(cel).join('\t'));
+        if (st.nonLus && st.nonLus.n) l.push(['', t('lblNonLus'), '', '', st.nonLus.n, Math.round(st.nonLus.m)].map(cel).join('\t'));
+        return l.join('\n');
+    }
+    async function copierCsv() {
+        const txt = tableau();
+        const m = document.getElementById('wrs-csv-msg');
+        const dire = x => { if (m) { m.textContent = x; setTimeout(() => { m.textContent = ''; }, 3000); } };
+        if (!txt) { dire(t('csvVide')); return; }
+        let ok = false;
+        try { await navigator.clipboard.writeText(txt); ok = true; } catch (e) {
+            try {
+                const ta = document.createElement('textarea'); ta.value = txt; ta.style.cssText = 'position:fixed;left:-9999px';
+                document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove();
+            } catch (e2) { ok = false; }
+        }
+        dire(ok ? t('csvOk') : t('csvKo'));
+    }
+
+    // =====================================================================
+    //  Nouvelle version publiée — même mécanique que nos autres scripts
+    // =====================================================================
+    const gmScript = () => (typeof GM_info !== 'undefined' && GM_info.script) || {};
+    const URL_MAJ = gmScript().updateURL || '';
+    const URL_INSTALLER = gmScript().downloadURL || URL_GH;
+    const VER_RE = /^\d+(\.\d+)*$/;
+    const MAJ_KEY = 'wrs.maj.v1', MAJ_DELAI = 864e5;
+    let majEnLigne = null;
+    const majCmp = (a, b) => {
+        const pa = String(a).split('.'), pb = String(b).split('.');
+        for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+            const x = Number(pa[i]) || 0, y = Number(pb[i]) || 0;
+            if (x !== y) return x < y ? -1 : 1;
+        }
+        return 0;
+    };
+    function majRendre() {
+        const e = document.getElementById('wrs-sb-maj');
+        if (e) { e.hidden = !majEnLigne; if (majEnLigne) e.querySelector('span').textContent = t('majBtn', majEnLigne); }
+    }
+    function verifierMaj() {
+        if (!URL_MAJ || !VER_RE.test(VERSION) || typeof GM_xmlhttpRequest !== 'function') return;
+        let memo = null;
+        try { memo = JSON.parse(localStorage.getItem(MAJ_KEY) || 'null'); } catch (e) { }
+        if (memo && Date.now() - memo.t < MAJ_DELAI) {
+            if (memo.v && VER_RE.test(memo.v) && majCmp(VERSION, memo.v) < 0) { majEnLigne = memo.v; majRendre(); }
+            return;
+        }
+        const retenir = v => { try { localStorage.setItem(MAJ_KEY, JSON.stringify({ t: Date.now(), v })); } catch (e) { } };
+        GM_xmlhttpRequest({
+            method: 'GET', url: URL_MAJ, timeout: 10000, nocache: true,
+            onload: r => {
+                if (r.status < 200 || r.status >= 300) { retenir(null); return; }
+                const m = (r.responseText || '').match(/^\/\/\s*@version\s+(\S+)/m);
+                retenir(m && VER_RE.test(m[1]) ? m[1] : null);
+                if (!m || !VER_RE.test(m[1]) || majCmp(VERSION, m[1]) >= 0) return;
+                majEnLigne = m[1];
+                majRendre();
+            },
+            onerror: () => { }, ontimeout: () => { },
+        });
+    }
+
+    // =====================================================================
+    //  Onglet Scripts
+    // =====================================================================
+    const MODES = [['rev', 'modeRev', 'tipModeRev'], ['etat', 'modeEtat', 'tipModeEtat'], ['deux', 'modeDeux', 'tipModeDeux'], ['inhab', 'modeInhab', 'tipModeInhab']];
+    const AIDE = [{ id: 'comment', t: 'hCommentT' }, { id: 'couleurs', t: 'hCouleursT' }, { id: 'controles', t: 'hCtlT' }, { id: 'fiche', t: 'hFicheT' }, { id: 'regles', t: 'hReglesT' }, { id: 'limites', t: 'hLimitesT' }];
+    let panneau = null;
+
+    const construireOnglet = () => `
+<div id="wrs-sidebar" dir="${_lang === 'he' ? 'rtl' : 'ltr'}">
+    <h2><span class="wrs-sb-ico">${icone(18)}</span>${SCRIPT_NAME} <span class="wrs-sb-ver">v${esc(VERSION)}</span></h2>
+    <p class="wrs-sb-maj" id="wrs-sb-maj" hidden><span></span> <a href="#" id="wrs-maj">${t('majInstall')}</a></p>
+    <p class="wrs-sb-hint">${t('sbHint')}</p>
+    <p class="wrs-sb-sommeil" id="wrs-sommeil" role="status" hidden></p>
+    <div class="wrs-sb-sec">&#x1F3A8; ${t('secCalque')}</div>
+    <div class="wrs-toggle-row" title="${esc(t('tipCalque'))}">
+        <label class="wrs-toggle-lbl" for="wrs-opt-calque">${t('lblCalque')}</label>
+        <label class="wrs-toggle"><input type="checkbox" id="wrs-opt-calque" ${opts.calque ? 'checked' : ''}><span class="wrs-toggle-slider"></span></label>
+    </div>
+    <div class="wrs-modes" role="radiogroup" aria-label="${esc(t('secCalque'))}">
+        ${MODES.map(([m, k, tip]) => `<button type="button" class="wrs-mode${opts.mode === m ? ' on' : ''}" data-mode="${m}" role="radio" aria-checked="${opts.mode === m}" tabindex="${opts.mode === m ? 0 : -1}" title="${esc(t(tip))}">${t(k)}</button>`).join('')}
+    </div>
+    <p class="wrs-sb-hint wrs-sb-petit">${t('modeHint')}</p>
+    <div class="wrs-toggle-row" title="${esc(t('tipFiche'))}">
+        <label class="wrs-toggle-lbl" for="wrs-opt-fiche">${t('lblFiche')}</label>
+        <label class="wrs-toggle"><input type="checkbox" id="wrs-opt-fiche" ${opts.fiche ? 'checked' : ''}><span class="wrs-toggle-slider"></span></label>
+    </div>
+    <div class="wrs-sb-sec">&#x1F4CA; ${t('secZone')}</div>
+    <div id="wrs-zone"></div>
+    <div class="wrs-sb-action"><button type="button" class="wrs-btn-sec" id="wrs-csv" title="${esc(t('tipCsv'))}">${t('btnCsv')}</button><span class="wrs-sb-etat" id="wrs-csv-msg" role="status"></span></div>
+    <div class="wrs-sb-sec">&#x1F50E; ${t('secCtl')}</div>
+    <div id="wrs-ctl"></div>
+    <div class="wrs-sb-action"><button type="button" class="wrs-btn" id="wrs-suivant">${t('btnSuivant')}</button></div>
+    <div class="wrs-sb-sec">&#x2753; ${t('secAide')}</div>
+    ${AIDE.map((s, i) => `
+    <div class="wrs-help-section">
+        <button type="button" class="wrs-help-hdr${i ? '' : ' on'}" data-aide="${s.id}" aria-expanded="${!i}">${t(s.t)} <span aria-hidden="true">${i ? '&#x25B6;' : '&#x25BC;'}</span></button>
+        <div class="wrs-help-body" data-corps="${s.id}"${i ? ' hidden' : ''}></div>
+    </div>`).join('')}
+    <div class="wrs-sb-links">&#x1F517; <a href="${URL_GH}" target="_blank" rel="noopener">GitHub</a></div>
+    <p class="wrs-sb-foot">&#x1F512; ${t('foot')}</p>
+</div>`;
+
+    // Sous 1 km, en mètres : « 0,0 km » laissait croire à un revêtement absent.
+    const fmtKm = m => m < 1000 ? Math.round(m).toLocaleString(_lang) + ' m' : (m / 1000).toLocaleString(_lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' km';
+
+    function rendreOnglet() {
+        if (!panneau) return;
+        const som = panneau.querySelector('#wrs-sommeil');
+        const etat = analyse.etat;
+        som.hidden = etat === 'ok' || etat === 'inconnu';
+        som.textContent = etat === 'absent' ? t('sommeilAbsent') : etat === 'illisible' ? t('sommeilIllisible') : '';
+        const zone = panneau.querySelector('#wrs-zone'), ctl = panneau.querySelector('#wrs-ctl');
+        const st = analyse.stats;
+        if (etat !== 'ok' || !st || !st.n) {
+            // Rien de chargé (ouverture dézoomée) : le conseil de zoomer, pas un « — » qui fait croire à une panne.
+            zone.innerHTML = `<p class="wrs-sb-hint">${esc(etat === 'ok' || etat === 'inconnu' ? t('zoneVide') : '—')}</p>`;
+        } else {
+            const ligne = (puce, nom, v) => `<tr class="${v.n ? '' : 'wrs-zero'}"><td>${puce}<bdi>${esc(nom)}</bdi></td><td class="wrs-n">${v.n.toLocaleString(_lang)}</td><td class="wrs-km">${v.n ? fmtKm(v.m) : '—'}</td></tr>`;
+            const fam = txt => `<tr class="wrs-fam"><td colspan="3">${esc(txt)}</td></tr>`;
+            const puce = s => `<span class="wrs-puce" style="background:${COULEURS[s]}"></span>`;
+            let h = '<table class="wrs-leg">' + fam(t('famPaved'));
+            for (let s = 1; s <= 7; s++) h += ligne(puce(s), nomSurface(s), st.surf[s]);
+            h += fam(t('famUnpaved'));
+            for (let s = 8; s <= 11; s++) h += ligne(puce(s), nomSurface(s), st.surf[s]);
+            h += fam(t('famEtat')) + ligne('<span class="wrs-puce wrs-puce-bon"></span>', nomEtat(1), st.cond[1]) + ligne('<span class="wrs-puce wrs-puce-mauvais"></span>', nomEtat(2), st.cond[2]);
+            // Ce que le script n'a pas pu classer : dit, pour que les sommes restent justes à l'œil.
+            if (st.sansEtat.n) h += ligne('<span class="wrs-puce"></span>', t('lblSansEtat'), st.sansEtat);
+            if (st.nonLus && st.nonLus.n) h += fam('') + ligne('<span class="wrs-puce"></span>', t('lblNonLus'), st.nonLus);
+            zone.innerHTML = h + '</table>';
+        }
+        const r0 = regles();
+        if (etat !== 'ok') { ctl.innerHTML = ''; }
+        else {
+            const r = regles();
+            ctl.innerHTML = '<div class="wrs-ctl">' + CONTROLES.map(k => {
+                const n = (analyse.alertes[k] || []).length;
+                // aria-disabled et non disabled : un bouton désactivé n'affiche pas son infobulle, qui explique le contrôle.
+                const tip = t(TIP_CTL[k], r.court) + (n ? ' — ' + t('ctlTip') : '');
+                return `<button type="button" class="wrs-ctl-l ${n ? 'wrs-alerte' : 'wrs-ok'}" data-ctl="${k}" data-n="${n}" aria-disabled="${!n}" title="${esc(tip)}"><span>${esc(t(NOM_CTL[k], r.court))}</span><b>${n}</b></button>`;
+            }).join('') + '</div>';
+        }
+        const tot = etat === 'ok' ? idsDe(null).length : 0;
+        const b = panneau.querySelector('#wrs-suivant');
+        // aria-disabled et non disabled : un bouton désactivé n'affiche pas son infobulle, qui dit POURQUOI.
+        b.setAttribute('aria-disabled', String(!tot));
+        b.title = tot ? t('tipSuivant') : etat === 'ok' ? t('ctlAucun') : som.textContent || t('zoneVide');
+        const csvB = panneau.querySelector('#wrs-csv');
+        if (csvB) csvB.disabled = !(etat === 'ok' && st && st.n);
+        const corpsRegles = panneau.querySelector('[data-corps="regles"]');
+        if (corpsRegles) {
+            const noms = l => l.map(nomType).join(', ') || '—';
+            const source = reglesPropres() ? t('reglesPropres') : reglesEtat === 'echec' ? t('reglesInjoignable') : t('reglesDefaut');
+            corpsRegles.innerHTML = t('hReglesB', esc(paysCourant ? paysCourant.name : '—')) + '<p>' + esc(source) + '</p><p>' +
+                esc(t('reglesValeurs', noms(r0.rapide), noms(r0.mauvaisRapide), noms(r0.terre), r0.court)) + '</p>';
+        }
+        const corpsCtl = panneau.querySelector('[data-corps="controles"]');
+        // Le nom au-dessus de son explication : en deux colonnes, les noms longs (allemand) écrasaient l'explication (vu le 13/12/2026).
+        if (corpsCtl) corpsCtl.innerHTML = CONTROLES.map(k => `<div class="wrs-help-ctl"><b>${esc(t(NOM_CTL[k], r0.court))}</b><p>${esc(t(TIP_CTL[k], r0.court))}</p></div>`).join('');
+    }
+
+    async function poserOnglet() {
+        try {
+            const res = await sdk.Sidebar.registerScriptTab();
+            res.tabLabel.innerHTML = '<span style="display:inline-flex;vertical-align:middle">' + icone(20) + '</span>';
+            res.tabLabel.title = SCRIPT_NAME;
+            res.tabLabel.setAttribute('aria-label', SCRIPT_NAME);
+            res.tabPane.innerHTML = construireOnglet();
+            panneau = res.tabPane;
+            panneau.querySelector('[data-corps="comment"]').innerHTML = t('hCommentB');
+            panneau.querySelector('[data-corps="fiche"]').innerHTML = t('hFicheB');
+            panneau.querySelector('[data-corps="limites"]').innerHTML = t('hLimitesB');
+            // Les couleurs : la phrase, puis chaque revêtement avec sa couleur et le nom que WME lui donne.
+            panneau.querySelector('[data-corps="couleurs"]').innerHTML = '<p>' + t('hCouleursB') + '</p><table class="wrs-help-table">' +
+                Object.keys(SURFACES).map(k => `<tr><td><span class="wrs-puce" style="background:${COULEURS[k]}"></span></td><td><bdi>${esc(nomSurface(+k))}</bdi></td></tr>`).join('') +
+                `<tr><td><span class="wrs-puce wrs-puce-mauvais"></span></td><td><bdi>${esc(nomEtat(2))}</bdi></td></tr></table>`;
+            majRendre();
+            rendreOnglet();
+            panneau.querySelector('#wrs-opt-calque').addEventListener('change', ev => basculerCalque(ev.target.checked));
+            panneau.querySelector('#wrs-opt-fiche').addEventListener('change', ev => { opts.fiche = ev.target.checked; ecrireOpts(); ficheFermee = false; rendreFiche(); });
+            // Groupe de radios : les flèches passent d'un mode à l'autre (et le choisissent), à l'envers en RTL.
+            panneau.addEventListener('keydown', ev => {
+                const mo = ev.target.closest('[data-mode]');
+                if (!mo || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(ev.key)) return;
+                ev.preventDefault();
+                const tous = [...panneau.querySelectorAll('[data-mode]')], i = tous.indexOf(mo);
+                const rtl = getComputedStyle(mo).direction === 'rtl';
+                const pas = ev.key === 'ArrowUp' ? -1 : ev.key === 'ArrowDown' ? 1 : ev.key === 'ArrowLeft' ? (rtl ? 1 : -1) : ev.key === 'ArrowRight' ? (rtl ? -1 : 1) : 0;
+                const j = ev.key === 'Home' ? 0 : ev.key === 'End' ? tous.length - 1 : (i + pas + tous.length) % tous.length;
+                tous[j].focus();
+                tous[j].click();
+            });
+            panneau.addEventListener('click', ev => {
+                if (ev.target.closest('#wrs-maj')) { ev.preventDefault(); window.open(URL_INSTALLER, '_blank', 'noopener'); return; }
+                const mo = ev.target.closest('[data-mode]');
+                if (mo) {
+                    opts.mode = mo.getAttribute('data-mode'); ecrireOpts();
+                    for (const b of panneau.querySelectorAll('[data-mode]')) { const on = b === mo; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; }
+                    dessinerCalque().catch(e => log('calque : ' + e.message));
+                    return;
+                }
+                if (ev.target.closest('#wrs-csv')) { copierCsv(); return; }
+                const sv = ev.target.closest('#wrs-suivant');
+                if (sv) { if (sv.getAttribute('aria-disabled') !== 'true') { ficheFermee = false; suivant(null); } return; }
+                const c = ev.target.closest('[data-ctl]');
+                if (c && c.getAttribute('data-n') !== '0') { ficheFermee = false; parcours = null; suivant(c.getAttribute('data-ctl')); return; }
+                const h = ev.target.closest('[data-aide]');
+                if (h) {
+                    const corps = panneau.querySelector('[data-corps="' + h.getAttribute('data-aide') + '"]');
+                    const ouvrir = corps.hidden;
+                    corps.hidden = !ouvrir;
+                    h.classList.toggle('on', ouvrir);
+                    h.setAttribute('aria-expanded', String(ouvrir));
+                    h.querySelector('span').innerHTML = ouvrir ? '&#x25BC;' : '&#x25B6;';
+                }
+            });
+        } catch (e) { log('onglet : ' + e.message); }
+    }
+
+    // =====================================================================
+    //  Apparence — jetons et gabarits de la famille (WCT, WJN, WMW)
+    // =====================================================================
+    // ⚠️ Pas d'accent grave dans ce bloc : il vit dans un template literal.
+    const CSS = `
+:root {
+    --wrs-blue: #2196f3; --wrs-blue-btn: #1976d2; --wrs-blue-dk: #1565c0; --wrs-grey: #9e9e9e;
+    --wrs-surface: #ffffff; --wrs-bg: #f5f7f9; --wrs-border: #dde3ea;
+    --wrs-text: #2d3748; --wrs-text2: #566372;
+    --wrs-radius: 8px; --wrs-shadow: 0 4px 16px rgba(0,0,0,.18), 0 1px 4px rgba(0,0,0,.12);
+}
+[hidden][id^="wrs-"], #wrs-sidebar [hidden] { display: none !important; }
+#wrs-sidebar { padding: 10px 12px; font-family: 'Rubik','Open Sans',sans-serif; font-size: 12px; color: var(--wrs-text); }
+#wrs-fab-wrap { width: 40px; height: 40px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.3);
+    display: flex; align-items: center; justify-content: center; cursor: pointer; user-select: none; transition: box-shadow .15s; }
+#wrs-fab-wrap:hover { box-shadow: 0 3px 10px rgba(0,0,0,.4); }
+#wrs-fab-btn { background: none; border: none; padding: 0; margin: 0; cursor: inherit; display: flex; align-items: center;
+    justify-content: center; width: 100%; height: 100%; border-radius: 50%; }
+#wrs-fab-btn.actif { background: #e3f2fd; }
+#wrs-fab-btn:focus-visible { outline: 2px solid var(--wrs-blue); outline-offset: 2px; }
+#wrs-sidebar h2 { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--wrs-blue-btn); margin: 0 0 8px; }
+#wrs-sidebar h2 .wrs-sb-ico { display: inline-flex; }
+#wrs-sidebar h2 .wrs-sb-ver { font-size: 11px; font-weight: 400; color: var(--wrs-text2); }
+.wrs-sb-hint { font-size: 11px; color: var(--wrs-text2); line-height: 1.6; margin: 0; }
+.wrs-sb-petit { margin-top: 4px; }
+.wrs-sb-sec { font-size: 11px; font-weight: 700; color: var(--wrs-blue-btn); text-transform: uppercase; letter-spacing: .05em; margin: 14px 0 6px; }
+.wrs-sb-sommeil { margin: 8px 0 0; padding: 6px 8px; border-radius: 8px; background: #fff8e1; color: #6d4c00; font-size: 11px; line-height: 1.5; }
+.wrs-toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0 6px; }
+.wrs-toggle-lbl { font-size: 12px; font-weight: 600; cursor: pointer; }
+.wrs-toggle { position: relative; width: 36px; height: 20px; flex-shrink: 0; }
+.wrs-toggle input { opacity: 0; width: 0; height: 0; }
+.wrs-toggle-slider { position: absolute; cursor: pointer; inset: 0; background: #8a94a0; border-radius: 50px; transition: background .2s; }
+.wrs-toggle-slider:before { content: ''; position: absolute; width: 14px; height: 14px; inset-inline-start: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: transform .2s; }
+.wrs-toggle input:checked + .wrs-toggle-slider { background: var(--wrs-blue); }
+.wrs-toggle input:focus-visible + .wrs-toggle-slider { outline: 2px solid var(--wrs-blue-dk); outline-offset: 2px; }
+.wrs-toggle input:checked + .wrs-toggle-slider:before { transform: translateX(16px); }
+#wrs-sidebar[dir="rtl"] .wrs-toggle input:checked + .wrs-toggle-slider:before { transform: translateX(-16px); }
+.wrs-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.wrs-mode { height: auto; min-height: 0; margin: 0; padding: 3px 8px; border: 1px solid var(--wrs-border); border-radius: 50px; background: var(--wrs-surface); color: var(--wrs-text); font: 600 11px 'Rubik','Open Sans',sans-serif; cursor: pointer; }
+.wrs-mode:hover { background: #eef4fb; }
+.wrs-mode.on { background: var(--wrs-blue-btn); border-color: var(--wrs-blue-btn); color: #fff; }
+.wrs-leg { width: 100%; border-collapse: collapse; font-size: 11px; }
+.wrs-leg td { padding: 2px 3px; border-bottom: 1px solid #eef1f4; }
+.wrs-leg td.wrs-n { text-align: end; font-variant-numeric: tabular-nums; color: var(--wrs-text2); width: 44px; }
+.wrs-leg td.wrs-km { text-align: end; font-variant-numeric: tabular-nums; color: var(--wrs-text2); width: 56px; white-space: nowrap; }
+.wrs-leg tr.wrs-fam td { font-weight: 700; color: var(--wrs-text2); font-size: 10px; text-transform: uppercase; letter-spacing: .04em; padding-top: 6px; }
+.wrs-leg tr.wrs-zero td { color: #6b7580; }
+.wrs-puce { display: inline-block; width: 18px; height: 5px; border-radius: 3px; vertical-align: middle; margin-inline-end: 6px; }
+/* Liseré blanc comme sur la carte : sans lui, Asphalte et Pavé (couleurs très foncées) disparaissaient en thème sombre (vu sous Studio, 13/12/2026). */
+.wrs-puce:not(.wrs-puce-bon):not(.wrs-puce-mauvais) { box-shadow: 0 0 0 1.5px #ffffff; }
+.wrs-puce-bon { background: #c8e6c9; box-shadow: inset 0 0 0 1px #81c784; }
+.wrs-puce-mauvais { height: 4px; background: repeating-linear-gradient(90deg, #d50000 0 4px, transparent 4px 7px); }
+.wrs-ctl { border: 1px solid var(--wrs-border); border-radius: var(--wrs-radius); overflow: hidden; }
+.wrs-ctl-l { display: flex; justify-content: space-between; align-items: center; gap: 6px; width: 100%; height: auto; min-height: 0; margin: 0; padding: 4px 8px; border: 0; border-bottom: 1px solid #eef1f4; background: var(--wrs-surface); color: var(--wrs-text); font: 400 11px 'Rubik','Open Sans',sans-serif; text-align: start; cursor: pointer; }
+.wrs-ctl-l:last-child { border-bottom: 0; }
+.wrs-ctl-l:hover:not([aria-disabled="true"]) { background: #eef4fb; }
+.wrs-ctl-l[aria-disabled="true"] { cursor: help; }
+.wrs-help-table { width: 100%; border-collapse: collapse; }
+.wrs-help-table td { padding: 3px 5px; vertical-align: top; border-bottom: 1px solid var(--wrs-border); }
+.wrs-help-table td:first-child { white-space: nowrap; }
+.wrs-help-ctl { padding: 5px 0; border-bottom: 1px solid var(--wrs-border); }
+.wrs-help-ctl p { margin: 2px 0 0; }
+.wrs-ctl-l b { font-variant-numeric: tabular-nums; }
+.wrs-ctl-l.wrs-alerte b { color: #c62828; }
+.wrs-ctl-l.wrs-ok b { color: #2e7d32; }
+.wrs-sb-action { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.wrs-sb-etat { font-size: 11px; color: var(--wrs-text2); }
+.wrs-btn, .wrs-btn-sec { height: auto; min-height: 0; margin: 0; border: 0; border-radius: 50px; padding: 3px 10px; font: 600 11px 'Rubik','Open Sans',sans-serif; cursor: pointer; }
+.wrs-btn { background: var(--wrs-blue-btn); color: #fff; }
+.wrs-btn:hover { background: var(--wrs-blue-dk); }
+.wrs-btn[disabled] { opacity: .45; cursor: not-allowed; }
+.wrs-btn-sec { background: #dde3ea; color: var(--wrs-text); }
+.wrs-btn-sec:hover { background: #cfd8e2; }
+.wrs-help-section { border: 1px solid var(--wrs-border); border-radius: var(--wrs-radius); margin-bottom: 4px; overflow: hidden; }
+.wrs-help-hdr { display: flex; align-items: center; justify-content: space-between; width: 100%; height: auto; min-height: 0; margin: 0; border: none; font-family: inherit; text-align: start; padding: 5px 9px; font-size: 11px; font-weight: 700; cursor: pointer; background: var(--wrs-bg); color: var(--wrs-text); user-select: none; }
+.wrs-help-hdr.on { color: var(--wrs-blue-dk); background: #e3f2fd; }
+.wrs-help-hdr:hover { background: #eef4fb; }
+.wrs-help-hdr span:dir(rtl) { transform: scaleX(-1); }
+.wrs-help-body { padding: 7px 9px; font-size: 11px; line-height: 1.5; color: var(--wrs-text); }
+.wrs-help-body p { margin: 0 0 5px; }
+.wrs-sb-links { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--wrs-border); font-size: 11px; color: var(--wrs-text2); text-align: center; }
+.wrs-sb-links a, .wrs-sb-foot a { color: var(--wrs-blue-dk); }
+.wrs-sb-maj { margin: 0 0 8px; padding: 5px 8px; border-radius: 8px; background: #ffebee; color: #c62828; font-size: 11px; font-weight: 600; }
+.wrs-sb-maj a { color: #c62828; }
+.wrs-sb-foot { margin-top: 8px; font-size: 11px; color: var(--wrs-text2); line-height: 1.6; text-align: center; }
+#wrs-sidebar :focus-visible, #${FICHE_ID} :focus-visible { outline: 2px solid var(--wrs-blue); outline-offset: 1px; }
+/* Dans un cadre à overflow:hidden (aide, contrôles), l'anneau extérieur était rogné : il passe à l'intérieur. */
+#wrs-sidebar :is(.wrs-help-hdr, .wrs-ctl-l):focus-visible { outline: 2px solid var(--wrs-blue-dk); outline-offset: -2px; }
+.wrs-ctl-l { min-height: 24px !important; }
+#wrs-suivant[aria-disabled="true"] { opacity: .5; cursor: help; }
+/* La fiche sur la carte : dans la couche du script (.edit-area-main), sous le panneau « Calques » de WME. */
+#${FICHE_ID} { position: absolute; left: 12px; bottom: 72px; width: 250px; pointer-events: auto; background: var(--wrs-surface); color: var(--wrs-text); border: 1px solid var(--wrs-border); border-radius: var(--wrs-radius); box-shadow: var(--wrs-shadow); font: 12px 'Rubik','Open Sans',sans-serif; overflow: hidden; }
+#${FICHE_ID}[dir="rtl"] { left: auto; right: 12px; }
+.wrs-fi-titre { display: flex; align-items: center; gap: 6px; padding: 5px 6px 5px 10px; font-size: 11px; font-weight: 700; color: var(--wrs-blue-dk); text-transform: uppercase; letter-spacing: .05em; border-bottom: 1px solid var(--wrs-border); }
+.wrs-fi-ico { display: inline-flex; }
+.wrs-fi-x { margin-inline-start: auto; width: 22px; height: 22px; min-height: 0; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--wrs-text2); font-size: 16px; line-height: 1; cursor: pointer; }
+.wrs-fi-x:hover { background: var(--wrs-bg); }
+.wrs-fi-dl { margin: 0; padding: 6px 10px; display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; }
+.wrs-fi-dl dt { color: var(--wrs-text2); }
+.wrs-fi-dl dd { margin: 0; font-weight: 600; }
+.wrs-fi-effet { margin: 0; padding: 5px 10px 8px; font-size: 11px; color: var(--wrs-text2); border-top: 1px solid #eef1f4; line-height: 1.45; }
+.wrs-fi-multi { margin: 0; padding: 6px 10px 2px; font-weight: 600; }
+.wrs-fi-boucle { margin: 0; padding: 4px 10px; font-size: 12px; color: var(--wrs-text2); font-style: italic; }
+.wrs-btn-sec:disabled { opacity: .55; cursor: default; }
+.wrs-fi-rep { list-style: none; margin: 0; padding: 2px 10px 8px; }
+.wrs-fi-rep li { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; }
+.wrs-fi-alerte { margin: 6px 8px 0; padding: 5px 8px; border-inline-start: 4px solid #c62828; border-radius: 4px; background: #ffebee; color: #8e0000; font-size: 11px; line-height: 1.45; }
+.wrs-fi-pied { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-top: 1px solid var(--wrs-border); font-size: 11px; color: var(--wrs-text2); }
+`;
+
+    // =====================================================================
+    //  INIT
+    // =====================================================================
+
+    // ─── VERSION MINIMALE ET INTÉGRITÉ ───────────────────────────────────────────────────────────
+    // Au démarrage, le script lit version-min.json dans son dépôt GitHub et ne démarre pas si sa version est
+    // retirée (plus ancienne que `min`) ou si son code ne correspond pas à la version publiée.
+    // Fichier injoignable (dépôt pas encore publié, GitHub en panne) : le script démarre.
+    const _VM_URL = 'https://raw.githubusercontent.com/DrSlump34/WME-Road-Surface/master/version-min.json';
+    const _VM_MAJ = URL_GH;
+    const _vmCmp = (a, b) => {
+        const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number);
+        for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d < 0 ? -1 : 1; }
+        return 0;
+    };
+    const _vmJson = () => new Promise(res => {
+        setTimeout(() => res(null), 7000);
+        try {
+            GM_xmlhttpRequest({ method: 'GET', url: _VM_URL + '?t=' + Date.now(), timeout: 6000,
+                onload: r => { try { res(r.status === 200 ? JSON.parse(r.responseText) : null); } catch (e) { res(null); } },
+                onerror: () => res(null), ontimeout: () => res(null) });
+        } catch (e) { res(null); }
+    });
+    const _vmHx = t => { let x = 0x811c9dc5; for (let i = 0; i < t.length; i++) { x ^= t.charCodeAt(i); x = Math.imul(x, 0x01000193) >>> 0; } return x >>> 0; };
+    // WME peut s'ouvrir DÉCONNECTÉ (écran de connexion, fréquent en bêta) : le pseudo n'arrive qu'après la
+    // connexion. On l'attend (500 ms pendant 10 s, puis 3 s), puis session Discuss en dernier recours.
+    // Leçon de WME MagicWand 3.0.3 (13/12/2026) : abandonner au bout de 10 s posait le bandeau à tort.
+    const _vmAuteur = async () => {
+        const estAuteur = n => !!n && _vmHx(String(n).toLowerCase()) === 0xc0bef069;
+        try {
+            const r = await pw.fetch('/discuss/session/current.json', { credentials: 'same-origin' });
+            const j = r.ok ? await r.json() : null;
+            if (j && j.current_user && j.current_user.username) return estAuteur(j.current_user.username);
+        } catch (e) { }
+        try {
+            const sdkVm = pw.getWmeSdk({ scriptId: 'wme-road-surface-vm', scriptName: String(SCRIPT_NAME) + ' (version)', mode: 'async' });
+            for (let i = 0; ; i++) {
+                let u = null;
+                try { u = await sdkVm.State.getUserInfo(); } catch (e) { u = null; }
+                if (u && u.userName) return estAuteur(u.userName);
+                await new Promise(r => setTimeout(r, i < 20 ? 500 : 3000));
+            }
+        } catch (e) { return false; }
+    };
+    const _vmEmpreinte = async src => {
+        const t = String(src).replace(/\r\n/g, '\n').split('\n').filter(l => !/^\/\/ @(downloadURL|updateURL)\b/.test(l)).join('\n');
+        const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+        return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, '0')).join('');
+    };
+    const _vmVerdict = async () => {
+        const src = (() => { try { return _wmeIntegre.toString(); } catch (e) { return ''; } })();
+        let h = '';
+        if (typeof src === 'string' && src.length) {
+            try { h = await _vmEmpreinte(src); console.info('[' + String(SCRIPT_NAME) + ' v' + String(VERSION) + '] empreinte ' + h); } catch (e) { h = ''; }
+        }
+        try { document.documentElement.setAttribute('data-vm-' + _vmHx(_VM_URL).toString(36), h || 'sans-source'); } catch (e) { }
+        const j = await _vmJson();
+        if (!j || typeof j !== 'object') return null;
+        const v = String(VERSION), num = /^\d+(\.\d+)*$/;
+        if (num.test(v) && typeof j.min === 'string' && num.test(j.min) && _vmCmp(v, j.min) < 0) return { motif: 'retiree', min: j.min };
+        if (!j.empreintes || typeof j.empreintes !== 'object') return null;
+        const attendue = j.empreintes[v];
+        if (!attendue) return (await _vmAuteur()) ? null : { motif: 'inconnue' };
+        if (typeof src !== 'string' || !src.length) return null;
+        if (!h) return null;
+        return h === String(attendue).toLowerCase() ? null : { motif: 'modifiee' };
+    };
+    const _vmBandeau = j => {
+        const ident = 'vm-' + _vmHx(_VM_URL).toString(36);
+        if (document.getElementById(ident)) return;
+        // Le bandeau peut paraître avant que la langue de WME soit lue : langue de l'adresse, sinon du navigateur.
+        const mm = location.pathname.match(/^\/([a-z]{2})(-[A-Za-z]{2})?\//) || [];
+        const base = (mm[1] || (navigator.language || 'en').slice(0, 2)).toLowerCase();
+        const l = base === 'pt' ? ((mm[2] || '').toUpperCase() === '-PT' ? 'pt-PT' : 'pt-BR') : base;
+        const n = String(SCRIPT_NAME), v = String(VERSION), m = j.min;
+        const T = {
+            en: { retiree: `${n} v${v} has been withdrawn: a fixed version is published (v${m} or later). The script will not start until it is updated (Tampermonkey ▸ Check for updates).`,
+                  modifiee: `${n} v${v} does not match the published code (modified or damaged copy). The script will not start: reinstall it from its official page.`,
+                  inconnue: `${n} v${v} is not a published version. The script will not start: install it from its official page.`,
+                  maj: 'Update', page: 'Official page', fermer: 'Close' },
+            fr: { retiree: `${n} v${v} est retirée\u00a0: une version corrigée est publiée (v${m} ou plus récente). Le script ne démarre pas tant qu’il n’est pas mis à jour (Tampermonkey ▸ Rechercher des mises à jour).`,
+                  modifiee: `${n} v${v} ne correspond pas au code publié (copie modifiée ou abîmée). Le script ne démarre pas\u00a0: réinstallez-le depuis sa page officielle.`,
+                  inconnue: `${n} v${v} n’est pas une version publiée. Le script ne démarre pas\u00a0: installez-le depuis sa page officielle.`,
+                  maj: 'Mettre à jour', page: 'Page officielle', fermer: 'Fermer' },
+            de: { retiree: `${n} v${v} wurde zurückgezogen: eine korrigierte Version ist veröffentlicht (v${m} oder neuer). Das Skript startet erst nach dem Update (Tampermonkey ▸ Nach Updates suchen).`,
+                  modifiee: `${n} v${v} entspricht nicht dem veröffentlichten Code (veränderte oder beschädigte Kopie). Das Skript startet nicht: von der offiziellen Seite neu installieren.`,
+                  inconnue: `${n} v${v} ist keine veröffentlichte Version. Das Skript startet nicht: von der offiziellen Seite installieren.`,
+                  maj: 'Aktualisieren', page: 'Offizielle Seite', fermer: 'Schließen' },
+            es: { retiree: `${n} v${v} ha sido retirada: hay una versión corregida publicada (v${m} o posterior). El script no se inicia hasta que se actualice (Tampermonkey ▸ Buscar actualizaciones).`,
+                  modifiee: `${n} v${v} no coincide con el código publicado (copia modificada o dañada). El script no se inicia: reinstálelo desde su página oficial.`,
+                  inconnue: `${n} v${v} no es una versión publicada. El script no se inicia: instálelo desde su página oficial.`,
+                  maj: 'Actualizar', page: 'Página oficial', fermer: 'Cerrar' },
+            it: { retiree: `${n} v${v} è stata ritirata: è pubblicata una versione corretta (v${m} o successiva). Lo script non si avvia finché non viene aggiornato (Tampermonkey ▸ Cerca aggiornamenti).`,
+                  modifiee: `${n} v${v} non corrisponde al codice pubblicato (copia modificata o danneggiata). Lo script non si avvia: reinstallalo dalla sua pagina ufficiale.`,
+                  inconnue: `${n} v${v} non è una versione pubblicata. Lo script non si avvia: installalo dalla sua pagina ufficiale.`,
+                  maj: 'Aggiorna', page: 'Pagina ufficiale', fermer: 'Chiudi' },
+            'pt-BR': { retiree: `${n} v${v} foi retirada: há uma versão corrigida publicada (v${m} ou mais recente). O script não inicia até ser atualizado (Tampermonkey ▸ Verificar atualizações).`,
+                  modifiee: `${n} v${v} não corresponde ao código publicado (cópia modificada ou danificada). O script não inicia: reinstale-o pela página oficial.`,
+                  inconnue: `${n} v${v} não é uma versão publicada. O script não inicia: instale-o pela página oficial.`,
+                  maj: 'Atualizar', page: 'Página oficial', fermer: 'Fechar' },
+            'pt-PT': { retiree: `${n} v${v} foi retirada: há uma versão corrigida publicada (v${m} ou mais recente). O script não arranca enquanto não for atualizado (Tampermonkey ▸ Procurar atualizações).`,
+                  modifiee: `${n} v${v} não corresponde ao código publicado (cópia modificada ou danificada). O script não arranca: reinstale-o a partir da página oficial.`,
+                  inconnue: `${n} v${v} não é uma versão publicada. O script não arranca: instale-o a partir da página oficial.`,
+                  maj: 'Atualizar', page: 'Página oficial', fermer: 'Fechar' },
+            he: { retiree: `${n} v${v} הוסרה: פורסמה גרסה מתוקנת (v${m} ומעלה). הסקריפט לא יופעל עד שיעודכן (Tampermonkey ▸ חיפוש עדכונים).`,
+                  modifiee: `${n} v${v} אינו תואם לקוד שפורסם (עותק ששונה או נפגם). הסקריפט לא יופעל: התקינו אותו מחדש מהדף הרשמי.`,
+                  inconnue: `${n} v${v} אינה גרסה שפורסמה. הסקריפט לא יופעל: התקינו אותו מהדף הרשמי.`,
+                  maj: 'עדכון', page: 'הדף הרשמי', fermer: 'סגירה' },
+        };
+        const L = T[l] || T.en;
+        const d = document.createElement('div');
+        d.id = ident;
+        d.dir = l === 'he' ? 'rtl' : 'ltr';
+        d.lang = T[l] ? l : 'en';
+        d.setAttribute('role', 'alert');
+        d.style.cssText = 'position:fixed;top:56px;left:50%;transform:translateX(-50%);z-index:100000;max-width:560px;padding:10px 14px;' +
+            'background:#ffebee;color:#b71c1c;border:1px solid #c62828;border-radius:8px;font:600 12px/1.5 Rubik,Arial,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.25)';
+        const p = document.createElement('div'); p.textContent = L[j.motif] || L.inconnue; d.appendChild(p);
+        const a = document.createElement('a'); a.href = _VM_MAJ; a.target = '_blank'; a.rel = 'noopener';
+        a.textContent = (j.motif === 'retiree' ? L.maj : L.page) + ' ↗';
+        a.style.cssText = 'display:inline-block;margin-top:6px;padding:3px 10px;border-radius:50px;background:#c62828;color:#fff;text-decoration:none';
+        const x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', L.fermer || 'Close');
+        x.style.cssText = 'position:absolute;top:2px;inset-inline-end:6px;border:0;background:none;color:#b71c1c;font-size:16px;cursor:pointer';
+        x.onclick = () => d.remove();
+        d.appendChild(a); d.appendChild(x);
+        (document.body || document.documentElement).appendChild(d);
+    };
+
+    // ==WRS-SOMBRE== — thème sombre, méthode de WME BAN Coverage 0.31.06 (remarque de kpouer, 09/12/2026).
+    // Quand sombre ? Quand WME l'est : WME Dark Mode (wz-theme="dark" sur <html>) ou WME Studio sombre ou noir
+    // (data-wme-studio-theme). Décision de l'auteur, 12/12/2026 : PAS le système — Windows sombre avec un WME clair (Studio
+    // désactivé) laissait panneaux et bulles sombres dans une page blanche. Suivi en direct (activer/désactiver Studio).
+    // Les conteneurs logés DANS un panneau de WME (aucun ici) gardent leur classe à part (« -wme ») : même règle aujourd'hui.
+    // Comment ? Pas de seconde feuille écrite à la main : au démarrage, on relit NOTRE feuille et on en tire la version sombre
+    // de chaque couleur, sur nos seuls éléments (id « wrs-… » ou à l'intérieur) : fond clair ⇒ sombre, texte foncé ⇒ clair,
+    // même teinte ; les couleurs soutenues restent. Tout en !important : WME Dark Mode impose sa couleur à tous les boutons
+    // et titres (!important), et nos règles d'état (survol, interrupteur allumé…) gardent entre elles leur ordre et leur poids.
+    const SOMBRE_CLASSE = 'wrs-sombre';
+    const SOMBRE_WME = [];   // conteneurs logés dans un panneau de WME : ils suivent le thème de WME
+    const themeWmeSombre = () => {
+        const h = document.documentElement, st = h.getAttribute('data-wme-studio-theme');
+        return h.getAttribute('wz-theme') === 'dark' || st === 'dark' || st === 'black';
+    };
+    const themeSombre = themeWmeSombre;
+    const cssSombre = (sheet) => {
+        const P = 'wrs', C = SOMBRE_CLASSE;
+        const DANS = SOMBRE_WME.map(i => `#${i}, #${i} *`).join(', ');
+        // Deux portées : nos éléments hors panneaux de WME (classe système), nos éléments dans un panneau de WME (classe « -wme »).
+        const PORTEES = [[C, `:is([id^="${P}-"],[id^="${P}-"] *)` + (DANS ? `:not(${DANS})` : '')]];
+        if (DANS) PORTEES.push([`${C}-wme`, `:is(${DANS})`]);
+        const hex = (h) => {
+            h = h.slice(1);
+            if (h.length <= 4) h = [...h].map(c => c + c).join('');
+            return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16), h.length === 8 ? parseInt(h.slice(6, 8), 16) / 255 : 1];
+        };
+        const tsl = ([r, g, b]) => {
+            r /= 255; g /= 255; b /= 255;
+            const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2;
+            let h = 0, s = 0;
+            if (mx !== mn) {
+                const d = mx - mn;
+                s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn);
+                h = (mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4) / 6;
+            }
+            return [h * 360, s * 100, l * 100];
+        };
+        const ecrit = (h, s, l, a) => a < 1 ? `hsla(${h.toFixed(0)},${s.toFixed(0)}%,${l.toFixed(0)}%,${+a.toFixed(3)})`
+            : `hsl(${h.toFixed(0)},${s.toFixed(0)}%,${l.toFixed(0)}%)`;
+        // Rôles : un fond pâle devient sombre (écart entre deux fonds gardé × 0,75, plafond 34 %, saturation tirée de la
+        // chroma réelle), un trait pâle un peu moins, un texte foncé devient clair (coloré : 74 %) ; le reste ne bouge pas.
+        const chroma = (s, l) => s * (1 - Math.abs(2 * l / 100 - 1));
+        const satPour = (Ch, l2, plafond) => Math.min(plafond, Ch / Math.max(1 - Math.abs(2 * l2 / 100 - 1), .01));
+        const ROLE = {
+            fond: (h, s, l) => {
+                if (!(l > 50 && (s < 45 || l > 80))) return [h, s, l];
+                const l2 = Math.min(13 + (100 - l) * .75, 34);
+                return [h, satPour(1.3 * chroma(s, l), l2, s * .55), l2];
+            },
+            trait: (h, s, l) => {
+                if (!(l > 50 && (s < 45 || l > 70))) return [h, s, l];
+                const l2 = 24 + (100 - l) * .35;
+                return [h, satPour(1.6 * chroma(s, l), l2, s * .5), l2];
+            },
+            texte: (h, s, l) => l >= 62 ? [h, s, l] : s >= 40 ? [h, Math.min(s, 80), 74] : [h, Math.min(s, 90), Math.max(100 - l * .55, 66)],
+        };
+        // Jetons sombres écrits à la main, sur la palette de WME (Material de Google) : ils l'emportent sur le calcul.
+        // Bleu : clair (#8ab4f8) pour un texte ou un trait, posé (#3976c2, blanc dessus 4,6:1) pour un fond plein.
+        const JETONS = {
+            [`--${P}-surface`]: '#202124', [`--${P}-bg`]: '#292a2d', [`--${P}-border`]: '#3c4043',
+            [`--${P}-text`]: '#e8eaed', [`--${P}-text2`]: '#bdc1c6', [`--${P}-grey`]: '#9aa0a6',
+            [`--${P}-blue`]: '#8ab4f8', [`--${P}-blue-dk`]: '#8ab4f8', [`--${P}-blue-btn`]: '#3976c2',
+        };
+        const COUL = /#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)|\b(white|black)\b/g;
+        const VARS = {};   // variables de NOTRE :root (pas celles posées en ligne)
+        for (const r of sheet.cssRules)
+            if (r.selectorText === ':root' && r.style)
+                for (let i = 0; i < r.style.length; i++)
+                    if (r.style[i].startsWith('--')) VARS[r.style[i]] = r.style.getPropertyValue(r.style[i]).trim();
+        // Un bleu de remplissage écrit comme texte prend le bleu clair, un bleu de texte posé en fond le bleu soutenu.
+        const BLEU = { texte: [[`--${P}-blue-btn`, `--${P}-blue-dk`]], fond: [[`--${P}-blue`, `--${P}-blue-btn`], [`--${P}-blue-dk`, `--${P}-blue-btn`]] };
+        const conv = (val, role) => (BLEU[role] || []).reduce((v, [de, vers]) => v.split(`var(${de})`).join(`var(${vers})`), val)
+            .replace(/var\((--[\w-]+)(?:,[^()]*)?\)/g, (m, n) => n in JETONS ? m : VARS[n] && /^(#[0-9a-fA-F]{3,8}|rgba?\([^)]*\))$/.test(VARS[n]) ? VARS[n] : m)
+            .replace(COUL, (m) => {
+                let c;
+                if (m[0] === '#') c = hex(m);
+                else if (m === 'white') c = [255, 255, 255, 1];
+                else if (m === 'black') c = [0, 0, 0, 1];
+                else { const p = m.match(/[\d.]+/g).map(Number); c = [p[0], p[1], p[2], p.length > 3 ? p[3] : 1]; }
+                if (c[3] === 0) return m;
+                const t = tsl(c), [h, s, l] = ROLE[role](...t);
+                // Blancs et gris pâles neutres : sous Studio sombre ils prennent SES gris (variables posées plus bas),
+                // sinon la valeur calculée. Sans ça, une fenêtre écrite en dur resterait #212121 dans un Studio gris-vert.
+                const neutre = c[3] === 1 && t[1] < 12;
+                const st = neutre && role === 'fond' ? (t[2] >= 97 ? 0 : t[2] >= 88 ? 1 : -1)
+                    : neutre && role === 'trait' && t[2] >= 80 ? 2 : -1;
+                return st < 0 ? ecrit(h, s, l, c[3]) : `var(--${P}-st${st}, ${ecrit(h, s, l, c[3])})`;
+            });
+        const ROLES = {
+            color: 'texte', fill: 'texte', 'caret-color': 'texte', 'text-decoration-color': 'texte',
+            'background-color': 'fond', 'background-image': 'fond',
+            stroke: 'trait', 'outline-color': 'trait', 'box-shadow': 'trait',
+            'border-top-color': 'trait', 'border-right-color': 'trait', 'border-bottom-color': 'trait', 'border-left-color': 'trait',
+        };
+        const roleVar = (n) => /text|txt|ink|fg|lbl|label/i.test(n) ? 'texte' : /border|line|trait|sep/i.test(n) ? 'trait'
+            : /surface|bg|fond|back|paper/i.test(n) ? 'fond' : null;
+        const coupe = (s) => {   // virgules du premier niveau seulement (pas celles de :is(…) ni des [attr])
+            const out = []; let d = 0, cur = '';
+            for (const ch of s) {
+                if (ch === '(' || ch === '[') d++; else if (ch === ')' || ch === ']') d--;
+                if (ch === ',' && d === 0) { out.push(cur.trim()); cur = ''; } else cur += ch;
+            }
+            if (cur.trim()) out.push(cur.trim());
+            return out;
+        };
+        const pose = (s, portee) => {    // la portée va sur l'élément visé, avant un éventuel pseudo-élément
+            const i = s.search(/::|:(before|after|placeholder|marker|selection)\b/);
+            return i < 0 ? s + portee : s.slice(0, i) + portee + s.slice(i);
+        };
+        // « regle(sel, decl) » écrit la règle pour chaque portée (système, puis panneaux de WME).
+        const regle = (sels, decl) => PORTEES.map(([cl, po]) => `${sels.map(s => `html.${cl} ${pose(s, po)}`).join(', ')} { ${decl} }`).join('\n');
+        const jetons = `{ ${Object.entries(JETONS).map(([k, v]) => `${k}: ${v}`).join('; ')} }`;
+        const STUDIO_SOMBRE = '[data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]';
+        const jetonsStudio = `{ --${P}-surface: var(--wme-studio-surface, #202124); --${P}-bg: var(--wme-studio-surface-3, #292a2d); --${P}-border: var(--wme-studio-border, #3c4043); --${P}-text: var(--wme-studio-text, #e8eaed); --${P}-text2: var(--wme-studio-text-secondary, #bdc1c6); --${P}-grey: var(--wme-studio-text-muted, #9aa0a6); --${P}-st0: var(--wme-studio-surface, #202124); --${P}-st1: var(--wme-studio-surface-3, #292a2d); --${P}-st2: var(--wme-studio-border, #3c4043) }`;
+        const racineDecl = [];   // variables du :root converties : reprises sur les conteneurs logés dans WME
+        const lignes = [
+            `html.${C} [id^="${P}-"]:not([id^="${P}-"] *)${DANS ? `:not(${DANS})` : ''} { color-scheme: dark; color: #e8eaed; }`,
+            ...SOMBRE_WME.map(i => `html.${C}-wme #${i} { color-scheme: dark; color: #e8eaed; }`),
+            `html.${C} :is(#${P}-sidebar, #${P}-pane) { background: var(--${P}-surface, #202124); border-radius: 8px; }`,   // panneau de l'onglet (« -pane » chez Route Preview)
+            regle(['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'legend', '.label-text'], 'color: inherit !important'),
+            // Bouton sans fond à nous : en sombre, le navigateur lui donne son gris (#6b6b6b) et WME son texte #3d3d3d (2:1).
+            // Sans !important : toute règle du script (réécrite, elle, en !important) et tout style en ligne l'emportent.
+            regle(['button'], 'color: inherit; background-color: #3c4043'),
+        ];
+        const parcourt = (regles, media) => {
+            for (const r of regles) {
+                if (r.cssRules && r.media) { parcourt(r.cssRules, r.media.mediaText); continue; }
+                if (!r.selectorText || !r.style) continue;
+                const decl = [], vus = new Set();
+                for (let i = 0; i < r.style.length; i++) {
+                    const p = r.style[i], v = r.style.getPropertyValue(p);
+                    if (p.startsWith('--')) {
+                        const ro = roleVar(p);
+                        if (ro && conv(v, ro) !== v) decl.push(`${p}: ${conv(v, ro)}`);
+                        continue;
+                    }
+                    const ro = ROLES[p];
+                    if (!ro) continue;
+                    if (!v) {   // raccourci écrit avec var() : ses propriétés détaillées sont vides, on reprend le raccourci
+                        const rac = p.startsWith('background') ? ['background'] : p.startsWith('border') ? ['border-color', 'border', 'border-top', 'border-right', 'border-bottom', 'border-left']
+                            : p.startsWith('outline') ? ['outline'] : [];
+                        for (const sh of rac) {
+                            const vs = r.style.getPropertyValue(sh);
+                            if (vs && !vus.has(sh)) { vus.add(sh); decl.push(`${sh}: ${conv(vs, ro)} !important`); }
+                        }
+                        continue;
+                    }
+                    if (p === 'background-image' && v === 'none') continue;
+                    decl.push(`${p}: ${conv(v, ro)} !important`);
+                }
+                if (!decl.length) continue;
+                const sels = coupe(r.selectorText);
+                const racine = sels.some(s => /^(:root|html)$/.test(s));
+                const autres = sels.filter(s => !/^(:root|html)\b/.test(s));   // les règles « WME Studio » (html:is…) restent à part
+                let l = '';
+                if (racine) racineDecl.push(...decl.map(d => d.replace(' !important', '')));
+                if (racine) l += PORTEES.map(([cl]) => `html.${cl} { ${decl.map(d => d.replace(' !important', '')).join('; ')} }`).join('\n');
+                if (autres.length) l += (l ? '\n' : '') + regle(autres, decl.join('; '));
+                if (l) lignes.push(media ? `@media ${media} { ${l} }` : l);
+            }
+        };
+        try { parcourt(sheet.cssRules, ''); } catch (e) { log('thème sombre : ' + e.message); }
+        // Écrits APRÈS le calcul (même poids, donc ils l'emportent) : jetons, interrupteurs.
+        lignes.push(
+            ...PORTEES.map(([cl]) => `html.${cl} ${jetons}`),
+            // Les variables héritent : posées sur <html>, les jetons sombres gagneraient aussi les conteneurs logés dans WME
+            // quand seul le système est sombre. On leur rend les valeurs claires, puis les sombres quand WME est sombre.
+            ...SOMBRE_WME.flatMap(i => [
+                `html.${C} #${i} { ${Object.entries(VARS).map(([k, v]) => `${k}: ${v}`).join('; ')} }`,
+                `html.${C}-wme #${i} { ${[...racineDecl, ...Object.entries(JETONS).map(([k, v]) => `${k}: ${v}`)].join('; ')} }`,
+            ]),
+            // WME Studio sombre : nos jetons prennent SES couleurs (sinon panneau gris-bleu Google dans un Studio gris-vert).
+            // Plus spécifique que les jetons ci-dessus et que la remise à zéro des conteneurs logés dans WME.
+            ...PORTEES.map(([cl]) => `html.${cl}:is(${STUDIO_SOMBRE}) ${jetonsStudio}`),
+            ...SOMBRE_WME.map(i => `html.${C}-wme:is(${STUDIO_SOMBRE}) #${i} ${jetonsStudio}`),
+            // Boutons de la colonne de la carte sous Studio : on copie les boutons natifs, qui changent selon la disposition.
+            // Flottant (Studio pose data-wme-studio-compact="on" ; data-wme-studio-layout, vu d'abord, n'apparaît qu'après un changement de disposition et disparaît au rechargement) : transparents sur le rail, sans ombre. Standard (attribut absent) :
+            // fond plein de Studio, coins de Studio, ombre gardée — transparents, ils disparaîtraient sur la carte.
+            // :not(#…) ×2 : plus spécifique que les règles sombres générées (#id:is(#id, #id *) sous html.classe).
+            `html[data-wme-studio][data-wme-studio-compact="on"] :is(#${P}-fab-wrap, #${P}-fab-wrap > button, #${P}-fab-btn):not(#${P}-s1):not(#${P}-s2) { background: transparent !important; border-color: transparent !important; box-shadow: none !important; border-radius: var(--wme-studio-button-radius, 10px) !important }`,
+            `html[data-wme-studio]:not([data-wme-studio-compact="on"]) :is(#${P}-fab-wrap, #${P}-fab-wrap > button, #${P}-fab-btn):not(#${P}-s1):not(#${P}-s2) { background: var(--wme-studio-surface, #fff) !important; border-color: transparent !important; border-radius: var(--wme-studio-button-radius, 10px) !important }`,
+            `html[data-wme-studio] :is(#${P}-fab-wrap:hover, #${P}-fab-wrap:hover > button, #${P}-fab-btn:hover):not(#${P}-s1):not(#${P}-s2) { background: var(--wme-studio-hover, rgba(128,128,128,.18)) !important }`,
+            // Bouton « fenêtre ouverte » (.actif) : les trois règles ci-dessus effaçaient son fond (relecture indépendante, 12/12/2026).
+            `html[data-wme-studio] #${P}-fab-wrap:has(.actif):not(#${P}-s1):not(#${P}-s2):not(#${P}-s3) { background: #e3f2fd !important }`,
+            `html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #${P}-fab-wrap:has(.actif):not(#${P}-s1):not(#${P}-s2):not(#${P}-s3) { background: rgba(138,180,248,.24) !important }`,
+            // Interrupteur : rail et rond sont des traits de contrôle, pas des fonds (rail éteint bordé #9aa0a6 : 6,1:1).
+            regle([`.${P}-toggle-slider`], 'background: #5f6368 !important; box-shadow: inset 0 0 0 1px #9aa0a6 !important'),
+            regle([`.${P}-toggle-slider::before`], 'background: #e8eaed !important'),
+            regle([`.${P}-toggle input:checked + .${P}-toggle-slider`], `background: var(--${P}-blue-btn) !important; box-shadow: none !important`),
+            regle([`.${P}-toggle input:checked + .${P}-toggle-slider::before`], 'background: #fff !important'),
+        );
+        // Couleurs écrites EN LIGNE dans le code (style="color:#1976d2…") : la feuille ne les voit pas. Relevées à la pose
+        // du bloc, converties ici selon leur rôle ; trois écritures possibles de la propriété dans l'attribut.
+        const EN_LIGNE = [];
+        for (const [p, v] of EN_LIGNE) {
+            const ro = p === 'color' ? 'texte' : p.startsWith('border') ? 'trait' : 'fond';
+            const sels = [`[style^="${p}:${v}"]`, `[style*=";${p}:${v}"]`, `[style*="; ${p}:${v}"]`, `[style*=" ${p}: ${v}"]`, `[style^="${p}: ${v}"]`];
+            lignes.push(regle(sels, `${p === 'background' ? 'background-color' : p}: ${conv(v, ro)} !important`));
+        }
+        return lignes.join('\n');
+    };
+    const suivreThemeSombre = (st) => {
+        const sp = document.createElement('style');
+        sp.id = 'wrs-style-sombre';
+        sp.textContent = cssSombre(st.sheet);
+        document.head.appendChild(sp);
+        const maj = () => {
+            document.documentElement.classList.toggle(SOMBRE_CLASSE, themeSombre());
+            document.documentElement.classList.toggle(SOMBRE_CLASSE + '-wme', themeWmeSombre());
+        };
+        maj();
+        new MutationObserver(maj).observe(document.documentElement, { attributes: true, attributeFilter: ['wz-theme', 'data-wme-studio-theme', 'data-wme-studio'] });
+    };
+    // ==/WRS-SOMBRE==
+
+    const _vmBloque = async () => { const j = await _vmVerdict(); if (j) { _vmBandeau(j); return true; } return false; };
+    // >>> DSX-DOCK 1.0.9 — rangement partagé des boutons de carte des scripts de DrSlump34.
+    // Copie IDENTIQUE dans chaque script (source : Projets/DSX-Dock/dsx-dock.js ; contrôle :
+    // node Projets/DSX-Dock/verifier-copies.js). Ne pas modifier ici : modifier la source, puis recopier.
+    //
+    // Chaque script pose son bouton dans la colonne de droite de WME, et à sept ils débordaient sur la
+    // règle, Street View et le zoom (constaté le 31/10/2026). Ce module garde visibles les boutons qui
+    // tiennent, et range les autres derrière un bouton « ⋯ » qui les montre dans un panneau.
+    //  - Il ne parle que par le DOM : les scripts tournent chacun dans leur bac à sable.
+    //  - Un bouton se déclare par ses attributs : data-dsx-dock (identifiant), data-dsx-nom (libellé),
+    //    data-dsx-actif="1" quand son script est en cours d'usage (jamais rangé alors).
+    //  - Le module de la version la plus récente range ; les autres se taisent (attributs sur <html>).
+    //  - Le VRAI élément est déplacé, jamais recréé : ses écouteurs suivent.
+    //  - Priorité pour rester visible : actif, puis épinglé (📌 dans le panneau), puis ordre fixe (identifiant).
+    const dsxDock = (() => {
+        const V = '1.0.9';
+        const cmp = (a, b) => {
+            const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number);
+            for (let i = 0; i < 3; i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d < 0 ? -1 : 1; }
+            return 0;
+        };
+        const moi = Math.random().toString(36).slice(2);
+        const proprio = () => document.documentElement.getAttribute('data-dsx-dock-proprio') === moi;
+        const CLE_EPINGLES = 'dsx.dock.epingles';
+        const lireEpingles = () => { try { const a = JSON.parse(localStorage.getItem(CLE_EPINGLES) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+        const ecrireEpingles = a => { try { localStorage.setItem(CLE_EPINGLES, JSON.stringify(a)); } catch (e) { } };
+        const langue = () => { const l = String(document.documentElement.lang || navigator.language || 'en').toLowerCase(); return l.startsWith('pt') ? (l.includes('br') ? 'pt-BR' : 'pt') : (l.startsWith('iw') ? 'he' : l.slice(0, 2)); };
+        const TXT = {
+            en: { plus: n => n + ' more script button' + (n > 1 ? 's' : ''), titre: 'Other script buttons', epingler: 'Keep in the column', desepingler: 'Stop keeping in the column', aide: 'Right-click a button in the column to pin or unpin it.' },
+            fr: { plus: n => n + ' autre' + (n > 1 ? 's' : '') + ' bouton' + (n > 1 ? 's' : '') + ' de script', titre: 'Autres boutons de scripts', epingler: 'Garder dans la colonne', desepingler: 'Ne plus garder dans la colonne', aide: 'Clic droit sur un bouton de la colonne pour l\'épingler ou le désépingler.' },
+            de: { plus: n => n + ' weitere Skript-Schaltfläche' + (n > 1 ? 'n' : ''), titre: 'Weitere Skript-Schaltflächen', epingler: 'In der Leiste behalten', desepingler: 'Nicht mehr in der Leiste behalten', aide: 'Rechtsklick auf eine Schaltfläche der Leiste, um sie anzuheften oder zu lösen.' },
+            es: { plus: n => n + ' botón' + (n > 1 ? 'es' : '') + ' de script más', titre: 'Otros botones de scripts', epingler: 'Mantener en la columna', desepingler: 'Dejar de mantener en la columna', aide: 'Clic derecho en un botón de la columna para anclarlo o desanclarlo.' },
+            it: { plus: n => n > 1 ? 'Altri ' + n + ' pulsanti di script' : 'Un altro pulsante di script', titre: 'Altri pulsanti di script', epingler: 'Tieni nella colonna', desepingler: 'Non tenere più nella colonna', aide: 'Clic destro su un pulsante della colonna per agganciarlo o sganciarlo.' },
+            'pt-BR': { plus: n => 'Mais ' + n + ' botão' + (n > 1 ? 'ões' : '') + ' de script', titre: 'Outros botões de scripts', epingler: 'Manter na coluna', desepingler: 'Deixar de manter na coluna', aide: 'Clique com o botão direito num botão da coluna para fixá-lo ou desafixá-lo.' },
+            pt: { plus: n => 'Mais ' + n + ' botão' + (n > 1 ? 'ões' : '') + ' de script', titre: 'Outros botões de scripts', epingler: 'Manter na coluna', desepingler: 'Deixar de manter na coluna', aide: 'Clique com o botão direito num botão da coluna para o fixar ou desafixar.' },
+            he: { plus: n => n > 1 ? 'עוד ' + n + ' כפתורי סקריפטים' : 'עוד כפתור סקריפט אחד', titre: 'כפתורי סקריפטים נוספים', epingler: 'להשאיר בעמודה', desepingler: 'להפסיק להשאיר בעמודה', aide: 'לחיצה ימנית על כפתור בעמודה מצמידה אותו או מבטלת את ההצמדה.' },
+        };
+        const tx = () => TXT[langue()] || TXT.en;
+
+        const STYLE = `
+/* Certains scripts imposent un order CSS a leur bouton (PEU 100, WNA 99) : inscrits, c'est le dock qui
+   decide de leur rang, et « ⋯ » reste le dernier de la colonne. Dans le panneau aussi : chaque ligne est
+   une rangee flexible, et le bouton de PEU s'y affichait APRES son nom (signale par l'auteur, 31/10). */
+.overlay-buttons-container [data-dsx-dock], #dsx-panneau [data-dsx-dock] { order: 0 !important; }
+.overlay-buttons-container #dsx-plus { order: 1000 !important; }
+.overlay-buttons-container [data-dsx-epingle="1"] { position: relative; }
+.overlay-buttons-container [data-dsx-epingle="1"]::after { content: '\\1F4CC'; position: absolute; top: -5px; left: -5px; font-size: 13px; line-height: 1; pointer-events: none; }
+#dsx-plus { position: relative; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; min-height: 0; margin: 0; padding: 0; border: none; border-radius: 50%; background: #fff; color: #37474f; font: 700 20px/1 Rubik, 'Open Sans', sans-serif; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.3); }
+#dsx-plus:hover, #dsx-plus[aria-expanded="true"] { box-shadow: 0 3px 10px rgba(0,0,0,.4); background: #e3f2fd; }
+#dsx-plus:focus-visible { outline: 2px solid #1976d2; outline-offset: 2px; }
+#dsx-plus[hidden] { display: none !important; }
+#dsx-plus .dsx-compte { position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; box-sizing: border-box; padding: 0 4px; border: 2px solid #fff; border-radius: 50px; background: #1976d2; color: #fff; font: 700 10px/14px Rubik, sans-serif; }
+#dsx-panneau { position: fixed; z-index: 10040; min-width: 220px; max-height: calc(100vh - 16px); overflow: auto; box-sizing: border-box; padding: 8px; background: #fff; border: 1px solid #dde3ea; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,.22), 0 2px 8px rgba(0,0,0,.12); font: 12px Rubik, 'Open Sans', sans-serif; color: #2d3748; }
+#dsx-panneau[hidden] { display: none !important; }
+#dsx-panneau .dsx-titre { margin: 0 4px 6px; font-size: 11px; font-weight: 700; color: #1976d2; text-transform: uppercase; letter-spacing: .05em; }
+#dsx-panneau .dsx-ligne { display: flex; align-items: center; gap: 8px; padding: 4px; border-radius: 8px; }
+#dsx-panneau .dsx-ligne:hover { background: #f5f7f9; }
+#dsx-panneau .dsx-ligne > :first-child { flex-shrink: 0; margin: 0 !important; }
+#dsx-panneau .dsx-nom { flex: 1; min-width: 0; padding: 0; border: none; background: none; text-align: start; font: 600 12px Rubik, 'Open Sans', sans-serif; color: inherit; cursor: pointer; }
+#dsx-panneau .dsx-epingle { width: 26px; height: 26px; min-height: 0; padding: 0; border: none; border-radius: 50%; background: none; cursor: pointer; opacity: .45; font-size: 13px; }
+#dsx-panneau .dsx-epingle[aria-pressed="true"], #dsx-panneau .dsx-epingle:hover { opacity: 1; background: #e3f2fd; }
+#dsx-panneau :focus-visible { outline: 2px solid #1976d2; outline-offset: 1px; }
+#dsx-panneau .dsx-aide { margin: 6px 4px 0; font-size: 11px; color: #566372; }
+html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-panneau { background: var(--wme-studio-surface, #2b2f33); color: var(--wme-studio-text, #e8eaed); border-color: var(--wme-studio-border, #4a5056); }
+html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-panneau .dsx-ligne:hover { background: var(--wme-studio-hover, #454b52); }
+html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-panneau .dsx-aide { color: var(--wme-studio-text-secondary, #b6c0ca); }
+/* Anneau de focus lisible sur fond sombre (#1976d2 n'y faisait que 2,93:1). */
+html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) :is(#dsx-panneau :focus-visible, #dsx-plus:focus-visible) { outline-color: #64b5f6; }
+html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-panneau .dsx-titre { color: #64b5f6; }
+html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) #dsx-panneau .dsx-epingle:is([aria-pressed="true"], :hover) { background: var(--wme-studio-hover, #454b52); }
+/* 1.0.5 — « ⋯ » imite les boutons natifs de la colonne, comme les boutons de nos scripts.
+   WME Studio, disposition flottante (Studio pose data-wme-studio-compact="on" ; data-wme-studio-layout, vu d'abord, n'apparaît qu'après un changement de disposition et disparaît au rechargement) : transparent sur le rail, sans ombre.
+   WME Studio, disposition Standard (attribut absent) : fond plein, ombre et coins de Studio.
+   :not(#dsx-s1) et !important : Studio réécrit les feuilles des scripts et impose ses propres coins aux boutons. */
+html[data-wme-studio][data-wme-studio-compact="on"] #dsx-plus:not(#dsx-s1) { background: transparent !important; box-shadow: none !important; color: var(--wme-studio-text, #37474f); border-radius: var(--wme-studio-button-radius, 10px) !important; }
+html[data-wme-studio]:not([data-wme-studio-compact="on"]) #dsx-plus:not(#dsx-s1) { background: var(--wme-studio-surface, #fff) !important; box-shadow: var(--wme-studio-shadow, 0 2px 6px rgba(0,0,0,.3)) !important; color: var(--wme-studio-text, #37474f); border-radius: var(--wme-studio-button-radius, 10px) !important; }
+html[data-wme-studio] #dsx-plus:not(#dsx-s1):is(:hover, [aria-expanded="true"]) { background: var(--wme-studio-hover, #e3f2fd) !important; }
+html[data-wme-studio] #dsx-plus .dsx-compte { border-color: var(--wme-studio-surface, #fff); }
+/* WME Dark Mode (wz-theme="dark") sans Studio : mêmes gris que les boutons de carte de nos scripts. */
+html[wz-theme="dark"]:not([data-wme-studio]) #dsx-plus { background: #212121; color: #e8eaed; }
+html[wz-theme="dark"]:not([data-wme-studio]) #dsx-plus:is(:hover, [aria-expanded="true"]) { background: #3c4043; }
+html[wz-theme="dark"]:not([data-wme-studio]) #dsx-plus .dsx-compte { border-color: #212121; }
+html[wz-theme="dark"]:not([data-wme-studio]) #dsx-panneau { background: #202124; color: #e8eaed; border-color: #3c4043; }
+html[wz-theme="dark"]:not([data-wme-studio]) #dsx-panneau .dsx-ligne:hover, html[wz-theme="dark"]:not([data-wme-studio]) #dsx-panneau .dsx-epingle:is([aria-pressed="true"], :hover) { background: #3c4043; }
+html[wz-theme="dark"]:not([data-wme-studio]) #dsx-panneau .dsx-titre { color: #8ab4f8; }
+html[wz-theme="dark"]:not([data-wme-studio]) #dsx-panneau .dsx-aide { color: #bdc1c6; }
+html[wz-theme="dark"]:not([data-wme-studio]) :is(#dsx-panneau :focus-visible, #dsx-plus:focus-visible) { outline-color: #8ab4f8; }
+/* 1.0.6 — TOUS les boutons inscrits ont le rendu des boutons natifs, quel que soit le script (Magic Wand et Data
+   Layers restaient des carrés blancs sous Studio, le rond de WBC restait cerclé ; signalé par l'auteur, 12/12/2026).
+   « data-dsx-boite » marque ce qui se voit : le conteneur s'il fait la taille d'un bouton, sinon son bouton (PEU, WNA :
+   conteneur de 0 px, bouton débordant). Le reste du bouton inscrit devient transparent.
+   :not(#dsx-s1):not(#dsx-s2) : passer devant les règles sombres des scripts (#id:is(#id, …)). */
+html[data-wme-studio] .overlay-buttons-container [data-dsx-dock]:not(#dsx-s1):not(#dsx-s2),
+html[data-wme-studio] .overlay-buttons-container [data-dsx-dock]:not(#dsx-s1):not(#dsx-s2) > button { background: transparent !important; border-color: transparent !important; box-shadow: none !important; border-radius: var(--wme-studio-button-radius, 10px) !important; }
+html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-container [data-dsx-boite]:not(#dsx-s1):not(#dsx-s2) { background: var(--wme-studio-surface, #fff) !important; box-shadow: var(--wme-studio-shadow, 0 2px 6px rgba(0,0,0,.3)) !important; }
+html[data-wme-studio] .overlay-buttons-container [data-dsx-boite]:not(#dsx-s1):not(#dsx-s2):hover { background: var(--wme-studio-hover, rgba(128,128,128,.18)) !important; }
+html[wz-theme="dark"]:not([data-wme-studio]) .overlay-buttons-container [data-dsx-dock]:not([data-dsx-boite]):not(#dsx-s1):not(#dsx-s2),
+html[wz-theme="dark"]:not([data-wme-studio]) .overlay-buttons-container [data-dsx-dock]:not(#dsx-s1):not(#dsx-s2) > button:not([data-dsx-boite]) { background: transparent !important; box-shadow: none !important; }
+html[wz-theme="dark"]:not([data-wme-studio]) .overlay-buttons-container [data-dsx-boite]:not(#dsx-s1):not(#dsx-s2) { background: #212121 !important; }
+html[wz-theme="dark"]:not([data-wme-studio]) .overlay-buttons-container [data-dsx-boite]:not(#dsx-s1):not(#dsx-s2):hover { background: #3c4043 !important; }
+/* 1.0.9 — Bouton « en cours d'usage » (fenêtre ouverte, outil actif) : les règles ci-dessus effaçaient son fond teinté
+   (classe .actif de WRP, WBC, WZM ; .on de Magic Wand et Data Layers ; data-dsx-actif) — relecture indépendante, 12/12/2026.
+   Un :not(#dsx-s3) de plus pour passer devant elles, survol compris. */
+html[data-wme-studio] .overlay-buttons-container [data-dsx-boite]:is([data-dsx-actif="1"], .actif, .on, :has(.actif, .on)):not(#dsx-s1):not(#dsx-s2):not(#dsx-s3),
+html[data-wme-studio] .overlay-buttons-container :is([data-dsx-actif="1"], .actif, .on) > [data-dsx-boite]:not(#dsx-s1):not(#dsx-s2):not(#dsx-s3) { background: #e3f2fd !important; }
+html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) .overlay-buttons-container [data-dsx-boite]:is([data-dsx-actif="1"], .actif, .on, :has(.actif, .on)):not(#dsx-s1):not(#dsx-s2):not(#dsx-s3),
+html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) .overlay-buttons-container :is([data-dsx-actif="1"], .actif, .on) > [data-dsx-boite]:not(#dsx-s1):not(#dsx-s2):not(#dsx-s3) { background: rgba(138,180,248,.24) !important; }
+html[wz-theme="dark"]:not([data-wme-studio]) .overlay-buttons-container [data-dsx-boite]:is([data-dsx-actif="1"], .actif, .on, :has(.actif, .on)):not(#dsx-s1):not(#dsx-s2):not(#dsx-s3),
+html[wz-theme="dark"]:not([data-wme-studio]) .overlay-buttons-container :is([data-dsx-actif="1"], .actif, .on) > [data-dsx-boite]:not(#dsx-s1):not(#dsx-s2):not(#dsx-s3) { background: #394457 !important; }
+/* 1.0.7 — Dans le panneau « ⋯ », les icônes sont posées à plat, sans fond ni ombre, quel que soit le script :
+   Magic Wand et Data Layers y gardaient leur carré blanc (vu le 12/12/2026). */
+#dsx-panneau [data-dsx-dock]:not(#dsx-s1):not(#dsx-s2), #dsx-panneau [data-dsx-dock]:not(#dsx-s1):not(#dsx-s2) > button { background: transparent !important; box-shadow: none !important; border-color: transparent !important; }
+`;
+
+        let enCours = false;
+
+        function plus(haut) {
+            let b = document.getElementById('dsx-plus');
+            if (!b) {
+                b = document.createElement('button');
+                b.id = 'dsx-plus';
+                b.type = 'button';
+                b.setAttribute('aria-haspopup', 'true');
+                b.setAttribute('aria-expanded', 'false');
+                b.setAttribute('aria-controls', 'dsx-panneau');
+                b.innerHTML = '&#x22EF;<span class="dsx-compte"></span>';
+                b.addEventListener('click', ev => { ev.stopPropagation(); basculerPanneau(); });
+            }
+            if (b.parentElement !== haut) haut.appendChild(b);
+            return b;
+        }
+
+        function panneau() {
+            let p = document.getElementById('dsx-panneau');
+            if (!p) {
+                p = document.createElement('div');
+                p.id = 'dsx-panneau';
+                p.setAttribute('role', 'dialog');
+                p.hidden = true;
+                p.innerHTML = '<p class="dsx-titre"></p><div class="dsx-liste"></div><p class="dsx-aide"></p>';
+                p.addEventListener('click', ev => {
+                    const ep = ev.target.closest('.dsx-epingle');
+                    const ligne = ev.target.closest('.dsx-ligne');
+                    if (!ligne) return;
+                    const el = ligne.firstElementChild;
+                    if (ep) {
+                        const id = el.getAttribute('data-dsx-dock');
+                        const a = lireEpingles();
+                        ecrireEpingles(a.includes(id) ? a.filter(x => x !== id) : a.concat([id]));
+                        planifier();
+                        return;
+                    }
+                    if (ev.target.closest('.dsx-nom')) {
+                        // Le libellé déclenche le vrai bouton du script, puis le panneau se ferme.
+                        const cible = el.matches('button') ? el : (el.querySelector('button') || el);
+                        fermerPanneau();
+                        cible.click();
+                    }
+                });
+                document.body.appendChild(p);
+                // Un bouton rangé qui devient actif doit revenir dans la colonne.
+                new MutationObserver(() => { if (!enCours) planifier(); }).observe(p, { attributes: true, attributeFilter: ['data-dsx-actif'], subtree: true });
+            }
+            if (p.getAttribute('data-dsx-v') !== V && proprio()) mettreANiveau(p);
+            return p;
+        }
+
+        // Le panneau est partagé : il a pu être créé par la copie PLUS ANCIENNE d'un autre script, chargé
+        // avant (mesuré le 31/10 : un panneau de la 1.0.3 sous un rangement 1.0.4). On lui ajoute ce que la
+        // version apporte, sans rien doubler de ce qu'il a déjà (son écouteur de clic reste le sien).
+        function mettreANiveau(p) {
+            p.setAttribute('data-dsx-v', V);
+            const titre = p.querySelector('.dsx-titre');
+            if (titre) { titre.id = 'dsx-titre'; p.setAttribute('aria-labelledby', 'dsx-titre'); }
+            // Le bouton rangé lui-même : le panneau se ferme AVANT son action, en phase de capture — le
+            // script peut arrêter la propagation de son clic, et le panneau restait alors ouvert.
+            p.addEventListener('click', ev => {
+                const ligne = ev.target.closest('.dsx-ligne');
+                if (ligne && ligne.firstElementChild && ligne.firstElementChild.contains(ev.target)) fermerPanneau();
+            }, true);
+        }
+
+        function placerPanneau() {
+            const p = document.getElementById('dsx-panneau'), b = document.getElementById('dsx-plus');
+            if (!p || p.hidden || !b) return;
+            const r = b.getBoundingClientRect();
+            const rtl = getComputedStyle(document.body).direction === 'rtl';
+            const w = p.offsetWidth, h = p.offsetHeight;
+            const x = rtl ? r.right + 8 : r.left - 8 - w;
+            const y = Math.max(8, Math.min(r.top, window.innerHeight - h - 8));
+            p.style.left = Math.max(8, x) + 'px';
+            p.style.top = y + 'px';
+        }
+
+        function basculerPanneau() { const p = panneau(); if (p.hidden) ouvrirPanneau(); else fermerPanneau(); }
+        function ouvrirPanneau() {
+            const p = panneau();
+            p.hidden = false;
+            const b = document.getElementById('dsx-plus');
+            if (b) b.setAttribute('aria-expanded', 'true');
+            placerPanneau();
+            const premier = p.querySelector('.dsx-nom');
+            if (premier) premier.focus();
+        }
+        function fermerPanneau() {
+            const p = document.getElementById('dsx-panneau');
+            if (!p || p.hidden) return;
+            // Le focus était dans le panneau : il revient à « ⋯ », pas au <body>.
+            const avaitFocus = p.contains(document.activeElement);
+            p.hidden = true;
+            const b = document.getElementById('dsx-plus');
+            if (b) { b.setAttribute('aria-expanded', 'false'); if (avaitFocus && !b.hidden) b.focus(); }
+        }
+
+        // Le calcul : la place entre le haut de la colonne et la colonne du bas (règle, zoom), moins
+        // ce qu'occupent les boutons qui ne sont pas les nôtres ; le pas d'un bouton vient de la mesure.
+        function ranger() {
+            if (!proprio() || enCours) return;
+            const haut = document.querySelector('.overlay-buttons-container.top') || document.querySelector('.overlay-buttons-container');
+            if (!haut) return;
+            enCours = true;
+            try {
+                // La feuille est celle du module qui range : un script plus ancien chargé avant avait posé
+                // la sienne, et la 1.0.4 rangeait avec la feuille de la 1.0.3 (épingle invisible, mesuré le 31/10).
+                let st = document.getElementById('dsx-style');
+                if (!st) { st = document.createElement('style'); st.id = 'dsx-style'; document.head.appendChild(st); }
+                if (st.getAttribute('data-dsx-v') !== V) { st.textContent = STYLE; st.setAttribute('data-dsx-v', V); }
+                const p = panneau(), liste = p.querySelector('.dsx-liste');
+                const t = tx();
+                p.querySelector('.dsx-titre').textContent = t.titre;
+                p.querySelector('.dsx-aide').textContent = t.aide;
+                // Un script qui a repris (ou reconstruit) son bouton laisse une ligne vide : on la retire.
+                for (const l of [...liste.children]) if (!l.firstElementChild || !l.firstElementChild.hasAttribute('data-dsx-dock')) l.remove();
+                const items = [...document.querySelectorAll('[data-dsx-dock]')].filter(el => el.id !== 'dsx-plus');
+                // 1.0.6 : ordre FIXE, par identifiant. L'ordre d'arrivée suivait l'ordre de chargement des scripts,
+                // qui change d'un chargement à l'autre (signalé par l'auteur, 12/12/2026).
+                const cle = el => String(el.getAttribute('data-dsx-dock') || '');
+                const rang = (a, b) => cle(a).localeCompare(cle(b));
+                items.sort(rang);
+                const epingles = lireEpingles();
+                const prio = el => el.getAttribute('data-dsx-actif') === '1' ? 0 : (epingles.includes(el.getAttribute('data-dsx-dock')) ? 1 : 2);
+                // L'épingle se voit sur le bouton, dans la colonne comme dans le panneau.
+                for (const el of items) {
+                    const v = epingles.includes(el.getAttribute('data-dsx-dock')) ? '1' : '0';
+                    if (el.getAttribute('data-dsx-epingle') !== v) el.setAttribute('data-dsx-epingle', v);
+                }
+
+                const cs = getComputedStyle(haut);
+                const ecart = parseFloat(cs.rowGap) || parseFloat(cs.gap) || 12;
+                const rh = haut.getBoundingClientRect();
+                const bas = document.querySelector('.overlay-buttons-container.bottom');
+                const rb = bas && bas.getBoundingClientRect();
+                let limite = (rb && rb.height && rb.top > rh.top + 40 ? rb.top : window.innerHeight) - 8;
+                // 1.0.6 : WME Studio en disposition flottante empile la colonne du bas JUSTE SOUS la nôtre, dans un
+                // même rail. Son haut dépend alors de ce qu'on vient d'afficher : le calcul se mordait la queue
+                // (tout visible après un rechargement, cinq rangés après un changement de disposition). On mesure
+                // le rail entier : sa hauteur permise, moins ce qu'occupe la colonne du bas.
+                const rail = haut.parentElement;
+                if (bas && rb && rb.height && bas.parentElement === rail && getComputedStyle(bas).position === 'static') {
+                    const rr = rail.getBoundingClientRect(), mh = parseFloat(getComputedStyle(rail).maxHeight);
+                    const fond = Math.min(window.innerHeight - 8, Number.isFinite(mh) ? rr.top + mh : Infinity);
+                    // 1.0.9 : moins l'écart entre nos deux colonnes, qui suit la nôtre (relecture indépendante, 12/12/2026).
+                    const jeu = Math.max(0, rb.top - haut.getBoundingClientRect().bottom);
+                    limite = fond - (rr.bottom - rb.top) - (jeu < 40 ? jeu : 0);
+                }
+                let occupe = 0;
+                for (const c of haut.children) {
+                    if (c.id === 'dsx-plus' || c.hasAttribute('data-dsx-dock')) continue;
+                    const r = c.getBoundingClientRect();
+                    if (r.height) occupe += r.height + ecart;
+                }
+                const pas = 40 + ecart;
+                const place = Math.max(0, Math.floor((limite - rh.top - occupe + ecart) / pas));
+                let visibles;
+                if (items.length <= place) visibles = new Set(items);
+                else {
+                    const n = Math.max(0, place - 1);      // une place pour « ⋯ »
+                    const choix = items.slice().sort((a, b) => prio(a) - prio(b) || rang(a, b));
+                    visibles = new Set(choix.filter((el, i) => i < n || prio(el) === 0));
+                }
+                // Appliquer en ne déplaçant que ce qui doit bouger (les déplacements réveillent les
+                // observateurs des scripts).
+                const b = plus(haut);
+                for (const el of items) {
+                    if (visibles.has(el)) {
+                        const ligne = el.parentElement && el.parentElement.classList.contains('dsx-ligne') ? el.parentElement : null;
+                        if (el.parentElement !== haut) haut.insertBefore(el, b);
+                        if (ligne) ligne.remove();
+                    } else if (!(el.parentElement && el.parentElement.classList.contains('dsx-ligne'))) {
+                        const ligne = document.createElement('div');
+                        ligne.className = 'dsx-ligne';
+                        ligne.appendChild(el);
+                        ligne.insertAdjacentHTML('beforeend', '<button type="button" class="dsx-nom"></button><button type="button" class="dsx-epingle">&#x1F4CC;</button>');
+                        liste.appendChild(ligne);
+                    }
+                }
+                // 1.0.6 : la colonne suit le même ordre fixe (un bouton déjà en place n'était jamais déplacé).
+                // On ne bouge rien si l'ordre est déjà bon : un déplacement réveille les observateurs des scripts.
+                // 1.0.6 : la partie visible de chaque bouton inscrit (voir la feuille, « data-dsx-boite »).
+                for (const el of items) {
+                    if (!visibles.has(el)) continue;
+                    const btn = el.matches('button') ? el : el.querySelector(':scope > button');
+                    const boite = el.getBoundingClientRect().width >= 30 || !btn ? el : btn;
+                    for (const x of [el, btn]) if (x && x !== boite && x.hasAttribute('data-dsx-boite')) x.removeAttribute('data-dsx-boite');
+                    if (!boite.hasAttribute('data-dsx-boite')) boite.setAttribute('data-dsx-boite', '');
+                }
+                const dansCol = [...haut.children].filter(c => visibles.has(c));
+                const voulu = items.filter(x => visibles.has(x));
+                if (dansCol.some((c, i) => c !== voulu[i])) for (const el of voulu) haut.insertBefore(el, b);
+                // Lignes dans l'ordre fixe, libellés et état des épingles à jour.
+                for (const el of items.filter(x => !visibles.has(x))) {
+                    const ligne = el.parentElement;
+                    liste.appendChild(ligne);
+                    ligne.querySelector('.dsx-nom').textContent = el.getAttribute('data-dsx-nom') || el.getAttribute('data-dsx-dock');
+                    const ep = ligne.querySelector('.dsx-epingle');
+                    const on = epingles.includes(el.getAttribute('data-dsx-dock'));
+                    ep.setAttribute('aria-pressed', String(on));
+                    ep.title = on ? t.desepingler : t.epingler;
+                    ep.setAttribute('aria-label', ep.title);
+                }
+                const caches = items.length - visibles.size;
+                b.hidden = caches === 0;
+                if (b.nextElementSibling) haut.appendChild(b);
+                b.querySelector('.dsx-compte').textContent = String(caches);
+                b.title = t.plus(caches);
+                b.setAttribute('aria-label', b.title);
+                if (!caches) fermerPanneau(); else placerPanneau();
+            } finally {
+                // Les mutations faites ici reviennent par l'observateur : on les laisse passer.
+                setTimeout(() => { enCours = false; }, 0);
+            }
+        }
+
+        let prevu = false;
+        function planifier() {
+            if (prevu) return;
+            prevu = true;
+            setTimeout(() => { prevu = false; ranger(); }, 60);
+        }
+
+        let observe = null;
+        function brancher() {
+            const haut = document.querySelector('.overlay-buttons-container.top') || document.querySelector('.overlay-buttons-container');
+            if (!haut || observe === haut) return;
+            observe = haut;
+            new MutationObserver(() => { if (!enCours) planifier(); }).observe(haut, { childList: true, attributes: true, attributeFilter: ['data-dsx-actif', 'data-dsx-dock'], subtree: true });
+        }
+
+        // La mise en route attend la PREMIÈRE inscription d'un bouton : charger le script ne touche à rien
+        // (ni écouteur, ni minuterie, ni attribut sur <html>) tant qu'il ne pose pas de bouton. Le banc de
+        // démarrage de WCT évalue le script sans DOM complet, et il avait raison de le refuser.
+        let demarre = false;
+        function demarrer() {
+            if (demarre) return;
+            demarre = true;
+            const html = document.documentElement;
+            if (!html.getAttribute('data-dsx-dock-v') || cmp(V, html.getAttribute('data-dsx-dock-v')) > 0) {
+                html.setAttribute('data-dsx-dock-v', V);
+                html.setAttribute('data-dsx-dock-proprio', moi);
+            }
+            window.addEventListener('resize', planifier);
+            // En capture : les copies plus anciennes ferment aussi sur Échap, sans rendre le focus ; la nôtre passe avant.
+            window.addEventListener('keydown', ev => { if (ev.key === 'Escape') fermerPanneau(); }, true);
+            document.addEventListener('click', ev => {
+                const p = document.getElementById('dsx-panneau');
+                if (p && !p.hidden && !p.contains(ev.target) && ev.target.id !== 'dsx-plus') fermerPanneau();
+            }, true);
+            // Clic droit sur un bouton de la colonne : on l'épingle, ou on le désépingle. Il n'agissait que
+            // sur un bouton DÉJÀ épinglé : ailleurs, le menu du navigateur s'ouvrait (signalé par l'auteur,
+            // 31/10/2026).
+            document.addEventListener('contextmenu', ev => {
+                const el = ev.target.closest && ev.target.closest('.overlay-buttons-container [data-dsx-dock]');
+                if (!el || !proprio()) return;
+                ev.preventDefault();
+                const id = el.getAttribute('data-dsx-dock');
+                const a = lireEpingles();
+                ecrireEpingles(a.includes(id) ? a.filter(x => x !== id) : a.concat([id]));
+                planifier();
+            });
+            // WME reconstruit parfois sa colonne : on se rebranche, et on range.
+            setInterval(() => { brancher(); if (proprio()) planifier(); }, 2000);
+        }
+
+        return {
+            // À appeler après avoir posé (ou reposé) son bouton dans la colonne.
+            inscrire: (el, id, nom) => {
+                demarrer();
+                el.setAttribute('data-dsx-dock', id);
+                el.setAttribute('data-dsx-nom', nom);
+                brancher();
+                planifier();
+            },
+            // Un script en cours d'usage garde son bouton visible.
+            actif: (el, oui) => {
+                if (!el) return;
+                demarrer();
+                const v = oui ? '1' : '0';
+                // Rien si l'état ne change pas : un script peut le redire deux fois par seconde (WCT).
+                if (el.getAttribute('data-dsx-actif') === v) return;
+                el.setAttribute('data-dsx-actif', v);
+                planifier();
+            },
+        };
+    })();
+    // <<< DSX-DOCK
+
+    // Bouton de carte : affiche ou masque le calque, comme la case du panneau et celle du menu « Calques ».
+    // WME reconstruit parfois sa colonne de boutons : on vérifie que le bouton y est toujours.
+    function poserFab() {
+        const cont = document.querySelector('.overlay-buttons-container.top') || document.querySelector('.overlay-buttons-container');
+        if (!cont) return false;
+        // ⚠️ Rangé par DSX-Dock dans « ⋯ », le bouton est à sa place : ne pas le recréer.
+        const deja = document.getElementById('wrs-fab-wrap');
+        if (deja && (deja.parentElement === cont || deja.closest('#dsx-panneau'))) return true;
+        if (deja) deja.remove();
+        const wrap = document.createElement('div');
+        wrap.id = 'wrs-fab-wrap';
+        const tip = esc(SCRIPT_NAME + ' — ' + t('tipCalque'));
+        wrap.innerHTML = '<button type="button" id="wrs-fab-btn" title="' + tip + '" aria-label="' + tip + '">' + icone(26) + '</button>';
+        wrap.querySelector('button').addEventListener('click', ev => { ev.stopPropagation(); basculerCalque(!opts.calque); });
+        const wct = cont.querySelector('#wct-fab-wrap');
+        if (wct) cont.insertBefore(wrap, wct); else cont.appendChild(wrap);
+        dsxDock.inscrire(wrap, SCRIPT_ID, SCRIPT_NAME);
+        majFab();
+        return true;
+    }
+    function majFab() {
+        const b = document.getElementById('wrs-fab-btn');
+        if (!b) return;
+        b.classList.toggle('actif', !!opts.calque);
+        b.setAttribute('aria-pressed', opts.calque ? 'true' : 'false');
+        dsxDock.actif(document.getElementById('wrs-fab-wrap'), !!opts.calque);
+    }
+
+    const init = async () => {
+        if (await _vmBloque()) return;
+        if (pw.__WRS_LOADED) return;
+        pw.__WRS_LOADED = true;
+
+        sdk = pw.getWmeSdk({ scriptId: SCRIPT_ID, scriptName: SCRIPT_NAME, mode: 'async' });
+        _lang = await detectLang();
+        opts = lireOpts();
+
+        const st = document.createElement('style');
+        st.textContent = CSS;
+        document.head.appendChild(st);
+        try { suivreThemeSombre(st); } catch (e) { log('thème sombre : ' + e.message); }
+
+        try { await poserCalque(); } catch (e) { log('calque : ' + e.message); }
+        await poserOnglet();
+        try { poserFab(); setInterval(() => { try { poserFab(); } catch (e) { } }, 2000); } catch (e) { log('bouton de carte : ' + e.message); }
+        lireReglesPays();
+        verifierMaj();
+
+        const ev = (nom, f) => { try { sdk.Events.on({ eventName: nom, eventHandler: f }); } catch (e) { log('événement ' + nom + ' : ' + e.message); } };
+        ev('wme-map-data-loaded', () => planifier());
+        ev('wme-map-move-end', () => planifier());
+        ev('wme-selection-changed', () => {
+            // Une sélection faite à la main (hors du segment parcouru) arrête le parcours des contrôles.
+            sdk.Editing.getSelection().then(sel => {
+                // Une sélection VIDE (Échap, clic dans le vide, retour à l'onglet) ne l'arrête pas.
+                if (parcours && sel && sel.ids && sel.ids.length && !(sel.ids.length === 1 && sel.ids[0] === parcours.ids[parcours.i])) parcours = null;
+                ficheFermee = false;
+                return rendreFiche();
+            }).catch(() => { });
+        });
+        try {
+            sdk.Events.trackDataModelEvents({ dataModelName: 'segments' });
+            ev('wme-data-model-objects-changed', () => planifier(400));
+            ev('wme-data-model-objects-added', () => planifier(400));
+            ev('wme-data-model-objects-removed', () => planifier(400));
+        } catch (e) { log('suivi des segments : ' + e.message); }
+
+        planifier(0);
+        log('v' + VERSION + ' prêt — langue ' + _lang);
+    };
+
+    const lancer = () => { init().catch(e => log('démarrage : ' + e.message)); };
+    (() => {
+        let lance = false;
+        const go = () => { if (lance) return; lance = true; clearInterval(minuterie); Promise.resolve(pw.SDK_INITIALIZED).then(lancer); };
+        const pret = () => !!(pw.SDK_INITIALIZED || adaptateur.sdkPret());
+        const minuterie = setInterval(() => { if (pret()) go(); }, 300);
+        if (pret()) go();
+        document.addEventListener('wme-initialized', go, { once: true });
+        document.addEventListener('wme-ready', go, { once: true });
+    })();
+
+})();

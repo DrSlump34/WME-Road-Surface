@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "_lisezmoi": "Règles par pays de WME Road Surface. Clé = identifiant Waze du pays (DataModel.Countries). Chaque champ remplace la valeur par défaut du script : rapide et mauvaisRapide et terre = listes de types de route (1 rue, 2 primaire, 3 autoroute, 4 bretelle, 6 voie rapide, 7 secondaire, 8 chemin de terre, 17 privée, 20 parking, 22 ruelle) ; court = seuil en mètres (5 à 500). Un pays absent prend les valeurs par défaut : rapide [3, 4, 6], mauvaisRapide [3, 6], terre [8], court 50.",
+  "pays": {}
+}
