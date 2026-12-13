@@ -9,7 +9,7 @@
 // @name:he      WME Road Surface
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNOSAyaDZsNyAyMEgyeiIgZmlsbD0iIzNhM2Y0NyIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik05LjI1IDIuN2g1LjVsMi4xIDUuNkg3LjE1eiIgZmlsbD0iI2Q0NzUwZiIvPjxwYXRoIGQ9Ik03LjE1IDguM2g5LjdsMS43NSA0LjlINS40eiIgZmlsbD0iIzlhYTNhYiIvPjxwYXRoIGQ9Ik02LjYgMTAuN2gxMC44TTEyIDguM3YyLjRNOS42IDEwLjd2Mi41TTE0LjQgMTAuN3YyLjUiIHN0cm9rZT0iIzZiNzM3YiIgc3Ryb2tlLXdpZHRoPSIuOCIvPjxwYXRoIGQ9Ik0xMC42IDQuNmguMDFNMTMgNS44aC4wMU0xMS42IDYuOWguMDEiIHN0cm9rZT0iIzdhM2QwNSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMiAxNXYyLjZNMTIgMTkuNnYxLjYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==
 // @namespace    https://github.com/DrSlump34
-// @version      0.03.01
+// @version      0.03.02
 // @description  Shows road surface and road condition (Project Manta) on the map, counts them in the visible area and flags inconsistencies. Read only: it never edits the map. At startup it reads on GitHub its minimum version and its per-country rules; a withdrawn or modified copy does not start. It checks GreasyFork for updates once a day. Nothing about you or the map is sent.
 // @description:fr Montre le revêtement et l'état des routes (Project Manta) sur la carte, les compte dans la zone affichée et signale les incohérences. Lecture seule : il ne modifie jamais la carte. Au démarrage, il lit sur GitHub sa version minimale et ses règles par pays ; une version retirée ou modifiée ne démarre pas. Il cherche une mise à jour sur GreasyFork une fois par jour. Rien sur vous ni sur la carte n'est envoyé.
 // @description:de Zeigt Fahrbahnbelag und Straßenzustand (Project Manta) auf der Karte, zählt sie im sichtbaren Bereich und meldet Widersprüche. Nur lesend: ändert die Karte nie. Beim Start liest es auf GitHub seine Mindestversion und seine Länderregeln; eine zurückgezogene oder veränderte Kopie startet nicht. Einmal täglich sucht es auf GreasyFork nach Updates. Es wird nichts über Sie oder die Karte gesendet.
@@ -1053,6 +1053,31 @@
         rendreOnglet();
         await rendreFiche();
     }
+    // Le serveur envoie-t-il le revêtement ? true / false, ou null si on n'a pas pu le savoir (on garde alors le modèle).
+    // Une seule réponse sûre suffit pour la session : Manta est en service ou non pour tout l'environnement.
+    // Lecture seule : un GET de Features sur un carré de ~100 m autour d'un segment chargé, même origine que WME.
+    let serveurManta = null;
+    async function serveurFournitRevetement(tous) {
+        if (serveurManta !== null) return serveurManta;
+        try {
+            const W = pw.W;
+            const chemin = W && W.Config && W.Config.paths && W.Config.paths.features;
+            const s = (tous || []).find(x => x && x.geometry && Array.isArray(x.geometry.coordinates) && x.geometry.coordinates.length && Number.isInteger(x.roadType));
+            if (typeof chemin !== 'string' || !s) return null;
+            const p = s.geometry.coordinates[0], d = 0.0005;
+            if (!Array.isArray(p) || !Number.isFinite(p[0]) || !Number.isFinite(p[1])) return null;
+            const bbox = [p[0] - d, p[1] - d, p[0] + d, p[1] + d].map(v => v.toFixed(6)).join(',');
+            const r = await pw.fetch(chemin + '?bbox=' + bbox + '&roadTypes=' + s.roadType, { credentials: 'same-origin' });
+            if (!r.ok) return null;
+            const j = await r.json();
+            const objs = j && j.segments && Array.isArray(j.segments.objects) ? j.segments.objects : [];
+            if (!objs.length) return null;
+            serveurManta = objs.some(o => o && typeof o === 'object' && 'surface' in o);
+            if (!serveurManta) logUneFois('srv-manta', 'le serveur ne fournit pas le revêtement : mise en sommeil');
+            return serveurManta;
+        } catch (e) { logUneFois('srv:' + e.message, 'sonde serveur : ' + e.message); return null; }
+    }
+
     async function analyserZone() {
         const g = ++generation;
         let tous, emprise;
@@ -1070,7 +1095,15 @@
         try { const p = await sdk.DataModel.Countries.getTopCountry(); paysCourant = p && p.id != null ? { id: p.id, name: p.name || String(p.id) } : null; } catch (e) { paysCourant = null; }
         if (g !== generation) return;
         try {
-            const etat = adaptateur.diagnostiquer(tous);
+            let etat = adaptateur.diagnostiquer(tous);
+            // 0.03.02 — le modèle de WME remplit revêtement et état PAR DÉFAUT (1 Bitumé, 1 Bien) même quand le serveur
+            // ne les envoie pas (WME de production v2.382, 14/12/2026 : Civitavecchia, case « non bitumée » lue « Bitumé »,
+            // fausse alerte de désaccord). Seul le serveur dit si Manta est en service : on le lui demande une fois.
+            if (etat === 'ok') {
+                const srv = await serveurFournitRevetement(tous);
+                if (g !== generation) return;
+                if (srv === false) etat = adaptateur.etat = 'absent';
+            }
             const segs = [];
             const parId = new Map();
             const nonLus = { n: 0, m: 0 };
