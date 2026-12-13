@@ -9,7 +9,7 @@
 // @name:he      WME Road Surface
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNOSAyaDZsNyAyMEgyeiIgZmlsbD0iIzNhM2Y0NyIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik05LjI1IDIuN2g1LjVsMi4xIDUuNkg3LjE1eiIgZmlsbD0iI2Q0NzUwZiIvPjxwYXRoIGQ9Ik03LjE1IDguM2g5LjdsMS43NSA0LjlINS40eiIgZmlsbD0iIzlhYTNhYiIvPjxwYXRoIGQ9Ik02LjYgMTAuN2gxMC44TTEyIDguM3YyLjRNOS42IDEwLjd2Mi41TTE0LjQgMTAuN3YyLjUiIHN0cm9rZT0iIzZiNzM3YiIgc3Ryb2tlLXdpZHRoPSIuOCIvPjxwYXRoIGQ9Ik0xMC42IDQuNmguMDFNMTMgNS44aC4wMU0xMS42IDYuOWguMDEiIHN0cm9rZT0iIzdhM2QwNSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMiAxNXYyLjZNMTIgMTkuNnYxLjYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==
 // @namespace    https://github.com/DrSlump34
-// @version      0.02.09
+// @version      0.02.10
 // @description  Shows road surface and road condition (Project Manta) on the map, counts them in the visible area and flags inconsistencies. Read only: it never edits the map. At startup it reads on GitHub its minimum version and its per-country rules; a withdrawn or modified copy does not start. It checks GreasyFork for updates once a day. Nothing about you or the map is sent.
 // @description:fr Montre le revêtement et l'état des routes (Project Manta) sur la carte, les compte dans la zone affichée et signale les incohérences. Lecture seule : il ne modifie jamais la carte. Au démarrage, il lit sur GitHub sa version minimale et ses règles par pays ; une version retirée ou modifiée ne démarre pas. Il cherche une mise à jour sur GreasyFork une fois par jour. Rien sur vous ni sur la carte n'est envoyé.
 // @description:de Zeigt Fahrbahnbelag und Straßenzustand (Project Manta) auf der Karte, zählt sie im sichtbaren Bereich und meldet Widersprüche. Nur lesend: ändert die Karte nie. Beim Start liest es auf GitHub seine Mindestversion und seine Länderregeln; eine zurückgezogene oder veränderte Kopie startet nicht. Einmal täglich sucht es auf GreasyFork nach Updates. Es wird nichts über Sie oder die Karte gesendet.
@@ -22,7 +22,9 @@
 // @copyright    DrSlump34 2026
 // @license      MIT
 // @homepageURL  https://github.com/DrSlump34/WME-Road-Surface
-// @supportURL   https://github.com/DrSlump34/WME-Road-Surface/issues
+// @supportURL   https://www.waze.com/discuss/t/script-wme-road-surface/419964
+// @downloadURL  https://update.greasyfork.org/scripts/610673/WME%20Road%20Surface.user.js
+// @updateURL    https://update.greasyfork.org/scripts/610673/WME%20Road%20Surface.meta.js
 // @match        https://www.waze.com/*/editor*
 // @match        https://www.waze.com/editor*
 // @match        https://beta.waze.com/*/editor*
@@ -61,6 +63,8 @@
     const COUCHE_ID = 'wrs-couche';
     const FICHE_ID = 'wrs-fiche';
     const URL_GH = 'https://github.com/DrSlump34/WME-Road-Surface';
+    const URL_GF = 'https://greasyfork.org/scripts/610673-wme-road-surface';
+    const URL_DISCUSS = 'https://www.waze.com/discuss/t/script-wme-road-surface/419964';
     const URL_REGLES = 'https://raw.githubusercontent.com/DrSlump34/WME-Road-Surface/master/regles.json';
 
     const pw = (typeof unsafeWindow !== 'undefined') ? unsafeWindow : window;
@@ -1422,7 +1426,7 @@
         <button type="button" class="wrs-help-hdr${i ? '' : ' on'}" data-aide="${s.id}" aria-expanded="${!i}">${t(s.t)} <span aria-hidden="true">${i ? '&#x25B6;' : '&#x25BC;'}</span></button>
         <div class="wrs-help-body" data-corps="${s.id}"${i ? ' hidden' : ''}></div>
     </div>`).join('')}
-    <div class="wrs-sb-links">&#x1F517; <a href="${URL_GH}" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="wrs-sb-links"><span aria-hidden="true">&#x1F4AC;</span> <a href="${URL_DISCUSS}" target="_blank" rel="noopener">${t('lnkDiscuss')}</a> &nbsp;&#xB7;&nbsp; <span aria-hidden="true">&#x1F517;</span> <a href="${URL_GF}" target="_blank" rel="noopener">GreasyFork</a> &nbsp;&#xB7;&nbsp; <a href="${URL_GH}" target="_blank" rel="noopener">GitHub</a></div>
     <p class="wrs-sb-foot">&#x1F512; ${t('foot')}</p>
 </div>`;
 
@@ -1661,7 +1665,7 @@
     // retirée (plus ancienne que `min`) ou si son code ne correspond pas à la version publiée.
     // Fichier injoignable (dépôt pas encore publié, GitHub en panne) : le script démarre.
     const _VM_URL = 'https://raw.githubusercontent.com/DrSlump34/WME-Road-Surface/master/version-min.json';
-    const _VM_MAJ = URL_GH;
+    const _VM_MAJ = URL_GF;
     const _vmCmp = (a, b) => {
         const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number);
         for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d < 0 ? -1 : 1; }

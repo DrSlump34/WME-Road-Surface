@@ -1,7 +1,8 @@
 {
   "min": "0.02.09",
   "empreintes": {
-    "0.02.09": "f48464665b268882ed6a317cc923d88c727cbe7eeaf5d0fbe587bed3d645d302"
+    "0.02.09": "f48464665b268882ed6a317cc923d88c727cbe7eeaf5d0fbe587bed3d645d302",
+    "0.02.10": "ba23b54ddb17207b25f4f6b657537ce8e9f1246b16283ad582c670b25df7ae2c"
   },
   "_lisezmoi": "Version minimale autorisée et empreinte SHA-256 du code de chaque version publiée (texte de l’enveloppe _wmeIntegre, fins de ligne LF). Une version plus ancienne, une copie modifiée ou une version absente ne démarre pas."
 }
