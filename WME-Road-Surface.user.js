@@ -9,7 +9,7 @@
 // @name:he      WME Road Surface
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNOSAyaDZsNyAyMEgyeiIgZmlsbD0iIzNhM2Y0NyIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik05LjI1IDIuN2g1LjVsMi4xIDUuNkg3LjE1eiIgZmlsbD0iI2Q0NzUwZiIvPjxwYXRoIGQ9Ik03LjE1IDguM2g5LjdsMS43NSA0LjlINS40eiIgZmlsbD0iIzlhYTNhYiIvPjxwYXRoIGQ9Ik02LjYgMTAuN2gxMC44TTEyIDguM3YyLjRNOS42IDEwLjd2Mi41TTE0LjQgMTAuN3YyLjUiIHN0cm9rZT0iIzZiNzM3YiIgc3Ryb2tlLXdpZHRoPSIuOCIvPjxwYXRoIGQ9Ik0xMC42IDQuNmguMDFNMTMgNS44aC4wMU0xMS42IDYuOWguMDEiIHN0cm9rZT0iIzdhM2QwNSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMiAxNXYyLjZNMTIgMTkuNnYxLjYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==
 // @namespace    https://github.com/DrSlump34
-// @version      0.03.00
+// @version      0.03.01
 // @description  Shows road surface and road condition (Project Manta) on the map, counts them in the visible area and flags inconsistencies. Read only: it never edits the map. At startup it reads on GitHub its minimum version and its per-country rules; a withdrawn or modified copy does not start. It checks GreasyFork for updates once a day. Nothing about you or the map is sent.
 // @description:fr Montre le revêtement et l'état des routes (Project Manta) sur la carte, les compte dans la zone affichée et signale les incohérences. Lecture seule : il ne modifie jamais la carte. Au démarrage, il lit sur GitHub sa version minimale et ses règles par pays ; une version retirée ou modifiée ne démarre pas. Il cherche une mise à jour sur GreasyFork une fois par jour. Rien sur vous ni sur la carte n'est envoyé.
 // @description:de Zeigt Fahrbahnbelag und Straßenzustand (Project Manta) auf der Karte, zählt sie im sichtbaren Bereich und meldet Widersprüche. Nur lesend: ändert die Karte nie. Beim Start liest es auf GitHub seine Mindestversion und seine Länderregeln; eine zurückgezogene oder veränderte Kopie startet nicht. Einmal täglich sucht es auf GreasyFork nach Updates. Es wird nichts über Sie oder die Karte gesendet.
@@ -59,7 +59,8 @@
     const SCRIPT_NAME = 'WME Road Surface';
     const VERSION = (typeof GM_info !== 'undefined' && GM_info.script && GM_info.script.version) || 'dev';
     const OPTS_KEY = 'wrs.opts';
-    const CALQUE = 'wrs-revetement';
+    const CALQUE = 'wrs-revetement';            // contour coloré, SOUS les routes de WME
+    const CALQUE_T = 'wrs-revetement-tirets';   // tirets « Mauvais », au-dessus
     const COUCHE_ID = 'wrs-couche';
     const FICHE_ID = 'wrs-fiche';
     const URL_GH = 'https://github.com/DrSlump34/WME-Road-Surface';
@@ -164,7 +165,7 @@
             tipCtlMauvais: 'A freeway or major highway in Poor condition is rare: check that it is real (works, damaged section).',
             tipCtlCourt: (m) => 'A short segment whose surface differs from both neighbours of the same street. Cutting a road for a few meters of surface is rarely useful: under ' + m + ' it is probably a slip.',
             hCouleursT: 'The colors',
-            hCouleursB: 'Each surface has its own color, on a white edge so that it reads on the satellite view too. Paved surfaces are in cool colors (greys, blues, violets), unpaved ones in warm colors (orange, ochre, brown, olive). Poor condition: red dashes edged with white. Paved and unpaved stay distinct for the three common color blindnesses; within one family two surfaces may look alike: the name (card, table) is what counts.',
+            hCouleursB: 'Each surface has its own color, drawn as an outline on both sides of the WME road, with a white edge: the WME road (and whatever other scripts draw on it) stays visible in the middle. Poor condition dashes run along the road itself. Paved surfaces are in cool colors (greys, blues, violets), unpaved ones in warm colors (orange, ochre, brown, olive). Poor condition: red dashes edged with white. Paved and unpaved stay distinct for the three common color blindnesses; within one family two surfaces may look alike: the name (card, table) is what counts.',
             hCtlT: 'The checks, one by one',
             hFicheT: 'The card on the map',
             hFicheB: '<p>The side panel closes as soon as you select something on the map: the card takes over. It shows the surface and the condition of the selected segment, with the same words as WME, and what this changes for routing today.</p><p>With several segments selected, it gives the breakdown. When you go through the checks, it tells why the segment is flagged and offers <b>Next</b>.</p><p>Close it with <b>×</b>: it comes back at the next selection.</p>',
@@ -248,7 +249,7 @@
             tipCtlMauvais: 'Une autoroute ou une voie rapide en Mauvais état est rare : vérifiez que c’est réel (travaux, tronçon dégradé).',
             tipCtlCourt: (m) => 'Un segment court dont le revêtement diffère de ses deux voisins de la même rue. Couper une voie pour quelques mètres de revêtement sert rarement : sous ' + m + ', c’est sans doute une erreur.',
             hCouleursT: 'Les couleurs',
-            hCouleursB: 'Chaque revêtement a sa couleur, sur un liseré blanc pour rester lisible sur le satellite. Les bitumés sont en couleurs froides (gris, bleus, violets), les non bitumés en couleurs chaudes (orange, ocre, brun, olive). Mauvais état : tirets rouges bordés de blanc. Bitumés et non bitumés restent distincts pour les trois daltonismes courants ; à l’intérieur d’une famille, deux revêtements peuvent se ressembler : le nom (fiche, tableau) fait foi.',
+            hCouleursB: 'Chaque revêtement a sa couleur, dessinée en contour de part et d’autre de la route de WME, sur un liseré blanc : la route de WME (et ce qu’y dessinent d’autres scripts) reste visible au milieu. Les tirets du mauvais état courent sur la route elle-même. Les bitumés sont en couleurs froides (gris, bleus, violets), les non bitumés en couleurs chaudes (orange, ocre, brun, olive). Mauvais état : tirets rouges bordés de blanc. Bitumés et non bitumés restent distincts pour les trois daltonismes courants ; à l’intérieur d’une famille, deux revêtements peuvent se ressembler : le nom (fiche, tableau) fait foi.',
             hCtlT: 'Les contrôles, un par un',
             hFicheT: 'La fiche sur la carte',
             hFicheB: '<p>Le panneau latéral se ferme dès qu’on sélectionne quelque chose sur la carte : la fiche prend le relais. Elle montre le revêtement et l’état du segment sélectionné, avec les mots de WME, et ce que cela change pour le routage aujourd’hui.</p><p>Avec plusieurs segments sélectionnés, elle donne la répartition. Pendant le parcours des contrôles, elle dit pourquoi le segment est signalé et propose <b>Suivant</b>.</p><p>Fermez-la avec <b>×</b> : elle revient à la sélection suivante.</p>',
@@ -332,7 +333,7 @@
             tipCtlMauvais: 'Eine Autobahn oder Schnellstraße in schlechtem Zustand ist selten: prüfen Sie, ob es stimmt (Baustelle, beschädigter Abschnitt).',
             tipCtlCourt: (m) => 'Ein kurzes Segment, dessen Belag sich von beiden Nachbarn derselben Straße unterscheidet. Eine Straße für wenige Meter Belag zu teilen, bringt selten etwas: unter ' + m + ' ist es wohl ein Versehen.',
             hCouleursT: 'Die Farben',
-            hCouleursB: 'Jeder Belag hat seine Farbe, auf einem weißen Rand, damit er auch auf dem Satellitenbild lesbar bleibt. Befestigte Beläge in kühlen Farben (Grau, Blau, Violett), unbefestigte in warmen Farben (Orange, Ocker, Braun, Oliv). Schlechter Zustand: rote, weiß umrandete Striche. Befestigt und unbefestigt bleiben bei den drei häufigen Farbsehschwächen unterscheidbar; innerhalb einer Familie können sich zwei Beläge ähneln: der Name (kleine Karte, Tabelle) zählt.',
+            hCouleursB: 'Jeder Belag hat seine Farbe, als Kontur auf beiden Seiten der WME-Straße, mit weißem Rand: die WME-Straße (und was andere Skripte darauf zeichnen) bleibt in der Mitte sichtbar. Die Striche für schlechten Zustand laufen auf der Straße selbst. Befestigte Beläge in kühlen Farben (Grau, Blau, Violett), unbefestigte in warmen Farben (Orange, Ocker, Braun, Oliv). Schlechter Zustand: rote, weiß umrandete Striche. Befestigt und unbefestigt bleiben bei den drei häufigen Farbsehschwächen unterscheidbar; innerhalb einer Familie können sich zwei Beläge ähneln: der Name (kleine Karte, Tabelle) zählt.',
             hCtlT: 'Die Prüfungen im Einzelnen',
             hFicheT: 'Die Karte auf der Karte',
             hFicheB: '<p>Der Seitenbereich schließt sich, sobald Sie etwas auf der Karte auswählen: die kleine Karte übernimmt. Sie zeigt Belag und Zustand des ausgewählten Segments mit den Worten von WME und was das heute für das Routing ändert.</p><p>Bei mehreren Segmenten zeigt sie die Verteilung. Beim Durchgehen der Prüfungen nennt sie den Grund und bietet <b>Weiter</b> an.</p><p>Mit <b>×</b> schließen: sie kommt bei der nächsten Auswahl wieder.</p>',
@@ -416,7 +417,7 @@
             tipCtlMauvais: 'Una autopista o autovía en mal estado es rara: compruebe que es real (obras, tramo deteriorado).',
             tipCtlCourt: (m) => 'Un segmento corto cuyo firme difiere de sus dos vecinos de la misma calle. Cortar una vía por unos metros de firme rara vez sirve: por debajo de ' + m + ', probablemente es un error.',
             hCouleursT: 'Los colores',
-            hCouleursB: 'Cada firme tiene su color, sobre un borde blanco para que se lea también en la vista satélite. Los pavimentados van en colores fríos (grises, azules, violetas), los no pavimentados en colores cálidos (naranja, ocre, marrón, oliva). Mal estado: trazos rojos bordeados de blanco. Pavimentados y no pavimentados siguen siendo distintos para los tres daltonismos comunes; dentro de una familia, dos firmes pueden parecerse: el nombre (ficha, tabla) es lo que cuenta.',
+            hCouleursB: 'Cada firme tiene su color, dibujado como contorno a ambos lados de la vía de WME, con un borde blanco: la vía de WME (y lo que otros scripts dibujan en ella) sigue visible en el centro. Los trazos de mal estado van sobre la propia vía. Los pavimentados van en colores fríos (grises, azules, violetas), los no pavimentados en colores cálidos (naranja, ocre, marrón, oliva). Mal estado: trazos rojos bordeados de blanco. Pavimentados y no pavimentados siguen siendo distintos para los tres daltonismos comunes; dentro de una familia, dos firmes pueden parecerse: el nombre (ficha, tabla) es lo que cuenta.',
             hCtlT: 'Los controles, uno por uno',
             hFicheT: 'La ficha en el mapa',
             hFicheB: '<p>El panel lateral se cierra en cuanto se selecciona algo en el mapa: la ficha toma el relevo. Muestra el firme y el estado del segmento seleccionado, con las palabras de WME, y lo que eso cambia hoy en el enrutamiento.</p><p>Con varios segmentos seleccionados, da el reparto. Al recorrer los controles, dice por qué se señala el segmento y ofrece <b>Siguiente</b>.</p><p>Ciérrela con <b>×</b>: vuelve en la siguiente selección.</p>',
@@ -500,7 +501,7 @@
             tipCtlMauvais: 'Un’autostrada o superstrada in cattivo stato è rara: verifica che sia reale (lavori, tratto dissestato).',
             tipCtlCourt: (m) => 'Un segmento corto il cui fondo differisce dai due vicini della stessa via. Tagliare una strada per pochi metri di fondo serve di rado: sotto ' + m + ', è probabilmente un errore.',
             hCouleursT: 'I colori',
-            hCouleursB: 'Ogni fondo ha il suo colore, su un bordo bianco per restare leggibile anche sul satellite. Gli asfaltati in colori freddi (grigi, blu, viola), i non asfaltati in colori caldi (arancio, ocra, marrone, oliva). Cattivo stato: trattini rossi bordati di bianco. Asfaltati e non asfaltati restano distinti per i tre daltonismi più comuni; all’interno di una famiglia due fondi possono somigliarsi: fa fede il nome (scheda, tabella).',
+            hCouleursB: 'Ogni fondo ha il suo colore, disegnato come contorno ai due lati della strada di WME, con un bordo bianco: la strada di WME (e ciò che altri script vi disegnano) resta visibile al centro. I trattini del cattivo stato corrono sulla strada stessa. Gli asfaltati in colori freddi (grigi, blu, viola), i non asfaltati in colori caldi (arancio, ocra, marrone, oliva). Cattivo stato: trattini rossi bordati di bianco. Asfaltati e non asfaltati restano distinti per i tre daltonismi più comuni; all’interno di una famiglia due fondi possono somigliarsi: fa fede il nome (scheda, tabella).',
             hCtlT: 'I controlli, uno per uno',
             hFicheT: 'La scheda sulla mappa',
             hFicheB: '<p>Il pannello laterale si chiude appena si seleziona qualcosa sulla mappa: la scheda prende il suo posto. Mostra il fondo e lo stato del segmento selezionato, con le parole di WME, e cosa cambia oggi per l’instradamento.</p><p>Con più segmenti selezionati, dà la ripartizione. Durante il giro dei controlli, dice perché il segmento è segnalato e propone <b>Successivo</b>.</p><p>Chiudila con <b>×</b>: torna alla selezione seguente.</p>',
@@ -584,7 +585,7 @@
             tipCtlMauvais: 'Uma rodovia expressa ou principal em condição ruim é rara: verifique se é real (obras, trecho danificado).',
             tipCtlCourt: (m) => 'Um segmento curto cujo pavimento difere dos dois vizinhos da mesma rua. Cortar uma via por poucos metros de pavimento raramente é útil: abaixo de ' + m + ', provavelmente é um engano.',
             hCouleursT: 'As cores',
-            hCouleursB: 'Cada pavimento tem sua cor, sobre uma borda branca para continuar legível na vista de satélite. Os pavimentados em cores frias (cinzas, azuis, violetas), os não pavimentados em cores quentes (laranja, ocre, marrom, oliva). Condição ruim: traços vermelhos com borda branca. Pavimentados e não pavimentados continuam distintos para os três daltonismos comuns; dentro de uma família, dois pavimentos podem se parecer: vale o nome (ficha, tabela).',
+            hCouleursB: 'Cada pavimento tem sua cor, desenhada como contorno dos dois lados da via do WME, com borda branca: a via do WME (e o que outros scripts desenham nela) continua visível no meio. Os traços de condição ruim correm sobre a própria via. Os pavimentados em cores frias (cinzas, azuis, violetas), os não pavimentados em cores quentes (laranja, ocre, marrom, oliva). Condição ruim: traços vermelhos com borda branca. Pavimentados e não pavimentados continuam distintos para os três daltonismos comuns; dentro de uma família, dois pavimentos podem se parecer: vale o nome (ficha, tabela).',
             hCtlT: 'As verificações, uma a uma',
             hFicheT: 'A ficha no mapa',
             hFicheB: '<p>O painel lateral fecha assim que algo é selecionado no mapa: a ficha assume. Ela mostra o pavimento e a condição do segmento selecionado, com as palavras do WME, e o que isso muda hoje no roteamento.</p><p>Com vários segmentos selecionados, dá a distribuição. Ao percorrer as verificações, diz por que o segmento foi apontado e oferece <b>Próximo</b>.</p><p>Feche-a com <b>×</b>: ela volta na próxima seleção.</p>',
@@ -668,7 +669,7 @@
             tipCtlMauvais: 'Uma autoestrada ou via rápida em mau estado é rara: verifique se é real (obras, troço degradado).',
             tipCtlCourt: (m) => 'Um segmento curto cujo pavimento difere dos dois vizinhos da mesma rua. Cortar uma via por poucos metros de pavimento raramente é útil: abaixo de ' + m + ', é provavelmente um engano.',
             hCouleursT: 'As cores',
-            hCouleursB: 'Cada pavimento tem a sua cor, sobre uma orla branca para se manter legível na vista de satélite. Os pavimentados em cores frias (cinzentos, azuis, violetas), os não pavimentados em cores quentes (laranja, ocre, castanho, azeitona). Mau estado: traços vermelhos orlados de branco. Pavimentados e não pavimentados mantêm-se distintos para os três daltonismos comuns; dentro de uma família, dois pavimentos podem parecer-se: vale o nome (ficha, tabela).',
+            hCouleursB: 'Cada pavimento tem a sua cor, desenhada como contorno dos dois lados da via do WME, com orla branca: a via do WME (e o que outros scripts nela desenham) mantém-se visível ao meio. Os traços de mau estado correm sobre a própria via. Os pavimentados em cores frias (cinzentos, azuis, violetas), os não pavimentados em cores quentes (laranja, ocre, castanho, azeitona). Mau estado: traços vermelhos orlados de branco. Pavimentados e não pavimentados mantêm-se distintos para os três daltonismos comuns; dentro de uma família, dois pavimentos podem parecer-se: vale o nome (ficha, tabela).',
             hCtlT: 'As verificações, uma a uma',
             hFicheT: 'A ficha no mapa',
             hFicheB: '<p>O painel lateral fecha-se assim que algo é selecionado no mapa: a ficha toma o lugar. Mostra o pavimento e o estado do segmento selecionado, com as palavras do WME, e o que isso muda hoje no encaminhamento.</p><p>Com vários segmentos selecionados, dá a distribuição. Ao percorrer as verificações, diz porque o segmento foi assinalado e propõe <b>Seguinte</b>.</p><p>Feche-a com <b>×</b>: volta na seleção seguinte.</p>',
@@ -752,7 +753,7 @@
             tipCtlMauvais: 'כביש מהיר או ראשי במצב גרוע הוא נדיר: בדקו שזה אמיתי (עבודות, קטע פגום).',
             tipCtlCourt: (m) => 'מקטע קצר שפני הכביש שלו שונים משני השכנים באותו רחוב. לחתוך דרך בשביל כמה מטרים של פני כביש מועיל לעתים רחוקות: מתחת ל-' + m + ' זו כנראה טעות.',
             hCouleursT: 'הצבעים',
-            hCouleursB: 'לכל סוג פני כביש צבע משלו, על שוליים לבנים כדי שיהיה קריא גם בתצוגת הלוויין. סלולים בצבעים קרים (אפורים, כחולים, סגולים), לא סלולים בצבעים חמים (כתום, אוקר, חום, זית). מצב גרוע: קווים אדומים עם שוליים לבנים. סלול ולא סלול נשארים נבדלים בשלושת סוגי עיוורון הצבעים הנפוצים; בתוך אותה משפחה שני סוגים עשויים להיראות דומים: השם (כרטיס, טבלה) הוא הקובע.',
+            hCouleursB: 'לכל סוג פני כביש צבע משלו, המצויר כמתאר משני צדי הכביש של WME, עם שוליים לבנים: הכביש של WME (ומה שסקריפטים אחרים מציירים עליו) נשאר גלוי באמצע. קווי המצב הגרוע עוברים על הכביש עצמו. סלולים בצבעים קרים (אפורים, כחולים, סגולים), לא סלולים בצבעים חמים (כתום, אוקר, חום, זית). מצב גרוע: קווים אדומים עם שוליים לבנים. סלול ולא סלול נשארים נבדלים בשלושת סוגי עיוורון הצבעים הנפוצים; בתוך אותה משפחה שני סוגים עשויים להיראות דומים: השם (כרטיס, טבלה) הוא הקובע.',
             hCtlT: 'הבדיקות, אחת אחת',
             hFicheT: 'הכרטיס על המפה',
             hFicheB: '<p>הלוח הצדדי נסגר ברגע שבוחרים משהו במפה: הכרטיס מחליף אותו. הוא מציג את פני הכביש ואת המצב של המקטע הנבחר, במילים של WME, ומה זה משנה היום לניווט.</p><p>כשנבחרים כמה מקטעים, הוא מציג את ההתפלגות. בזמן מעבר על הבדיקות, הוא מסביר למה המקטע מסומן ומציע <b>הבא</b>.</p><p>סגרו אותו עם <b>×</b>: הוא יחזור בבחירה הבאה.</p>',
@@ -806,6 +807,24 @@
         8: '#d4750f', 9: '#a47d09', 10: '#41281b', 11: '#6c6a19',
     };
     const COULEUR_MAUVAIS = '#d50000';
+    // Largeur (px) de la route que WME dessine, par type et par zoom, MESURÉE dans les tuiles de WME (bêta v2.385-6,
+    // Le Tampon, 13/12/2026, médianes) : rues 7 (z16) 9 (z17) 13 (z18-19) ; principales 6 (z14) 12 (z16) ;
+    // secondaires 8 (z14) 11 (z16) 12 (z17) 14 (z18) 15-16 (z19-20) ; autoroutes 14 (z14) 16 (z16) jusqu'à 18.
+    // Colonnes : zoom ≤ 15, 16, 17, ≥ 18. Le contour déborde de la route de m px de couleur de chaque côté
+    // (4 à partir du zoom 18, 3 en dessous), plus 2 px de liseré blanc. Un contour de largeur fixe (21 px) écrasait
+    // la carte au zoom 16 (essai en bêta).
+    const LARGEUR_ROUTE = { 3: [15, 17, 18, 18], 6: [15, 17, 18, 18], 4: [9, 12, 13, 16], 7: [9, 12, 13, 16], 2: [7, 12, 13, 14] };
+    const LARGEUR_RUE = [7, 8, 10, 13];
+    const largeurRoute = (rt, z) => {
+        const t = LARGEUR_ROUTE[rt] || LARGEUR_RUE;
+        return t[z >= 18 ? 3 : z === 17 ? 2 : z === 16 ? 1 : 0];
+    };
+    // Épaisseur d'un trait du contour : 'l' = liseré blanc, 's' = couleur ; les autres traits ont leur w.
+    const epaisseur = (p, z) => {
+        if (p.k !== 'l' && p.k !== 's') return p.w;
+        const m = z >= 18 ? 4 : 3;
+        return largeurRoute(p.rt, z) + 2 * m + (p.k === 'l' ? 4 : 0);
+    };
 
     // Les noms affichés par WME dans la langue de l'éditeur ; à défaut, l'anglais.
     function nomWme(groupe, cle) {
@@ -1100,17 +1119,34 @@
         return { couleur, tirets };
     }
 
+    // Deux calques (0.03.01, retour de MisterLogik le 13/12/2026 : avec WME Color Highlights, qui recolore les routes
+    // de WME en orange et jaune, on ne savait plus qui dessinait quoi, et il fallait couper l'un pour lire l'autre).
+    // Le revêtement est un CONTOUR posé SOUS la route que WME dessine : la route (et ce qu'un autre script y dessine)
+    // reste lisible au milieu, la couleur de WRS déborde de chaque côté. Les tirets « Mauvais » restent AU-DESSUS.
+    const STYLE = {
+        styleContext: {
+            coul: ctx => ctx.feature.properties.c,
+            ep: ctx => epaisseur(ctx.feature.properties, Number(ctx.zoomLevel) || 18),
+            tiret: ctx => ctx.feature.properties.d,
+        },
+        styleRules: [{ style: { strokeColor: '${coul}', strokeWidth: '${ep}', strokeDashstyle: '${tiret}', strokeOpacity: 1, strokeLinecap: 'round', pointerEvents: 'none' } }],
+    };
+    const CALQUES = [CALQUE, CALQUE_T];
     async function poserCalque() {
-        await sdk.Map.addLayer({
-            layerName: CALQUE,
-            styleContext: {
-                coul: ctx => ctx.feature.properties.c,
-                ep: ctx => ctx.feature.properties.w,
-                tiret: ctx => ctx.feature.properties.d,
-            },
-            styleRules: [{ style: { strokeColor: '${coul}', strokeWidth: '${ep}', strokeDashstyle: '${tiret}', strokeOpacity: 1, strokeLinecap: 'round', pointerEvents: 'none' } }],
-        });
-        try { await sdk.Map.setLayerVisibility({ layerName: CALQUE, visibility: !!opts.calque }); } catch (e) { logUneFois('vis', 'visibilité du calque : ' + e.message); }
+        await sdk.Map.addLayer(Object.assign({ layerName: CALQUE }, STYLE));
+        await sdk.Map.addLayer(Object.assign({ layerName: CALQUE_T }, STYLE));
+        // Juste sous les routes de WME (« roads », 2065 en bêta v2.385-6) et au-dessus de l'imagerie (2010). Sans le
+        // z-index, le contour resterait au-dessus et recouvrirait la route : on le dit dans la console.
+        try {
+            const zr = Number(await sdk.Map.getLayerZIndex({ layerName: 'roads' }));
+            let zi = 0;
+            try { zi = Number(await sdk.Map.getLayerZIndex({ layerName: 'satellite_imagery' })) || 0; } catch (e) { }
+            if (zr > 0) await sdk.Map.setLayerZIndex({ layerName: CALQUE, zIndex: Math.max(zr - 5, zi + 1) });
+            else logUneFois('z', 'calque : profondeur des routes de WME illisible, contour laissé au-dessus');
+        } catch (e) { logUneFois('z', 'calque : z-index impossible : ' + e.message); }
+        for (const n of CALQUES) {
+            try { await sdk.Map.setLayerVisibility({ layerName: n, visibility: !!opts.calque }); } catch (e) { logUneFois('vis', 'visibilité du calque : ' + e.message); }
+        }
         try {
             await sdk.LayerSwitcher.addLayerCheckbox({ name: t('calqueNom') });
             await sdk.LayerSwitcher.setLayerCheckboxChecked({ name: t('calqueNom'), isChecked: !!opts.calque });
@@ -1127,7 +1163,7 @@
 
     async function basculerCalque(v) {
         opts.calque = !!v; ecrireOpts();
-        try { await sdk.Map.setLayerVisibility({ layerName: CALQUE, visibility: opts.calque }); } catch (e) { }
+        for (const n of CALQUES) { try { await sdk.Map.setLayerVisibility({ layerName: n, visibility: opts.calque }); } catch (e) { } }
         await dessinerCalque();
         try { await sdk.LayerSwitcher.setLayerCheckboxChecked({ name: t('calqueNom'), isChecked: opts.calque }); } catch (e) { }
         const cb = document.getElementById('wrs-opt-calque');
@@ -1144,38 +1180,48 @@
     // Dessin INCRÉMENTAL : seuls les segments qui apparaissent, disparaissent ou changent d'aspect (ou de tracé)
     // sont retirés et ajoutés. Tout redessiner à chaque déplacement coûtait ~1 s de gel en mode « Les deux »
     // (Saint-Denis, zoom 15, 2 540 segments colorés : trois tâches de ~350 ms par déplacement, mesuré le 13/12/2026).
-    const dessines = new Map();   // id de segment ⇒ { cle, fids }
+    const dessines = new Map();   // id de segment ⇒ { cle, c: ids du contour, t: ids des tirets }
     const traitsDe = (s, a) => {
-        const f = [];
-        // Liseré blanc sous la couleur : le trait reste lisible sur le satellite comme sur le fond clair.
+        const c = [], t = [];
+        // Contour : liseré blanc puis couleur, plus larges que la route de WME qui les recouvre au milieu. Il reste
+        // 3 ou 4 px de couleur et 2 px de blanc de chaque côté : la couleur est donc toujours vue sur le blanc, comme au
+        // banc de palette (tools/banc-palette.js), et le blanc la détache du satellite.
+        // L'épaisseur se calcule au dessin selon le zoom (epaisseur) : le trait porte son type de route.
         if (a.couleur) {
-            f.push({ type: 'Feature', id: 'wrs-l-' + s.id, geometry: s.geometry, properties: { c: '#ffffff', w: 11, d: 'solid' } });
-            f.push({ type: 'Feature', id: 'wrs-s-' + s.id, geometry: s.geometry, properties: { c: a.couleur, w: 7, d: 'solid' } });
+            c.push({ type: 'Feature', id: 'wrs-l-' + s.id, geometry: s.geometry, properties: { c: '#ffffff', k: 'l', rt: s.roadType, d: 'solid' } });
+            c.push({ type: 'Feature', id: 'wrs-s-' + s.id, geometry: s.geometry, properties: { c: a.couleur, k: 's', rt: s.roadType, d: 'solid' } });
         }
         // Tirets rouges bordés de blanc : rouge seul sur orange (non bitumé) ne se voyait pas (essai en bêta, 13/12).
         // WME étire le motif NOMMÉ selon l'épaisseur ('dash' = 4 × w : rouge w3 ⇒ 12,12), mais pas un motif
         // écrit en chiffres, rendu tel quel (relevé dans le DOM le 13/12/2026 : « 2 2 » ⇒ 2,2). Le liseré
         // blanc reçoit donc « 12 12 » en pixels : même pas que le rouge, chaque tiret a son liseré.
         if (a.tirets) {
-            f.push({ type: 'Feature', id: 'wrs-h-' + s.id, geometry: s.geometry, properties: { c: '#ffffff', w: 6, d: '12 12' } });
-            f.push({ type: 'Feature', id: 'wrs-c-' + s.id, geometry: s.geometry, properties: { c: COULEUR_MAUVAIS, w: 3, d: 'dash' } });
+            t.push({ type: 'Feature', id: 'wrs-h-' + s.id, geometry: s.geometry, properties: { c: '#ffffff', w: 6, d: '12 12' } });
+            t.push({ type: 'Feature', id: 'wrs-c-' + s.id, geometry: s.geometry, properties: { c: COULEUR_MAUVAIS, w: 3, d: 'dash' } });
         }
-        return f;
+        return { c, t };
     };
-    // L'empreinte d'un segment dessiné : son aspect et son tracé (nombre de points, premier, milieu, dernier).
+    // L'empreinte d'un segment dessiné : son aspect, son type (largeur du contour) et son tracé (nombre de points,
+    // premier, milieu, dernier).
     const empreinte = (s, a) => {
         const c = s.geometry.coordinates, m = c[c.length >> 1];
-        return (a.couleur || '') + '|' + a.tirets + '|' + c.length + '|' + c[0] + '|' + m + '|' + c[c.length - 1];
+        return (a.couleur || '') + '|' + a.tirets + '|' + s.roadType + '|' + c.length + '|' + c[0] + '|' + m + '|' + c[c.length - 1];
     };
     async function toutVider() {
         dessines.clear();
-        try { await sdk.Map.removeAllFeaturesFromLayer({ layerName: CALQUE }); } catch (e) { logUneFois('vider', 'calque : ' + e.message); }
+        for (const n of CALQUES) {
+            try { await sdk.Map.removeAllFeaturesFromLayer({ layerName: n }); } catch (e) { logUneFois('vider', 'calque : ' + e.message); }
+        }
     }
-    async function ajouterTraits(f) {
+    async function ajouterA(layerName, f) {
         if (!f.length) return;
         // Sans validation (O(n²) sinon, mesuré sur les gros lots) ; repli sur la méthode validée si elle disparaît.
-        if (typeof sdk.Map.dangerouslyAddFeaturesToLayerWithoutValidation === 'function') await sdk.Map.dangerouslyAddFeaturesToLayerWithoutValidation({ layerName: CALQUE, features: f });
-        else await sdk.Map.addFeaturesToLayer({ layerName: CALQUE, features: f });
+        if (typeof sdk.Map.dangerouslyAddFeaturesToLayerWithoutValidation === 'function') await sdk.Map.dangerouslyAddFeaturesToLayerWithoutValidation({ layerName, features: f });
+        else await sdk.Map.addFeaturesToLayer({ layerName, features: f });
+    }
+    async function ajouterTraits(tr) {
+        await ajouterA(CALQUE, tr.c);
+        await ajouterA(CALQUE_T, tr.t);
     }
     async function dessinerMaintenant() {
         // Calque masqué ou script en sommeil : rien de dessiné (il sera dessiné quand on le réaffiche).
@@ -1186,29 +1232,30 @@
             const a = aspect(s, opts.mode);
             if (a.couleur || a.tirets) voulu.set(s.id, { s, a, cle: empreinte(s, a) });
         }
-        const retirer = [];
+        const retC = [], retT = [];
         for (const [id, d] of dessines) {
             const v = voulu.get(id);
-            if (!v || v.cle !== d.cle) { retirer.push(...d.fids); dessines.delete(id); }
+            if (!v || v.cle !== d.cle) { retC.push(...d.c); retT.push(...d.t); dessines.delete(id); }
         }
-        const ajout = [];
+        const ajout = { c: [], t: [] };
+        const noter = (id, v, tr) => dessines.set(id, { cle: v.cle, c: tr.c.map(x => x.id), t: tr.t.map(x => x.id) });
         for (const [id, v] of voulu) {
             if (dessines.has(id)) continue;
-            const f = traitsDe(v.s, v.a);
-            ajout.push(...f);
-            dessines.set(id, { cle: v.cle, fids: f.map(x => x.id) });
+            const tr = traitsDe(v.s, v.a);
+            ajout.c.push(...tr.c); ajout.t.push(...tr.t);
+            noter(id, v, tr);
         }
-        if (retirer.length) {
-            try { await sdk.Map.removeFeaturesFromLayer({ layerName: CALQUE, featureIds: retirer }); }
-            catch (e) {
-                // Repli : tout redessiner plutôt que laisser un trait périmé.
-                logUneFois('retirer:' + e.message, 'calque (retrait) : ' + e.message);
-                await toutVider();
-                const tout = [];
-                for (const [id, v] of voulu) { const f = traitsDe(v.s, v.a); tout.push(...f); dessines.set(id, { cle: v.cle, fids: f.map(x => x.id) }); }
-                await ajouterTraits(tout);
-                return;
-            }
+        try {
+            if (retC.length) await sdk.Map.removeFeaturesFromLayer({ layerName: CALQUE, featureIds: retC });
+            if (retT.length) await sdk.Map.removeFeaturesFromLayer({ layerName: CALQUE_T, featureIds: retT });
+        } catch (e) {
+            // Repli : tout redessiner plutôt que laisser un trait périmé.
+            logUneFois('retirer:' + e.message, 'calque (retrait) : ' + e.message);
+            await toutVider();
+            const tout = { c: [], t: [] };
+            for (const [id, v] of voulu) { const tr = traitsDe(v.s, v.a); tout.c.push(...tr.c); tout.t.push(...tr.t); noter(id, v, tr); }
+            await ajouterTraits(tout);
+            return;
         }
         await ajouterTraits(ajout);
     }
