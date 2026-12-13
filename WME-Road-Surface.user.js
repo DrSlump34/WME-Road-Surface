@@ -9,7 +9,7 @@
 // @name:he      WME Road Surface
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNOSAyaDZsNyAyMEgyeiIgZmlsbD0iIzNhM2Y0NyIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik05LjI1IDIuN2g1LjVsMi4xIDUuNkg3LjE1eiIgZmlsbD0iI2Q0NzUwZiIvPjxwYXRoIGQ9Ik03LjE1IDguM2g5LjdsMS43NSA0LjlINS40eiIgZmlsbD0iIzlhYTNhYiIvPjxwYXRoIGQ9Ik02LjYgMTAuN2gxMC44TTEyIDguM3YyLjRNOS42IDEwLjd2Mi41TTE0LjQgMTAuN3YyLjUiIHN0cm9rZT0iIzZiNzM3YiIgc3Ryb2tlLXdpZHRoPSIuOCIvPjxwYXRoIGQ9Ik0xMC42IDQuNmguMDFNMTMgNS44aC4wMU0xMS42IDYuOWguMDEiIHN0cm9rZT0iIzdhM2QwNSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMiAxNXYyLjZNMTIgMTkuNnYxLjYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==
 // @namespace    https://github.com/DrSlump34
-// @version      0.02.10
+// @version      0.03.00
 // @description  Shows road surface and road condition (Project Manta) on the map, counts them in the visible area and flags inconsistencies. Read only: it never edits the map. At startup it reads on GitHub its minimum version and its per-country rules; a withdrawn or modified copy does not start. It checks GreasyFork for updates once a day. Nothing about you or the map is sent.
 // @description:fr Montre le revêtement et l'état des routes (Project Manta) sur la carte, les compte dans la zone affichée et signale les incohérences. Lecture seule : il ne modifie jamais la carte. Au démarrage, il lit sur GitHub sa version minimale et ses règles par pays ; une version retirée ou modifiée ne démarre pas. Il cherche une mise à jour sur GreasyFork une fois par jour. Rien sur vous ni sur la carte n'est envoyé.
 // @description:de Zeigt Fahrbahnbelag und Straßenzustand (Project Manta) auf der Karte, zählt sie im sichtbaren Bereich und meldet Widersprüche. Nur lesend: ändert die Karte nie. Beim Start liest es auf GitHub seine Mindestversion und seine Länderregeln; eine zurückgezogene oder veränderte Kopie startet nicht. Einmal täglich sucht es auf GreasyFork nach Updates. Es wird nichts über Sie oder die Karte gesendet.
@@ -110,10 +110,14 @@
             ctlRapide: 'Freeway, major highway or ramp unpaved',
             ctlDrapeau: 'Surface and “Unpaved” flag disagree',
             ctlMauvais: 'Poor condition on a freeway or major highway',
-            ctlCourt: (m) => 'Surface changes on a short stretch (under ' + m + ' m)',
+            ctlCourt: (m) => 'Surface changes on a short stretch (under ' + m + ')',
             ctlTip: 'Click: show the first one',
             btnSuivant: 'Show next',
             ctlAucun: 'Nothing to check in this area.',
+            ctlOff: 'off',
+            tipCtlBasc: 'Turn this check on or off (remembered on this computer).',
+            ctlPays: 'Not used in this country.',
+            ficheEffetIncertain: 'Routing today: uncertain, the old “Unpaved” box and the surface disagree. The condition has no effect yet.',
             secAide: 'Help',
             hCommentT: 'How does it work?',
             hCommentB: '<p>The script reads the surface and the condition of every segment loaded on screen, colors them on a layer of its own and counts them.</p><p>Modes: <b>Surface</b> colors every surface, <b>Condition</b> marks only Poor roads (red dashes), <b>Both</b> combines them, <b>Unusual</b> hides {P1} + {E1}, the default case.</p><p>The checks list segments that are probably wrong. Click a line, or <b>Show next</b>: the segment is selected and centered, and the card on the map tells you why.</p><p>Routing today: an unpaved surface is treated like the old “Unpaved” box; the condition has no effect yet.</p>',
@@ -143,7 +147,8 @@
             reglesPropres: 'These values are specific to this country.',
             reglesDefaut: 'No specific rules for this country: these are the default values.',
             reglesInjoignable: 'The country rules could not be loaded: these are the default values.',
-            reglesValeurs: (a, b, c, m) => 'Unpaved check: ' + a + '. Poor condition check: ' + b + '. Off-road check: ' + c + '. Short section: under ' + m + ' m.',
+            reglesFutur: 'The country rules are in a newer format than this script: update it. These are the default values.',
+            reglesValeurs: (a, b, c, m) => 'Unpaved check: ' + a + '. Poor condition check: ' + b + '. Off-road check: ' + c + '. Short section: under ' + m + '.',
             calqueNom: 'Road surface (WRS)',
             tipCalque: 'Shows or hides the colored layer. Same as its box in the map Layers menu.',
             tipFiche: 'Shows a small card on the map when segments are selected: surface, condition, routing effect, and why a check flags it.',
@@ -157,7 +162,7 @@
             tipCtlRapide: 'Freeways, major highways and ramps are almost always paved. The road types concerned depend on your country’s rules.',
             tipCtlDrapeau: 'WME keeps the old “Unpaved” flag in step with the surface. If they disagree, one of them is wrong.',
             tipCtlMauvais: 'A freeway or major highway in Poor condition is rare: check that it is real (works, damaged section).',
-            tipCtlCourt: (m) => 'A short segment whose surface differs from both neighbours of the same street. Cutting a road for a few meters of surface is rarely useful: under ' + m + ' m it is probably a slip.',
+            tipCtlCourt: (m) => 'A short segment whose surface differs from both neighbours of the same street. Cutting a road for a few meters of surface is rarely useful: under ' + m + ' it is probably a slip.',
             hCouleursT: 'The colors',
             hCouleursB: 'Each surface has its own color, on a white edge so that it reads on the satellite view too. Paved surfaces are in cool colors (greys, blues, violets), unpaved ones in warm colors (orange, ochre, brown, olive). Poor condition: red dashes edged with white. Paved and unpaved stay distinct for the three common color blindnesses; within one family two surfaces may look alike: the name (card, table) is what counts.',
             hCtlT: 'The checks, one by one',
@@ -189,10 +194,14 @@
             ctlRapide: 'Autoroute, voie rapide ou bretelle non bitumée',
             ctlDrapeau: 'Revêtement et case « Non bitumée » en désaccord',
             ctlMauvais: 'Mauvais état sur autoroute ou voie rapide',
-            ctlCourt: (m) => 'Revêtement changé sur un tronçon court (moins de ' + m + ' m)',
+            ctlCourt: (m) => 'Revêtement changé sur un tronçon court (moins de ' + m + ')',
             ctlTip: 'Clic : voir le premier',
             btnSuivant: 'Voir le suivant',
             ctlAucun: 'Rien à vérifier dans cette zone.',
+            ctlOff: 'désactivé',
+            tipCtlBasc: 'Activer ou désactiver ce contrôle (retenu sur cet ordinateur).',
+            ctlPays: 'Non utilisé dans ce pays.',
+            ficheEffetIncertain: 'Routage aujourd’hui : incertain, l’ancienne case « Non bitumée » et le revêtement se contredisent. L’état n’a pas encore d’effet.',
             secAide: 'Aide',
             hCommentT: 'Comment ça marche ?',
             hCommentB: '<p>Le script lit le revêtement et l’état de chaque segment chargé à l’écran, les colore sur un calque à lui et les compte.</p><p>Modes : <b>Revêtement</b> colore tous les revêtements, <b>État</b> ne marque que les routes en Mauvais état (tirets rouges), <b>Les deux</b> combine, <b>L’inhabituel</b> masque {P1} + {E1}, le cas par défaut.</p><p>Les contrôles listent les segments probablement faux. Cliquez une ligne, ou <b>Voir le suivant</b> : le segment est sélectionné et centré, et la fiche sur la carte dit pourquoi.</p><p>Routage aujourd’hui : un revêtement non bitumé compte comme l’ancienne case « Non bitumée » ; l’état n’a pas encore d’effet.</p>',
@@ -222,7 +231,8 @@
             reglesPropres: 'Ces valeurs sont propres à ce pays.',
             reglesDefaut: 'Pas de règle propre à ce pays : ce sont les valeurs par défaut.',
             reglesInjoignable: 'Les règles des pays n’ont pas pu être chargées : ce sont les valeurs par défaut.',
-            reglesValeurs: (a, b, c, m) => 'Contrôle « non bitumé » : ' + a + '. Contrôle « mauvais état » : ' + b + '. Contrôle « chemin de terre » : ' + c + '. Tronçon court : moins de ' + m + ' m.',
+            reglesFutur: 'Les règles des pays sont dans un format plus récent que ce script : mettez-le à jour. Ce sont les valeurs par défaut.',
+            reglesValeurs: (a, b, c, m) => 'Contrôle « non bitumé » : ' + a + '. Contrôle « mauvais état » : ' + b + '. Contrôle « chemin de terre » : ' + c + '. Tronçon court : moins de ' + m + '.',
             calqueNom: 'Revêtement (WRS)',
             tipCalque: 'Affiche ou masque le calque coloré. Même effet que sa case dans le menu « Calques » de la carte.',
             tipFiche: 'Affiche une petite fiche sur la carte quand des segments sont sélectionnés : revêtement, état, effet sur le routage, et pourquoi un contrôle le signale.',
@@ -236,7 +246,7 @@
             tipCtlRapide: 'Autoroutes, voies rapides et bretelles sont presque toujours bitumées. Les types de route concernés dépendent des règles de votre pays.',
             tipCtlDrapeau: 'WME garde l’ancienne case « Non bitumée » accordée au revêtement. S’ils se contredisent, l’un des deux est faux.',
             tipCtlMauvais: 'Une autoroute ou une voie rapide en Mauvais état est rare : vérifiez que c’est réel (travaux, tronçon dégradé).',
-            tipCtlCourt: (m) => 'Un segment court dont le revêtement diffère de ses deux voisins de la même rue. Couper une voie pour quelques mètres de revêtement sert rarement : sous ' + m + ' m, c’est sans doute une erreur.',
+            tipCtlCourt: (m) => 'Un segment court dont le revêtement diffère de ses deux voisins de la même rue. Couper une voie pour quelques mètres de revêtement sert rarement : sous ' + m + ', c’est sans doute une erreur.',
             hCouleursT: 'Les couleurs',
             hCouleursB: 'Chaque revêtement a sa couleur, sur un liseré blanc pour rester lisible sur le satellite. Les bitumés sont en couleurs froides (gris, bleus, violets), les non bitumés en couleurs chaudes (orange, ocre, brun, olive). Mauvais état : tirets rouges bordés de blanc. Bitumés et non bitumés restent distincts pour les trois daltonismes courants ; à l’intérieur d’une famille, deux revêtements peuvent se ressembler : le nom (fiche, tableau) fait foi.',
             hCtlT: 'Les contrôles, un par un',
@@ -268,10 +278,14 @@
             ctlRapide: 'Autobahn, Schnellstraße oder Rampe unbefestigt',
             ctlDrapeau: 'Belag und Kästchen „Unbefestigt“ widersprechen sich',
             ctlMauvais: 'Schlechter Zustand auf Autobahn oder Schnellstraße',
-            ctlCourt: (m) => 'Belagwechsel auf kurzem Abschnitt (unter ' + m + ' m)',
+            ctlCourt: (m) => 'Belagwechsel auf kurzem Abschnitt (unter ' + m + ')',
             ctlTip: 'Klick: das erste anzeigen',
             btnSuivant: 'Nächstes zeigen',
             ctlAucun: 'In diesem Bereich gibt es nichts zu prüfen.',
+            ctlOff: 'aus',
+            tipCtlBasc: 'Diese Prüfung ein- oder ausschalten (auf diesem Rechner gespeichert).',
+            ctlPays: 'In diesem Land nicht verwendet.',
+            ficheEffetIncertain: 'Routing heute: unsicher, das alte Kästchen „Unbefestigt“ und der Belag widersprechen sich. Der Zustand wirkt noch nicht.',
             secAide: 'Hilfe',
             hCommentT: 'Wie funktioniert es?',
             hCommentB: '<p>Das Skript liest Belag und Zustand jedes geladenen Segments, färbt sie auf einer eigenen Ebene ein und zählt sie.</p><p>Modi: <b>Belag</b> färbt jeden Belag, <b>Zustand</b> markiert nur schlechte Straßen (rote Striche), <b>Beides</b> kombiniert, <b>Auffälliges</b> blendet {P1} + {E1} aus, den Normalfall.</p><p>Die Prüfungen listen vermutlich falsche Segmente. Klicken Sie eine Zeile oder <b>Nächstes zeigen</b>: das Segment wird ausgewählt und zentriert, die Karte nennt den Grund.</p><p>Routing heute: ein unbefestigter Belag zählt wie das alte Kästchen „Unbefestigt“; der Zustand wirkt noch nicht.</p>',
@@ -301,7 +315,8 @@
             reglesPropres: 'Diese Werte gelten eigens für dieses Land.',
             reglesDefaut: 'Keine eigenen Regeln für dieses Land: es gelten die Standardwerte.',
             reglesInjoignable: 'Die Länderregeln konnten nicht geladen werden: es gelten die Standardwerte.',
-            reglesValeurs: (a, b, c, m) => 'Prüfung „unbefestigt“: ' + a + '. Prüfung „schlechter Zustand“: ' + b + '. Prüfung „Feldweg“: ' + c + '. Kurzer Abschnitt: unter ' + m + ' m.',
+            reglesFutur: 'Die Länderregeln haben ein neueres Format als dieses Skript: bitte aktualisieren. Es gelten die Standardwerte.',
+            reglesValeurs: (a, b, c, m) => 'Prüfung „unbefestigt“: ' + a + '. Prüfung „schlechter Zustand“: ' + b + '. Prüfung „Feldweg“: ' + c + '. Kurzer Abschnitt: unter ' + m + '.',
             calqueNom: 'Fahrbahnbelag (WRS)',
             tipCalque: 'Blendet die farbige Ebene ein oder aus. Gleiche Wirkung wie ihr Kästchen im Menü „Ebenen“ der Karte.',
             tipFiche: 'Zeigt bei ausgewählten Segmenten eine kleine Karte auf der Karte: Belag, Zustand, Wirkung auf das Routing und warum eine Prüfung sie meldet.',
@@ -315,7 +330,7 @@
             tipCtlRapide: 'Autobahnen, Schnellstraßen und Rampen sind fast immer befestigt. Die betroffenen Straßentypen hängen von den Regeln Ihres Landes ab.',
             tipCtlDrapeau: 'WME hält das alte Kästchen „Unbefestigt“ im Einklang mit dem Belag. Widersprechen sie sich, ist eines davon falsch.',
             tipCtlMauvais: 'Eine Autobahn oder Schnellstraße in schlechtem Zustand ist selten: prüfen Sie, ob es stimmt (Baustelle, beschädigter Abschnitt).',
-            tipCtlCourt: (m) => 'Ein kurzes Segment, dessen Belag sich von beiden Nachbarn derselben Straße unterscheidet. Eine Straße für wenige Meter Belag zu teilen, bringt selten etwas: unter ' + m + ' m ist es wohl ein Versehen.',
+            tipCtlCourt: (m) => 'Ein kurzes Segment, dessen Belag sich von beiden Nachbarn derselben Straße unterscheidet. Eine Straße für wenige Meter Belag zu teilen, bringt selten etwas: unter ' + m + ' ist es wohl ein Versehen.',
             hCouleursT: 'Die Farben',
             hCouleursB: 'Jeder Belag hat seine Farbe, auf einem weißen Rand, damit er auch auf dem Satellitenbild lesbar bleibt. Befestigte Beläge in kühlen Farben (Grau, Blau, Violett), unbefestigte in warmen Farben (Orange, Ocker, Braun, Oliv). Schlechter Zustand: rote, weiß umrandete Striche. Befestigt und unbefestigt bleiben bei den drei häufigen Farbsehschwächen unterscheidbar; innerhalb einer Familie können sich zwei Beläge ähneln: der Name (kleine Karte, Tabelle) zählt.',
             hCtlT: 'Die Prüfungen im Einzelnen',
@@ -347,10 +362,14 @@
             ctlRapide: 'Autopista, autovía o ramal sin pavimentar',
             ctlDrapeau: 'Firme y casilla «Sin pavimentar» en desacuerdo',
             ctlMauvais: 'Mal estado en autopista o autovía',
-            ctlCourt: (m) => 'Cambio de firme en un tramo corto (menos de ' + m + ' m)',
+            ctlCourt: (m) => 'Cambio de firme en un tramo corto (menos de ' + m + ')',
             ctlTip: 'Clic: ver el primero',
             btnSuivant: 'Ver el siguiente',
             ctlAucun: 'Nada que revisar en esta zona.',
+            ctlOff: 'desactivado',
+            tipCtlBasc: 'Activar o desactivar este control (se recuerda en este ordenador).',
+            ctlPays: 'No se usa en este país.',
+            ficheEffetIncertain: 'Enrutamiento hoy: incierto, la antigua casilla «Sin pavimentar» y el firme se contradicen. El estado aún no tiene efecto.',
             secAide: 'Ayuda',
             hCommentT: '¿Cómo funciona?',
             hCommentB: '<p>El script lee el firme y el estado de cada segmento cargado en pantalla, los colorea en una capa propia y los cuenta.</p><p>Modos: <b>Firme</b> colorea todos los firmes, <b>Estado</b> solo marca las vías en mal estado (trazos rojos), <b>Ambos</b> combina, <b>Lo inusual</b> oculta {P1} + {E1}, el caso por defecto.</p><p>Los controles listan segmentos probablemente erróneos. Haga clic en una línea o en <b>Ver el siguiente</b>: el segmento se selecciona y se centra, y la ficha del mapa explica por qué.</p><p>Enrutamiento hoy: un firme sin pavimentar cuenta como la antigua casilla «Sin pavimentar»; el estado aún no tiene efecto.</p>',
@@ -380,7 +399,8 @@
             reglesPropres: 'Estos valores son propios de este país.',
             reglesDefaut: 'No hay reglas propias de este país: son los valores por defecto.',
             reglesInjoignable: 'No se pudieron cargar las reglas de los países: son los valores por defecto.',
-            reglesValeurs: (a, b, c, m) => 'Control «sin pavimentar»: ' + a + '. Control «mal estado»: ' + b + '. Control «camino de tierra»: ' + c + '. Tramo corto: menos de ' + m + ' m.',
+            reglesFutur: 'Las reglas de los países tienen un formato más reciente que este script: actualícelo. Son los valores por defecto.',
+            reglesValeurs: (a, b, c, m) => 'Control «sin pavimentar»: ' + a + '. Control «mal estado»: ' + b + '. Control «camino de tierra»: ' + c + '. Tramo corto: menos de ' + m + '.',
             calqueNom: 'Firme (WRS)',
             tipCalque: 'Muestra u oculta la capa de colores. Mismo efecto que su casilla en el menú «Capas» del mapa.',
             tipFiche: 'Muestra una pequeña ficha en el mapa cuando hay segmentos seleccionados: firme, estado, efecto en el enrutamiento y por qué un control lo señala.',
@@ -394,7 +414,7 @@
             tipCtlRapide: 'Autopistas, autovías y ramales casi siempre están pavimentados. Los tipos de vía afectados dependen de las reglas de su país.',
             tipCtlDrapeau: 'WME mantiene la antigua casilla «Sin pavimentar» acorde con el firme. Si se contradicen, uno de los dos está mal.',
             tipCtlMauvais: 'Una autopista o autovía en mal estado es rara: compruebe que es real (obras, tramo deteriorado).',
-            tipCtlCourt: (m) => 'Un segmento corto cuyo firme difiere de sus dos vecinos de la misma calle. Cortar una vía por unos metros de firme rara vez sirve: por debajo de ' + m + ' m, probablemente es un error.',
+            tipCtlCourt: (m) => 'Un segmento corto cuyo firme difiere de sus dos vecinos de la misma calle. Cortar una vía por unos metros de firme rara vez sirve: por debajo de ' + m + ', probablemente es un error.',
             hCouleursT: 'Los colores',
             hCouleursB: 'Cada firme tiene su color, sobre un borde blanco para que se lea también en la vista satélite. Los pavimentados van en colores fríos (grises, azules, violetas), los no pavimentados en colores cálidos (naranja, ocre, marrón, oliva). Mal estado: trazos rojos bordeados de blanco. Pavimentados y no pavimentados siguen siendo distintos para los tres daltonismos comunes; dentro de una familia, dos firmes pueden parecerse: el nombre (ficha, tabla) es lo que cuenta.',
             hCtlT: 'Los controles, uno por uno',
@@ -426,10 +446,14 @@
             ctlRapide: 'Autostrada, superstrada o rampa non asfaltata',
             ctlDrapeau: 'Fondo e casella «Non asfaltata» in disaccordo',
             ctlMauvais: 'Cattivo stato su autostrada o superstrada',
-            ctlCourt: (m) => 'Cambio di fondo su un tratto breve (meno di ' + m + ' m)',
+            ctlCourt: (m) => 'Cambio di fondo su un tratto breve (meno di ' + m + ')',
             ctlTip: 'Clic: vedi il primo',
             btnSuivant: 'Vedi il successivo',
             ctlAucun: 'Niente da controllare in quest’area.',
+            ctlOff: 'disattivato',
+            tipCtlBasc: 'Attiva o disattiva questo controllo (memorizzato su questo computer).',
+            ctlPays: 'Non usato in questo paese.',
+            ficheEffetIncertain: 'Instradamento oggi: incerto, la vecchia casella «Non asfaltata» e il fondo si contraddicono. Lo stato non ha ancora effetto.',
             secAide: 'Aiuto',
             hCommentT: 'Come funziona?',
             hCommentB: '<p>Lo script legge il fondo e lo stato di ogni segmento caricato sullo schermo, li colora su un livello proprio e li conta.</p><p>Modalità: <b>Fondo</b> colora tutti i fondi, <b>Stato</b> segna solo le strade in cattivo stato (trattini rossi), <b>Entrambi</b> combina, <b>L’insolito</b> nasconde {P1} + {E1}, il caso predefinito.</p><p>I controlli elencano segmenti probabilmente errati. Clicca una riga o <b>Vedi il successivo</b>: il segmento viene selezionato e centrato, e la scheda sulla mappa spiega perché.</p><p>Instradamento oggi: un fondo non asfaltato conta come la vecchia casella «Non asfaltata»; lo stato non ha ancora effetto.</p>',
@@ -459,7 +483,8 @@
             reglesPropres: 'Questi valori sono propri di questo paese.',
             reglesDefaut: 'Nessuna regola propria per questo paese: sono i valori predefiniti.',
             reglesInjoignable: 'Non è stato possibile caricare le regole dei paesi: sono i valori predefiniti.',
-            reglesValeurs: (a, b, c, m) => 'Controllo «non asfaltato»: ' + a + '. Controllo «cattivo stato»: ' + b + '. Controllo «strada sterrata»: ' + c + '. Tratto corto: sotto ' + m + ' m.',
+            reglesFutur: 'Le regole dei paesi hanno un formato più recente di questo script: aggiornalo. Sono i valori predefiniti.',
+            reglesValeurs: (a, b, c, m) => 'Controllo «non asfaltato»: ' + a + '. Controllo «cattivo stato»: ' + b + '. Controllo «strada sterrata»: ' + c + '. Tratto corto: sotto ' + m + '.',
             calqueNom: 'Fondo stradale (WRS)',
             tipCalque: 'Mostra o nasconde il livello colorato. Stesso effetto della sua casella nel menu «Livelli» della mappa.',
             tipFiche: 'Mostra una piccola scheda sulla mappa quando ci sono segmenti selezionati: fondo, stato, effetto sull’instradamento e perché un controllo lo segnala.',
@@ -473,7 +498,7 @@
             tipCtlRapide: 'Autostrade, superstrade e rampe sono quasi sempre asfaltate. I tipi di strada interessati dipendono dalle regole del tuo paese.',
             tipCtlDrapeau: 'WME tiene la vecchia casella «Non asfaltata» in accordo con il fondo. Se si contraddicono, uno dei due è sbagliato.',
             tipCtlMauvais: 'Un’autostrada o superstrada in cattivo stato è rara: verifica che sia reale (lavori, tratto dissestato).',
-            tipCtlCourt: (m) => 'Un segmento corto il cui fondo differisce dai due vicini della stessa via. Tagliare una strada per pochi metri di fondo serve di rado: sotto ' + m + ' m, è probabilmente un errore.',
+            tipCtlCourt: (m) => 'Un segmento corto il cui fondo differisce dai due vicini della stessa via. Tagliare una strada per pochi metri di fondo serve di rado: sotto ' + m + ', è probabilmente un errore.',
             hCouleursT: 'I colori',
             hCouleursB: 'Ogni fondo ha il suo colore, su un bordo bianco per restare leggibile anche sul satellite. Gli asfaltati in colori freddi (grigi, blu, viola), i non asfaltati in colori caldi (arancio, ocra, marrone, oliva). Cattivo stato: trattini rossi bordati di bianco. Asfaltati e non asfaltati restano distinti per i tre daltonismi più comuni; all’interno di una famiglia due fondi possono somigliarsi: fa fede il nome (scheda, tabella).',
             hCtlT: 'I controlli, uno per uno',
@@ -505,10 +530,14 @@
             ctlRapide: 'Rodovia expressa, rodovia principal ou acesso não pavimentado',
             ctlDrapeau: 'Pavimento e caixa “Não pavimentada” em desacordo',
             ctlMauvais: 'Condição ruim em rodovia expressa ou principal',
-            ctlCourt: (m) => 'Troca de pavimento num trecho curto (menos de ' + m + ' m)',
+            ctlCourt: (m) => 'Troca de pavimento num trecho curto (menos de ' + m + ')',
             ctlTip: 'Clique: ver o primeiro',
             btnSuivant: 'Ver o próximo',
             ctlAucun: 'Nada a verificar nesta área.',
+            ctlOff: 'desativada',
+            tipCtlBasc: 'Ativar ou desativar esta verificação (lembrado neste computador).',
+            ctlPays: 'Não usada neste país.',
+            ficheEffetIncertain: 'Roteamento hoje: incerto, a antiga caixa “Não pavimentada” e o pavimento se contradizem. A condição ainda não tem efeito.',
             secAide: 'Ajuda',
             hCommentT: 'Como funciona?',
             hCommentB: '<p>O script lê o pavimento e a condição de cada segmento carregado na tela, colore-os numa camada própria e conta-os.</p><p>Modos: <b>Pavimento</b> colore todos os pavimentos, <b>Condição</b> marca só as vias em condição ruim (traços vermelhos), <b>Ambos</b> combina, <b>O incomum</b> oculta {P1} + {E1}, o caso padrão.</p><p>As verificações listam segmentos provavelmente errados. Clique numa linha ou em <b>Ver o próximo</b>: o segmento é selecionado e centralizado, e a ficha no mapa diz por quê.</p><p>Roteamento hoje: um pavimento não pavimentado conta como a antiga caixa “Não pavimentada”; a condição ainda não tem efeito.</p>',
@@ -538,7 +567,8 @@
             reglesPropres: 'Estes valores são próprios deste país.',
             reglesDefaut: 'Não há regras próprias deste país: são os valores padrão.',
             reglesInjoignable: 'Não foi possível carregar as regras dos países: são os valores padrão.',
-            reglesValeurs: (a, b, c, m) => 'Verificação “não pavimentado”: ' + a + '. Verificação “condição ruim”: ' + b + '. Verificação “estrada de terra”: ' + c + '. Trecho curto: menos de ' + m + ' m.',
+            reglesFutur: 'As regras dos países estão num formato mais recente que este script: atualize-o. São os valores padrão.',
+            reglesValeurs: (a, b, c, m) => 'Verificação “não pavimentado”: ' + a + '. Verificação “condição ruim”: ' + b + '. Verificação “estrada de terra”: ' + c + '. Trecho curto: menos de ' + m + '.',
             calqueNom: 'Pavimento (WRS)',
             tipCalque: 'Mostra ou oculta a camada colorida. Mesmo efeito da caixa dela no menu “Camadas” do mapa.',
             tipFiche: 'Mostra uma pequena ficha no mapa quando há segmentos selecionados: pavimento, condição, efeito no roteamento e por que uma verificação o aponta.',
@@ -552,7 +582,7 @@
             tipCtlRapide: 'Rodovias expressas, rodovias principais e acessos quase sempre são pavimentados. Os tipos de via em questão dependem das regras do seu país.',
             tipCtlDrapeau: 'O WME mantém a antiga caixa “Não pavimentada” de acordo com o pavimento. Se eles se contradizem, um dos dois está errado.',
             tipCtlMauvais: 'Uma rodovia expressa ou principal em condição ruim é rara: verifique se é real (obras, trecho danificado).',
-            tipCtlCourt: (m) => 'Um segmento curto cujo pavimento difere dos dois vizinhos da mesma rua. Cortar uma via por poucos metros de pavimento raramente é útil: abaixo de ' + m + ' m, provavelmente é um engano.',
+            tipCtlCourt: (m) => 'Um segmento curto cujo pavimento difere dos dois vizinhos da mesma rua. Cortar uma via por poucos metros de pavimento raramente é útil: abaixo de ' + m + ', provavelmente é um engano.',
             hCouleursT: 'As cores',
             hCouleursB: 'Cada pavimento tem sua cor, sobre uma borda branca para continuar legível na vista de satélite. Os pavimentados em cores frias (cinzas, azuis, violetas), os não pavimentados em cores quentes (laranja, ocre, marrom, oliva). Condição ruim: traços vermelhos com borda branca. Pavimentados e não pavimentados continuam distintos para os três daltonismos comuns; dentro de uma família, dois pavimentos podem se parecer: vale o nome (ficha, tabela).',
             hCtlT: 'As verificações, uma a uma',
@@ -584,10 +614,14 @@
             ctlRapide: 'Autoestrada, via rápida ou ramal não pavimentado',
             ctlDrapeau: 'Pavimento e caixa «Não pavimentada» em desacordo',
             ctlMauvais: 'Mau estado em autoestrada ou via rápida',
-            ctlCourt: (m) => 'Mudança de pavimento num troço curto (menos de ' + m + ' m)',
+            ctlCourt: (m) => 'Mudança de pavimento num troço curto (menos de ' + m + ')',
             ctlTip: 'Clique: ver o primeiro',
             btnSuivant: 'Ver o seguinte',
             ctlAucun: 'Nada a verificar nesta área.',
+            ctlOff: 'desativada',
+            tipCtlBasc: 'Ativar ou desativar esta verificação (memorizado neste computador).',
+            ctlPays: 'Não usada neste país.',
+            ficheEffetIncertain: 'Encaminhamento hoje: incerto, a antiga caixa «Não pavimentada» e o pavimento contradizem-se. O estado ainda não tem efeito.',
             secAide: 'Ajuda',
             hCommentT: 'Como funciona?',
             hCommentB: '<p>O script lê o pavimento e o estado de cada segmento carregado no ecrã, colore-os numa camada própria e conta-os.</p><p>Modos: <b>Pavimento</b> colore todos os pavimentos, <b>Estado</b> marca só as estradas em mau estado (traços vermelhos), <b>Ambos</b> combina, <b>O invulgar</b> oculta {P1} + {E1}, o caso por omissão.</p><p>As verificações listam segmentos provavelmente errados. Clique numa linha ou em <b>Ver o seguinte</b>: o segmento é selecionado e centrado, e a ficha no mapa diz porquê.</p><p>Encaminhamento hoje: um pavimento não pavimentado conta como a antiga caixa «Não pavimentada»; o estado ainda não tem efeito.</p>',
@@ -617,7 +651,8 @@
             reglesPropres: 'Estes valores são próprios deste país.',
             reglesDefaut: 'Não há regras próprias deste país: são os valores por omissão.',
             reglesInjoignable: 'Não foi possível carregar as regras dos países: são os valores por omissão.',
-            reglesValeurs: (a, b, c, m) => 'Verificação «não pavimentado»: ' + a + '. Verificação «mau estado»: ' + b + '. Verificação «caminho de terra»: ' + c + '. Troço curto: menos de ' + m + ' m.',
+            reglesFutur: 'As regras dos países estão num formato mais recente que este script: atualize-o. São os valores por omissão.',
+            reglesValeurs: (a, b, c, m) => 'Verificação «não pavimentado»: ' + a + '. Verificação «mau estado»: ' + b + '. Verificação «caminho de terra»: ' + c + '. Troço curto: menos de ' + m + '.',
             calqueNom: 'Pavimento (WRS)',
             tipCalque: 'Mostra ou oculta a camada colorida. Mesmo efeito que a sua caixa no menu «Camadas» do mapa.',
             tipFiche: 'Mostra uma pequena ficha no mapa quando há segmentos selecionados: pavimento, estado, efeito no encaminhamento e porque uma verificação o assinala.',
@@ -631,7 +666,7 @@
             tipCtlRapide: 'Autoestradas, vias rápidas e ramais são quase sempre pavimentados. Os tipos de via em causa dependem das regras do seu país.',
             tipCtlDrapeau: 'O WME mantém a antiga caixa «Não pavimentada» de acordo com o pavimento. Se se contradizem, um dos dois está errado.',
             tipCtlMauvais: 'Uma autoestrada ou via rápida em mau estado é rara: verifique se é real (obras, troço degradado).',
-            tipCtlCourt: (m) => 'Um segmento curto cujo pavimento difere dos dois vizinhos da mesma rua. Cortar uma via por poucos metros de pavimento raramente é útil: abaixo de ' + m + ' m, é provavelmente um engano.',
+            tipCtlCourt: (m) => 'Um segmento curto cujo pavimento difere dos dois vizinhos da mesma rua. Cortar uma via por poucos metros de pavimento raramente é útil: abaixo de ' + m + ', é provavelmente um engano.',
             hCouleursT: 'As cores',
             hCouleursB: 'Cada pavimento tem a sua cor, sobre uma orla branca para se manter legível na vista de satélite. Os pavimentados em cores frias (cinzentos, azuis, violetas), os não pavimentados em cores quentes (laranja, ocre, castanho, azeitona). Mau estado: traços vermelhos orlados de branco. Pavimentados e não pavimentados mantêm-se distintos para os três daltonismos comuns; dentro de uma família, dois pavimentos podem parecer-se: vale o nome (ficha, tabela).',
             hCtlT: 'As verificações, uma a uma',
@@ -663,10 +698,14 @@
             ctlRapide: 'כביש מהיר, כביש ראשי או מחלף לא סלולים',
             ctlDrapeau: 'פני הכביש והתיבה "לא סלול" סותרים',
             ctlMauvais: 'מצב גרוע בכביש מהיר או ראשי',
-            ctlCourt: (m) => 'שינוי פני כביש בקטע קצר (פחות מ-' + m + ' מ\')',
+            ctlCourt: (m) => 'שינוי פני כביש בקטע קצר (פחות מ-' + m + ')',
             ctlTip: 'לחיצה: הצגת הראשון',
             btnSuivant: 'הצגת הבא',
             ctlAucun: 'אין מה לבדוק באזור זה.',
+            ctlOff: 'כבוי',
+            tipCtlBasc: 'הפעלה או כיבוי של בדיקה זו (נשמר במחשב זה).',
+            ctlPays: 'לא בשימוש במדינה זו.',
+            ficheEffetIncertain: 'ניווט היום: לא ודאי, התיבה הישנה "לא סלול" ופני הכביש סותרים זה את זה. למצב אין עדיין השפעה.',
             secAide: 'עזרה',
             hCommentT: 'איך זה עובד?',
             hCommentB: '<p>הסקריפט קורא את פני הכביש ואת המצב של כל מקטע טעון במסך, צובע אותם בשכבה משלו וסופר אותם.</p><p>מצבים: <b>פני כביש</b> צובע את כל סוגי פני הכביש, <b>מצב</b> מסמן רק דרכים במצב גרוע (קווים אדומים), <b>שניהם</b> משלב, <b>החריג</b> מסתיר {P1} + {E1}, מקרה ברירת המחדל.</p><p>הבדיקות מציגות מקטעים שכנראה שגויים. לחצו על שורה או על <b>הצגת הבא</b>: המקטע נבחר וממורכז, והכרטיס על המפה מסביר למה.</p><p>ניווט היום: פני כביש לא סלולים נחשבים כמו התיבה הישנה "לא סלול"; למצב אין עדיין השפעה.</p>',
@@ -696,7 +735,8 @@
             reglesPropres: 'ערכים אלה ייחודיים למדינה זו.',
             reglesDefaut: 'אין כללים ייחודיים למדינה זו: אלה ערכי ברירת המחדל.',
             reglesInjoignable: 'לא ניתן היה לטעון את כללי המדינות: אלה ערכי ברירת המחדל.',
-            reglesValeurs: (a, b, c, m) => 'בדיקת "לא סלול": ' + a + '. בדיקת "מצב גרוע": ' + b + '. בדיקת "דרך עפר": ' + c + '. קטע קצר: פחות מ-' + m + ' מ\'.',
+            reglesFutur: 'כללי המדינות בפורמט חדש יותר מהסקריפט הזה: יש לעדכן אותו. אלה ערכי ברירת המחדל.',
+            reglesValeurs: (a, b, c, m) => 'בדיקת "לא סלול": ' + a + '. בדיקת "מצב גרוע": ' + b + '. בדיקת "דרך עפר": ' + c + '. קטע קצר: פחות מ-' + m + '.',
             calqueNom: 'פני כביש (WRS)',
             tipCalque: 'מציג או מסתיר את השכבה הצבעונית. אותה השפעה כמו התיבה שלה בתפריט "שכבות" של המפה.',
             tipFiche: 'מציג כרטיס קטן על המפה כשנבחרים מקטעים: פני כביש, מצב, השפעה על הניווט ולמה בדיקה מסמנת אותו.',
@@ -710,7 +750,7 @@
             tipCtlRapide: 'כבישים מהירים, כבישים ראשיים ומחלפים כמעט תמיד סלולים. סוגי הדרכים הרלוונטיים תלויים בכללי המדינה שלך.',
             tipCtlDrapeau: 'WME שומר את התיבה הישנה "לא סלול" בהתאמה לפני הכביש. אם הם סותרים, אחד מהם שגוי.',
             tipCtlMauvais: 'כביש מהיר או ראשי במצב גרוע הוא נדיר: בדקו שזה אמיתי (עבודות, קטע פגום).',
-            tipCtlCourt: (m) => 'מקטע קצר שפני הכביש שלו שונים משני השכנים באותו רחוב. לחתוך דרך בשביל כמה מטרים של פני כביש מועיל לעתים רחוקות: מתחת ל-' + m + ' מ\' זו כנראה טעות.',
+            tipCtlCourt: (m) => 'מקטע קצר שפני הכביש שלו שונים משני השכנים באותו רחוב. לחתוך דרך בשביל כמה מטרים של פני כביש מועיל לעתים רחוקות: מתחת ל-' + m + ' זו כנראה טעות.',
             hCouleursT: 'הצבעים',
             hCouleursB: 'לכל סוג פני כביש צבע משלו, על שוליים לבנים כדי שיהיה קריא גם בתצוגת הלוויין. סלולים בצבעים קרים (אפורים, כחולים, סגולים), לא סלולים בצבעים חמים (כתום, אוקר, חום, זית). מצב גרוע: קווים אדומים עם שוליים לבנים. סלול ולא סלול נשארים נבדלים בשלושת סוגי עיוורון הצבעים הנפוצים; בתוך אותה משפחה שני סוגים עשויים להיראות דומים: השם (כרטיס, טבלה) הוא הקובע.',
             hCtlT: 'הבדיקות, אחת אחת',
@@ -850,19 +890,21 @@
     // Types de route : 3 autoroute, 4 bretelle, 6 voie rapide (Major Highway), 8 chemin de terre (Off-road).
     const REGLES_DEFAUT = { rapide: [3, 4, 6], mauvaisRapide: [3, 6], terre: [8], court: 50 };
     let reglesPays = {};          // { <id du pays>: { …surcharges } }, lu sur GitHub
-    let reglesEtat = 'attente';   // 'attente' | 'ok' | 'echec' : dit à l'aide d'où viennent les valeurs affichées
+    let reglesEtat = 'attente';   // 'attente' | 'ok' | 'echec' | 'futur' : dit à l'aide d'où viennent les valeurs affichées
     let paysCourant = null;       // { id, name }
     const regles = () => Object.assign({}, REGLES_DEFAUT, (paysCourant && Object.prototype.hasOwnProperty.call(reglesPays, paysCourant.id) && reglesPays[paysCourant.id]) || {});
     const reglesPropres = () => !!(paysCourant && Object.prototype.hasOwnProperty.call(reglesPays, paysCourant.id));
     // Le fichier vient du réseau : on ne garde que des champs connus, de la bonne forme. Le reste est ignoré.
     function nettoyerRegles(pays) {
         const out = {};
-        const types = v => Array.isArray(v) && v.length <= 30 && v.every(x => Number.isInteger(x) && x > 0 && x < 100);
+        const types = v => Array.isArray(v) && v.length >= 1 && v.length <= 30 && v.every(x => Number.isInteger(x) && x > 0 && x < 100);
         for (const [id, r] of Object.entries(pays)) {
             if (!/^\d+$/.test(id) || !r || typeof r !== 'object') continue;
             const o = {};
             for (const k of ['rapide', 'mauvaisRapide', 'terre']) if (types(r[k])) o[k] = r[k].slice();
             if (Number.isFinite(r.court) && r.court >= 5 && r.court <= 500) o.court = r.court;
+            // Les contrôles retenus pour ce pays : une liste vide éteindrait tout en silence, elle est refusée.
+            if (Array.isArray(r.actifs) && r.actifs.length && r.actifs.every(k => CONTROLES.includes(k))) o.actifs = [...new Set(r.actifs)];
             if (Object.keys(o).length) out[id] = o;
         }
         return out;
@@ -876,8 +918,9 @@
                     if (r.status !== 200) { reglesEtat = 'echec'; rendreOnglet(); return; }
                     try {
                         const j = JSON.parse(r.responseText);
-                        if (j && j.pays && typeof j.pays === 'object') { reglesPays = nettoyerRegles(j.pays); reglesEtat = 'ok'; planifier(); }
-                        else { reglesEtat = 'echec'; rendreOnglet(); }
+                        // Une version de fichier plus récente que ce script : sa forme peut avoir changé, on ne l'interprète pas.
+                        if (j && j.pays && typeof j.pays === 'object' && !(Number(j.version) > 1)) { reglesPays = nettoyerRegles(j.pays); reglesEtat = 'ok'; planifier(); }
+                        else { reglesEtat = j && Number(j.version) > 1 ? 'futur' : 'echec'; rendreOnglet(); }
                     } catch (e) { reglesEtat = 'echec'; rendreOnglet(); logUneFois('regles', 'règles illisibles : ' + e.message); }
                 },
                 onerror: () => { reglesEtat = 'echec'; rendreOnglet(); }, ontimeout: () => { reglesEtat = 'echec'; rendreOnglet(); },
@@ -891,7 +934,7 @@
     const CONTROLES = ['terre', 'rapide', 'drapeau', 'mauvais', 'court'];
     const NOM_CTL = { terre: 'ctlTerre', rapide: 'ctlRapide', drapeau: 'ctlDrapeau', mauvais: 'ctlMauvais', court: 'ctlCourt' };
     const TIP_CTL = { terre: 'tipCtlTerre', rapide: 'tipCtlRapide', drapeau: 'tipCtlDrapeau', mauvais: 'tipCtlMauvais', court: 'tipCtlCourt' };
-    const OPTS_DEFAUT = { calque: true, fiche: true, mode: 'inhab' };
+    const OPTS_DEFAUT = { calque: true, fiche: true, mode: 'inhab', off: [] };
     let opts = Object.assign({}, OPTS_DEFAUT);
     function lireOpts() {
         try {
@@ -900,9 +943,21 @@
                 calque: typeof o.calque === 'boolean' ? o.calque : OPTS_DEFAUT.calque,
                 fiche: typeof o.fiche === 'boolean' ? o.fiche : OPTS_DEFAUT.fiche,
                 mode: ['rev', 'etat', 'deux', 'inhab'].includes(o.mode) ? o.mode : OPTS_DEFAUT.mode,
+                off: Array.isArray(o.off) ? o.off.filter(k => CONTROLES.includes(k)) : [],
             };
         } catch (e) { return Object.assign({}, OPTS_DEFAUT); }
     }
+    // Les unités de WME (Paramètres ▸ unités impériales) : relues par lireUnites() à chaque analyse, donc un changement
+    // s'applique au déplacement suivant. Mode async du SDK : getUserSettings rend une promesse, d'où la valeur gardée.
+    let uniteImp = false;
+    const imperial = () => uniteImp;
+    async function lireUnites() { try { const u = await sdk.Settings.getUserSettings(); uniteImp = !!(u && u.isImperial); } catch (e) { } }
+    // Le seuil du tronçon court, dans les unités de WME (la règle reste en mètres).
+    const seuil = m => imperial()
+        ? Math.round(m * 3.28084).toLocaleString(_lang) + ' ft' : m.toLocaleString(_lang) + (_lang === 'he' ? " מ'" : ' m');
+    // Un contrôle compte s'il n'est pas décoché ici ET si les règles du pays ne l'écartent pas (clé « actifs »).
+    const actifPays = k => { const a = regles().actifs; return !a || a.includes(k); };
+    const actif = k => !opts.off.includes(k) && actifPays(k);
     function ecrireOpts() { try { localStorage.setItem(OPTS_KEY, JSON.stringify(opts)); } catch (e) { } }
 
     // =====================================================================
@@ -991,7 +1046,9 @@
             return poserEchec();
         }
         if (g !== generation) return;   // une analyse plus récente est partie
-        try { const p = await sdk.DataModel.Countries.getTopCountry(); if (p && p.id != null) paysCourant = { id: p.id, name: p.name || String(p.id) }; } catch (e) { }
+        await lireUnites();
+        // Pas de pays lisible : plus de règles propres (celles du pays quitté ne doivent pas suivre la carte).
+        try { const p = await sdk.DataModel.Countries.getTopCountry(); paysCourant = p && p.id != null ? { id: p.id, name: p.name || String(p.id) } : null; } catch (e) { paysCourant = null; }
         if (g !== generation) return;
         try {
             const etat = adaptateur.diagnostiquer(tous);
@@ -1172,9 +1229,9 @@
     }
     // Un contrôle donné, ou tous ceux qui ont des alertes (dans l'ordre de la liste), à la suite.
     function idsDe(ctl) {
-        if (ctl) return analyse.alertes[ctl] || [];
+        if (ctl) return actif(ctl) ? analyse.alertes[ctl] || [] : [];
         const vus = new Set(), out = [];
-        for (const k of CONTROLES) for (const id of analyse.alertes[k] || []) if (!vus.has(id)) { vus.add(id); out.push(id); }
+        for (const k of CONTROLES.filter(actif)) for (const id of analyse.alertes[k] || []) if (!vus.has(id)) { vus.add(id); out.push(id); }
         return out;
     }
     // ctl : une clé = (re)commencer ce contrôle ; null = tous à la suite (ou continuer s'il y a un parcours) ;
@@ -1202,7 +1259,7 @@
         }
         parcours = null; await rendreFiche();
     }
-    const motifsDe = id => CONTROLES.filter(k => (analyse.alertes[k] || []).includes(id));
+    const motifsDe = id => CONTROLES.filter(k => actif(k) && (analyse.alertes[k] || []).includes(id));
 
     // =====================================================================
     //  La fiche sur la carte (le panneau latéral disparaît dès qu'on sélectionne)
@@ -1288,7 +1345,7 @@
             corps = `<dl class="wrs-fi-dl"><dt>${esc(t('ficheType'))}</dt><dd><bdi>${esc(nomType(s.roadType))}</bdi></dd>` +
                 `<dt>${esc(t('ficheRev'))}</dt><dd><span class="wrs-puce" style="background:${COULEURS[s.surface]}"></span><bdi>${esc(nomSurface(s.surface) + fam)}</bdi></dd>` +
                 `<dt>${esc(t('ficheEtat'))}</dt><dd>${s.cond === 2 ? '<span class="wrs-puce wrs-puce-mauvais"></span>' : ''}${esc(s.cond ? nomEtat(s.cond) : '?')}</dd></dl>` +
-                `<p class="wrs-fi-effet">${esc(nonBitume(s.surface) ? t('ficheEffetNb') : t('ficheEffetAucun'))}</p>`;
+                `<p class="wrs-fi-effet">${esc((analyse.alertes.drapeau || []).includes(s.id) ? t('ficheEffetIncertain') : nonBitume(s.surface) ? t('ficheEffetNb') : t('ficheEffetAucun'))}</p>`;
         } else if (ids.length > 1) {
             const rep = {};
             for (const s of lus) { const k = nomSurface(s.surface) + (s.cond === 2 ? ' · ' + nomEtat(2) : ''); rep[k] = (rep[k] || 0) + 1; }
@@ -1300,7 +1357,7 @@
         let alerte = '';
         if (lus.length === 1) {
             const motifs = motifsDe(lus[0].id);
-            if (motifs.length) alerte = `<div class="wrs-fi-alerte">${motifs.map(k => esc(t(NOM_CTL[k], regles().court))).join('<br>')}</div>`;
+            if (motifs.length) alerte = `<div class="wrs-fi-alerte">${motifs.map(k => esc(t(NOM_CTL[k], seuil(regles().court)))).join('<br>')}</div>`;
         }
         let pied = '';
         if (parcours) {
@@ -1431,7 +1488,11 @@
 </div>`;
 
     // Sous 1 km, en mètres : « 0,0 km » laissait croire à un revêtement absent.
-    const fmtKm = m => m < 1000 ? Math.round(m).toLocaleString(_lang) + ' m' : (m / 1000).toLocaleString(_lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' km';
+    const PIEDS = 3.28084, MILLE = 1609.344;
+    const fmtKm = m => {
+        if (imperial()) return m * PIEDS < 1000 ? Math.round(m * PIEDS).toLocaleString(_lang) + ' ft' : (m / MILLE).toLocaleString(_lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' mi';
+        return m < 1000 ? Math.round(m).toLocaleString(_lang) + ' m' : (m / 1000).toLocaleString(_lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' km';
+    };
 
     function rendreOnglet() {
         if (!panneau) return;
@@ -1463,10 +1524,13 @@
         else {
             const r = regles();
             ctl.innerHTML = '<div class="wrs-ctl">' + CONTROLES.map(k => {
-                const n = (analyse.alertes[k] || []).length;
+                const on = actif(k), n = on ? (analyse.alertes[k] || []).length : 0;
                 // aria-disabled et non disabled : un bouton désactivé n'affiche pas son infobulle, qui explique le contrôle.
-                const tip = t(TIP_CTL[k], r.court) + (n ? ' — ' + t('ctlTip') : '');
-                return `<button type="button" class="wrs-ctl-l ${n ? 'wrs-alerte' : 'wrs-ok'}" data-ctl="${k}" data-n="${n}" aria-disabled="${!n}" title="${esc(tip)}"><span>${esc(t(NOM_CTL[k], r.court))}</span><b>${n}</b></button>`;
+                const tip = t(TIP_CTL[k], seuil(r.court)) + (!actifPays(k) ? ' — ' + t('ctlPays') : n ? ' — ' + t('ctlTip') : '');
+                const nom = esc(t(NOM_CTL[k], seuil(r.court)));
+                // La case à cocher est À CÔTÉ du bouton (jamais dedans : deux commandes imbriquées).
+                return `<div class="wrs-ctl-r${on ? '' : ' wrs-off'}"><label class="wrs-ctl-c" title="${esc(t(actifPays(k) ? 'tipCtlBasc' : 'ctlPays'))}"><input type="checkbox" data-on="${k}" aria-label="${nom}" ${actif(k) ? 'checked' : ''}${actifPays(k) ? '' : ' disabled'}></label>` +
+                    `<button type="button" class="wrs-ctl-l ${!on ? 'wrs-eteint' : n ? 'wrs-alerte' : 'wrs-ok'}" data-ctl="${k}" data-n="${n}" aria-disabled="${!n}" title="${esc(tip)}"><span>${nom}</span><b>${on ? n : esc(t('ctlOff'))}</b></button></div>`;
             }).join('') + '</div>';
         }
         const tot = etat === 'ok' ? idsDe(null).length : 0;
@@ -1479,13 +1543,13 @@
         const corpsRegles = panneau.querySelector('[data-corps="regles"]');
         if (corpsRegles) {
             const noms = l => l.map(nomType).join(', ') || '—';
-            const source = reglesPropres() ? t('reglesPropres') : reglesEtat === 'echec' ? t('reglesInjoignable') : t('reglesDefaut');
+            const source = reglesPropres() ? t('reglesPropres') : reglesEtat === 'futur' ? t('reglesFutur') : reglesEtat === 'echec' ? t('reglesInjoignable') : t('reglesDefaut');
             corpsRegles.innerHTML = t('hReglesB', esc(paysCourant ? paysCourant.name : '—')) + '<p>' + esc(source) + '</p><p>' +
-                esc(t('reglesValeurs', noms(r0.rapide), noms(r0.mauvaisRapide), noms(r0.terre), r0.court)) + '</p>';
+                esc(t('reglesValeurs', noms(r0.rapide), noms(r0.mauvaisRapide), noms(r0.terre), seuil(r0.court))) + '</p>';
         }
         const corpsCtl = panneau.querySelector('[data-corps="controles"]');
         // Le nom au-dessus de son explication : en deux colonnes, les noms longs (allemand) écrasaient l'explication (vu le 13/12/2026).
-        if (corpsCtl) corpsCtl.innerHTML = CONTROLES.map(k => `<div class="wrs-help-ctl"><b>${esc(t(NOM_CTL[k], r0.court))}</b><p>${esc(t(TIP_CTL[k], r0.court))}</p></div>`).join('');
+        if (corpsCtl) corpsCtl.innerHTML = CONTROLES.map(k => `<div class="wrs-help-ctl"><b>${esc(t(NOM_CTL[k], seuil(r0.court)))}</b><p>${esc(t(TIP_CTL[k], seuil(r0.court)))}</p></div>`).join('');
     }
 
     async function poserOnglet() {
@@ -1506,6 +1570,19 @@
             majRendre();
             rendreOnglet();
             panneau.querySelector('#wrs-opt-calque').addEventListener('change', ev => basculerCalque(ev.target.checked));
+            panneau.addEventListener('change', ev => {
+                const c = ev.target.closest('[data-on]');
+                if (!c) return;
+                const k = c.getAttribute('data-on');
+                opts.off = c.checked ? opts.off.filter(x => x !== k) : opts.off.concat(k);
+                ecrireOpts();
+                parcours = null;
+                rendreOnglet();
+                rendreFiche();
+                // Le rendu remplace la liste : la case basculée au clavier garde le focus.
+                const nv = panneau.querySelector('[data-on="' + k + '"]');
+                if (nv) nv.focus();
+            });
             panneau.querySelector('#wrs-opt-fiche').addEventListener('change', ev => { opts.fiche = ev.target.checked; ecrireOpts(); ficheFermee = false; rendreFiche(); });
             // Groupe de radios : les flèches passent d'un mode à l'autre (et le choisissent), à l'envers en RTL.
             panneau.addEventListener('keydown', ev => {
@@ -1600,7 +1677,13 @@
 .wrs-puce-mauvais { height: 4px; background: repeating-linear-gradient(90deg, #d50000 0 4px, transparent 4px 7px); }
 .wrs-ctl { border: 1px solid var(--wrs-border); border-radius: var(--wrs-radius); overflow: hidden; }
 .wrs-ctl-l { display: flex; justify-content: space-between; align-items: center; gap: 6px; width: 100%; height: auto; min-height: 0; margin: 0; padding: 4px 8px; border: 0; border-bottom: 1px solid #eef1f4; background: var(--wrs-surface); color: var(--wrs-text); font: 400 11px 'Rubik','Open Sans',sans-serif; text-align: start; cursor: pointer; }
-.wrs-ctl-l:last-child { border-bottom: 0; }
+.wrs-ctl-r { display: flex; align-items: stretch; border-bottom: 1px solid #eef1f4; background: var(--wrs-surface); }
+.wrs-ctl-r:last-child { border-bottom: 0; }
+.wrs-ctl-r .wrs-ctl-l { flex: 1; width: auto; border-bottom: 0; padding-inline-start: 4px; }
+.wrs-ctl-c { display: flex; align-items: center; margin: 0; padding-inline-start: 8px; cursor: pointer; }
+.wrs-ctl-c input { margin: 0; cursor: pointer; }
+.wrs-ctl-c input:disabled { cursor: help; }
+.wrs-ctl-r.wrs-off .wrs-ctl-l span { color: var(--wrs-text2); }
 .wrs-ctl-l:hover:not([aria-disabled="true"]) { background: #eef4fb; }
 .wrs-ctl-l[aria-disabled="true"] { cursor: help; }
 .wrs-help-table { width: 100%; border-collapse: collapse; }
@@ -1611,6 +1694,7 @@
 .wrs-ctl-l b { font-variant-numeric: tabular-nums; }
 .wrs-ctl-l.wrs-alerte b { color: #c62828; }
 .wrs-ctl-l.wrs-ok b { color: #2e7d32; }
+.wrs-ctl-l.wrs-eteint b { color: var(--wrs-text2); font-weight: 400; }
 .wrs-sb-action { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
 .wrs-sb-etat { font-size: 11px; color: var(--wrs-text2); }
 .wrs-btn, .wrs-btn-sec { height: auto; min-height: 0; margin: 0; border: 0; border-radius: 50px; padding: 3px 10px; font: 600 11px 'Rubik','Open Sans',sans-serif; cursor: pointer; }
