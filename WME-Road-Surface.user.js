@@ -9,15 +9,15 @@
 // @name:he      WME Road Surface
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNOSAyaDZsNyAyMEgyeiIgZmlsbD0iIzNhM2Y0NyIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik05LjI1IDIuN2g1LjVsMi4xIDUuNkg3LjE1eiIgZmlsbD0iI2Q0NzUwZiIvPjxwYXRoIGQ9Ik03LjE1IDguM2g5LjdsMS43NSA0LjlINS40eiIgZmlsbD0iIzlhYTNhYiIvPjxwYXRoIGQ9Ik02LjYgMTAuN2gxMC44TTEyIDguM3YyLjRNOS42IDEwLjd2Mi41TTE0LjQgMTAuN3YyLjUiIHN0cm9rZT0iIzZiNzM3YiIgc3Ryb2tlLXdpZHRoPSIuOCIvPjxwYXRoIGQ9Ik0xMC42IDQuNmguMDFNMTMgNS44aC4wMU0xMS42IDYuOWguMDEiIHN0cm9rZT0iIzdhM2QwNSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMiAxNXYyLjZNMTIgMTkuNnYxLjYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==
 // @namespace    https://github.com/DrSlump34
-// @version      0.04.03
-// @description  Shows road surface and road condition (Project Manta) on the map, counts them in the visible area and flags inconsistencies. Read only: it never edits the map. At startup it reads on GitHub its minimum version and its per-country rules; a withdrawn or modified copy does not start. It checks GreasyFork for updates once a day. Nothing about you or the map is sent outside Waze; it only asks the Waze server once whether surfaces are published.
-// @description:fr Montre le revêtement et l'état des routes (Project Manta) sur la carte, les compte dans la zone affichée et signale les incohérences. Lecture seule : il ne modifie jamais la carte. Au démarrage, il lit sur GitHub sa version minimale et ses règles par pays ; une version retirée ou modifiée ne démarre pas. Il cherche une mise à jour sur GreasyFork une fois par jour. Rien sur vous ni sur la carte ne sort de Waze ; il demande une fois au serveur de Waze si le revêtement y est publié.
-// @description:de Zeigt Fahrbahnbelag und Straßenzustand (Project Manta) auf der Karte, zählt sie im sichtbaren Bereich und meldet Widersprüche. Nur lesend: ändert die Karte nie. Beim Start liest es auf GitHub seine Mindestversion und seine Länderregeln; eine zurückgezogene oder veränderte Kopie startet nicht. Einmal täglich sucht es auf GreasyFork nach Updates. Nichts über Sie oder die Karte wird außerhalb von Waze gesendet; es fragt nur einmal beim Waze-Server, ob der Belag dort veröffentlicht ist.
-// @description:es Muestra el firme y el estado de las vías (Project Manta) en el mapa, los cuenta en la zona visible y señala las incoherencias. Solo lectura: nunca modifica el mapa. Al iniciarse, lee en GitHub su versión mínima y sus reglas por país; una versión retirada o modificada no se inicia. Busca actualizaciones en GreasyFork una vez al día. No se envía nada sobre usted ni sobre el mapa fuera de Waze; solo pregunta una vez al servidor de Waze si el firme está publicado.
-// @description:it Mostra il fondo stradale e lo stato delle strade (Project Manta) sulla mappa, li conta nell'area visibile e segnala le incoerenze. Sola lettura: non modifica mai la mappa. All'avvio legge su GitHub la sua versione minima e le regole per paese; una versione ritirata o modificata non si avvia. Cerca aggiornamenti su GreasyFork una volta al giorno. Non viene inviato nulla su di te né sulla mappa fuori da Waze; chiede solo una volta al server di Waze se il fondo è pubblicato.
-// @description:pt-BR Mostra o tipo de pavimento e a condição das vias (Project Manta) no mapa, conta-os na área visível e aponta as incoerências. Somente leitura: nunca altera o mapa. Ao iniciar, lê no GitHub sua versão mínima e suas regras por país; uma versão retirada ou modificada não inicia. Procura atualizações no GreasyFork uma vez por dia. Nada sobre você ou o mapa é enviado para fora do Waze; ele só pergunta uma vez ao servidor do Waze se o pavimento está publicado.
-// @description:pt Mostra o pavimento e o estado das estradas (Project Manta) no mapa, conta-os na área visível e assinala as incoerências. Só leitura: nunca altera o mapa. Ao arrancar, lê no GitHub a sua versão mínima e as suas regras por país; uma versão retirada ou modificada não arranca. Procura atualizações no GreasyFork uma vez por dia. Nada sobre si ou sobre o mapa é enviado para fora do Waze; só pergunta uma vez ao servidor do Waze se o pavimento está publicado.
-// @description:he מציג את סוג פני הכביש ואת מצב הדרך (Project Manta) על המפה, סופר אותם באזור המוצג ומסמן חוסר עקביות. קריאה בלבד: לעולם אינו משנה את המפה. בהפעלה הוא קורא ב-GitHub את הגרסה המינימלית שלו ואת הכללים לפי מדינה; גרסה שהוסרה או שונתה לא תופעל. הוא מחפש עדכונים ב-GreasyFork פעם ביום. שום מידע עליך או על המפה אינו נשלח אל מחוץ ל-Waze; הוא רק שואל פעם אחת את שרת Waze אם פני הכביש מפורסמים בו.
+// @version      0.04.05
+// @description  Shows road surface and road condition (Project Manta) on the map, counts them in the visible area and flags inconsistencies. Read only: it never edits the map. At startup it reads on GitHub its minimum version and its per-country rules; a withdrawn or modified copy does not start. It checks GreasyFork for updates once a day. Nothing about you or the map is sent outside Waze; it only asks the Waze server whether surfaces are published.
+// @description:fr Montre le revêtement et l'état des routes (Project Manta) sur la carte, les compte dans la zone affichée et signale les incohérences. Lecture seule : il ne modifie jamais la carte. Au démarrage, il lit sur GitHub sa version minimale et ses règles par pays ; une version retirée ou modifiée ne démarre pas. Il cherche une mise à jour sur GreasyFork chaque jour. Rien sur vous ni sur la carte ne sort de Waze ; il demande seulement au serveur de Waze si le revêtement est publié.
+// @description:de Zeigt Fahrbahnbelag und Straßenzustand (Project Manta) auf der Karte, zählt sie im sichtbaren Bereich und meldet Widersprüche. Nur lesend: ändert die Karte nie. Beim Start liest es auf GitHub seine Mindestversion und seine Länderregeln; eine zurückgezogene oder veränderte Kopie startet nicht. Einmal täglich sucht es auf GreasyFork nach Updates. Nichts über Sie oder die Karte wird außerhalb von Waze gesendet; es fragt nur beim Waze-Server, ob der Belag dort veröffentlicht ist.
+// @description:es Muestra el firme y el estado de las vías (Project Manta) en el mapa, los cuenta en la zona visible y señala las incoherencias. Solo lectura: nunca modifica el mapa. Al iniciarse, lee en GitHub su versión mínima y sus reglas por país; una versión retirada o modificada no se inicia. Busca actualizaciones en GreasyFork una vez al día. No se envía nada sobre usted ni sobre el mapa fuera de Waze; solo pregunta al servidor de Waze si el firme está publicado.
+// @description:it Mostra il fondo stradale e lo stato delle strade (Project Manta) sulla mappa, li conta nell'area visibile e segnala le incoerenze. Sola lettura: non modifica mai la mappa. All'avvio legge su GitHub la sua versione minima e le regole per paese; una versione ritirata o modificata non si avvia. Cerca aggiornamenti su GreasyFork una volta al giorno. Non viene inviato nulla su di te né sulla mappa fuori da Waze; chiede solo al server di Waze se il fondo è pubblicato.
+// @description:pt-BR Mostra o tipo de pavimento e a condição das vias (Project Manta) no mapa, conta-os na área visível e aponta as incoerências. Somente leitura: nunca altera o mapa. Ao iniciar, lê no GitHub sua versão mínima e suas regras por país; uma versão retirada ou modificada não inicia. Procura atualizações no GreasyFork uma vez por dia. Nada sobre você ou o mapa é enviado para fora do Waze; ele só pergunta ao servidor do Waze se o pavimento está publicado.
+// @description:pt Mostra o pavimento e o estado das estradas (Project Manta) no mapa, conta-os na área visível e assinala as incoerências. Só leitura: nunca altera o mapa. Ao arrancar, lê no GitHub a sua versão mínima e as suas regras por país; uma versão retirada ou modificada não arranca. Procura atualizações no GreasyFork uma vez por dia. Nada sobre si ou sobre o mapa é enviado para fora do Waze; só pergunta ao servidor do Waze se o pavimento está publicado.
+// @description:he מציג את סוג פני הכביש ואת מצב הדרך (Project Manta) על המפה, סופר אותם באזור המוצג ומסמן חוסר עקביות. קריאה בלבד: לעולם אינו משנה את המפה. בהפעלה הוא קורא ב-GitHub את הגרסה המינימלית שלו ואת הכללים לפי מדינה; גרסה שהוסרה או שונתה לא תופעל. הוא מחפש עדכונים ב-GreasyFork פעם ביום. שום מידע עליך או על המפה אינו נשלח אל מחוץ ל-Waze; הוא רק שואל את שרת Waze אם פני הכביש מפורסמים בו.
 // @author       DrSlump34
 // @copyright    DrSlump34 2026
 // @license      MIT
@@ -57,7 +57,7 @@
     // Fluidité (0.04.02) : Tampermonkey exécute le script dans une portée « with » sur un intermédiaire (Proxy) ; chaque
     // nom global (Number, Map, Math…) y est cherché à travers lui. Dans les boucles sur 2 000 segments, l'analyse prenait
     // 35 ms au lieu d'une ou deux (mesuré en bêta le 15/12/2026). Liés ici une fois, ils sont trouvés directement.
-    const { Number, Map, Set, Object, Math, Array, String, JSON, Promise } = globalThis;
+    const { Number, Map, Set, Object, Math, Array, String, JSON, Promise, Infinity } = globalThis;
 
     const SCRIPT_ID = 'wme-road-surface';
     const SCRIPT_NAME = 'WME Road Surface';
@@ -137,7 +137,7 @@
             gS10: 'Natural compacted soil or earth track, without added stone.',
             gS11: 'Loose, soft sand (desert, coastal or rural sandy tracks).',
             hConsignesT: 'Staff guidelines',
-            hConsignesB: '<ol><li><b>Do not split a segment</b> for a change of surface or condition: choose the value that best describes the whole segment.</li><li><b>When in doubt, stay generic</b> ({P1} or {S8}): without a recent photo, do not guess.</li><li><b>{E1} or {E2}</b> is judged against local reality, and against what you expect from that surface.</li><li><b>No campaign for now</b>: after the production release, the staff will support targeted MapRaids.</li></ol><p><b>Routing today</b>: paved surfaces count as {P1}; gravel, dirt, sand and {S8} count as the old “Unpaved” box. The condition has no effect yet. Later, routing will use both, after consulting the communities.</p>',
+            hConsignesB: '<ol><li><b>Do not split a segment</b> for a change of surface or condition: choose the value that best describes the whole segment.</li><li><b>When in doubt, stay generic</b> ({P1} or {S8}): without a recent photo, do not guess.</li><li><b>{E1} or {E2}</b>: each community defines it according to local reality.</li><li><b>No campaign for now</b>: after the production release, the staff will support targeted MapRaids.</li></ol><p><b>Routing today</b>: paved surfaces count as {P1}; gravel, dirt, sand and {S8} count as the old “Unpaved” box. The condition has no effect yet. Later, routing will use both, after consulting the communities.</p>',
             consPays: (p) => 'Definition of {E1} / {E2} for ' + p + ':',
             hTronconB: '<p><b>Continuous stretch</b>: for an unpaved segment (or one in {E2} condition), the card adds the length of the continuous stretch around it, counted over the segments WME has loaded. The staff says routing looks at continuous unpaved stretches, not at single segments, and the app will warn about long ones. It also helps with “do not split”: 80 m of gravel inside a paved road is an island, not a stretch.</p>',
             hMotifsB: 'From zoom 17, each specific surface also gets its material pattern in the outline (joints, bricks, setts, gravel…); generic values and asphalt stay plain. The patterns can be turned off in the settings.',
@@ -178,8 +178,10 @@
             hReglesB: (p) => '<p>Country: <b>' + p + '</b>. Road types and thresholds of the checks follow this country’s rules, published with the script. They can change without a new version.</p>',
             lnkDiscuss: 'Discussion',
             foot: 'The script never edits the map.',
-            sommeilAbsent: 'This WME does not provide road surface yet (Project Manta). The script waits and shows nothing.',
+            sommeilAbsent: 'This WME does not provide road surface yet (Project Manta). The script waits and shows nothing. Reload WME to check again.',
             sommeilIllisible: 'Road surface cannot be read in this WME version. The script is asleep and shows nothing rather than something false.',
+            sommeilAttente: 'Checking with the Waze server whether road surface is published. Until it answers, the script shows nothing rather than default values. It retries by itself (or reload WME).',
+            zoneLecture: 'Reading the area…',
             ficheTitre: 'Road Surface',
             ficheRev: 'Surface',
             ficheEtat: 'Condition',
@@ -211,7 +213,7 @@
             tipModeInhab: 'Like “Both”, but hides {P1} + {E1}, the default case: only what stands out remains.',
             tipCsv: 'Copies the table of the visible area (surface, condition, segments, meters), one value per column when pasted into a spreadsheet.',
             tipSuivant: 'Selects and centers the next flagged segment, all checks together.',
-            tipCtlTerre: 'Off-road segments are converted to {S8} + {E2} by Project Manta. A paved one, or one in Good condition, was probably changed by mistake.',
+            tipCtlTerre: 'The staff plans to convert Off-road segments to {S8} + {E2} (still being checked). An off-road segment that is paved, or in {E1} condition, deserves a look; do not correct in bulk.',
             tipCtlRapide: 'Freeways, major highways and ramps are almost always paved. The road types concerned depend on your country’s rules.',
             tipCtlDrapeau: 'WME keeps the old “Unpaved” flag in step with the surface. If they disagree, one of them is wrong.',
             tipCtlMauvais: 'A freeway or major highway in Poor condition is rare: check that it is real (works, damaged section).',
@@ -268,7 +270,7 @@
             gS10: 'Sol naturel tassé, sans pierres ajoutées.',
             gS11: 'Sable meuble (pistes côtières, rurales ou du désert).',
             hConsignesT: 'Les consignes du staff',
-            hConsignesB: '<ol><li><b>Ne coupez pas un segment</b> pour un changement de revêtement ou d’état : choisissez la valeur qui décrit le mieux tout le segment.</li><li><b>Dans le doute, restez générique</b> ({P1} ou {S8}) : sans photo récente, ne devinez pas.</li><li><b>{E1} ou {E2}</b> se juge selon la réalité locale, et par rapport à ce qu’on attend de ce revêtement.</li><li><b>Pas de campagne pour l’instant</b> : après la mise en production, le staff soutiendra des MapRaids ciblés.</li></ol><p><b>Routage aujourd’hui</b> : les revêtements bitumés comptent comme {P1} ; gravier, terre, sable et {S8} comme l’ancienne case « Non bitumée ». L’état n’a encore aucun effet. Plus tard, le routage tiendra compte des deux, après concertation avec les communautés.</p>',
+            hConsignesB: '<ol><li><b>Ne coupez pas un segment</b> pour un changement de revêtement ou d’état : choisissez la valeur qui décrit le mieux tout le segment.</li><li><b>Dans le doute, restez générique</b> ({P1} ou {S8}) : sans photo récente, ne devinez pas.</li><li><b>{E1} ou {E2}</b> : chaque communauté le définit selon la réalité locale.</li><li><b>Pas de campagne pour l’instant</b> : après la mise en production, le staff soutiendra des MapRaids ciblés.</li></ol><p><b>Routage aujourd’hui</b> : les revêtements bitumés comptent comme {P1} ; gravier, terre, sable et {S8} comme l’ancienne case « Non bitumée ». L’état n’a encore aucun effet. Plus tard, le routage tiendra compte des deux, après concertation avec les communautés.</p>',
             consPays: (p) => 'Définition de {E1} / {E2} pour ' + p + ' :',
             hTronconB: '<p><b>Tronçon continu</b> : pour un segment non bitumé (ou en état {E2}), la fiche ajoute la longueur du tronçon continu autour de lui, comptée sur les segments chargés par WME. Le staff l’indique : le routage juge les tronçons non bitumés continus, pas chaque segment, et l’appli avertira des longs tronçons. C’est aussi une aide pour « ne pas couper » : 80 m de gravier au milieu d’une route bitumée font un îlot, pas un tronçon.</p>',
             hMotifsB: 'À partir du zoom 17, chaque revêtement précis reçoit aussi son motif de matière dans le contour (joints, briques, pavés, gravier…) ; les génériques et l’asphalte restent unis. Les motifs se désactivent dans les réglages.',
@@ -309,8 +311,10 @@
             hReglesB: (p) => '<p>Pays : <b>' + p + '</b>. Les types de route et les seuils des contrôles suivent les règles de ce pays, publiées avec le script. Elles peuvent changer sans nouvelle version.</p>',
             lnkDiscuss: 'Discussion',
             foot: 'Le script ne modifie jamais la carte.',
-            sommeilAbsent: 'Ce WME ne fournit pas encore le revêtement (Project Manta). Le script attend et n’affiche rien.',
+            sommeilAbsent: 'Ce WME ne fournit pas encore le revêtement (Project Manta). Le script attend et n’affiche rien. Rechargez WME pour revérifier.',
             sommeilIllisible: 'Le revêtement est illisible dans cette version de WME. Le script se met en sommeil plutôt que d’afficher quelque chose de faux.',
+            sommeilAttente: 'Vérification auprès du serveur de Waze : le revêtement y est-il publié ? Tant qu’il n’a pas répondu, le script n’affiche rien plutôt que des valeurs par défaut. Il réessaie de lui-même (ou rechargez WME).',
+            zoneLecture: 'Lecture de la zone…',
             ficheTitre: 'Road Surface',
             ficheRev: 'Revêtement',
             ficheEtat: 'État',
@@ -342,7 +346,7 @@
             tipModeInhab: 'Comme « Les deux », mais masque {P1} + {E1}, le cas par défaut : il ne reste que ce qui sort de l’ordinaire.',
             tipCsv: 'Copie le tableau de la zone affichée (revêtement, état, segments, mètres) : collé dans un tableur, chaque valeur tombe dans sa colonne.',
             tipSuivant: 'Sélectionne et centre le prochain segment signalé, tous contrôles confondus.',
-            tipCtlTerre: 'Project Manta convertit les Chemins de terre en {S8} + {E2}. Un chemin de terre bitumé, ou en bon état, a sans doute été modifié par erreur.',
+            tipCtlTerre: 'Le staff prévoit de passer les Chemins de terre en {S8} + {E2} (en vérification). Un chemin de terre bitumé, ou en état {E1}, mérite un coup d’œil ; ne corrigez pas en masse.',
             tipCtlRapide: 'Autoroutes, voies rapides et bretelles sont presque toujours bitumées. Les types de route concernés dépendent des règles de votre pays.',
             tipCtlDrapeau: 'WME garde l’ancienne case « Non bitumée » accordée au revêtement. S’ils se contredisent, l’un des deux est faux.',
             tipCtlMauvais: 'Une autoroute ou une voie rapide en Mauvais état est rare : vérifiez que c’est réel (travaux, tronçon dégradé).',
@@ -399,7 +403,7 @@
             gS10: 'Natürlich verdichteter Boden oder Erdweg, ohne zugefügte Steine.',
             gS11: 'Loser, weicher Sand (Wüsten-, Küsten- oder ländliche Sandwege).',
             hConsignesT: 'Vorgaben des Teams',
-            hConsignesB: '<ol><li><b>Kein Segment teilen</b> wegen eines Belag- oder Zustandswechsels: den Wert wählen, der das ganze Segment am besten beschreibt.</li><li><b>Im Zweifel allgemein bleiben</b> ({P1} oder {S8}): ohne aktuelles Foto nicht raten.</li><li><b>{E1} oder {E2}</b> wird nach der örtlichen Realität beurteilt und danach, was man von diesem Belag erwartet.</li><li><b>Vorerst keine Kampagne</b>: nach dem Produktionsstart unterstützt das Team gezielte MapRaids.</li></ol><p><b>Routing heute</b>: befestigte Beläge zählen als {P1}; Schotter, Erde, Sand und {S8} wie das alte Feld „Unbefestigt“. Der Zustand wirkt noch nicht. Später nutzt das Routing beides, nach Abstimmung mit den Communities.</p>',
+            hConsignesB: '<ol><li><b>Kein Segment teilen</b> wegen eines Belag- oder Zustandswechsels: den Wert wählen, der das ganze Segment am besten beschreibt.</li><li><b>Im Zweifel allgemein bleiben</b> ({P1} oder {S8}): ohne aktuelles Foto nicht raten.</li><li><b>{E1} oder {E2}</b>: jede Community legt es nach der örtlichen Realität fest.</li><li><b>Vorerst keine Kampagne</b>: nach dem Produktionsstart unterstützt das Team gezielte MapRaids.</li></ol><p><b>Routing heute</b>: befestigte Beläge zählen als {P1}; Schotter, Erde, Sand und {S8} wie das alte Feld „Unbefestigt“. Der Zustand wirkt noch nicht. Später nutzt das Routing beides, nach Abstimmung mit den Communities.</p>',
             consPays: (p) => 'Definition von {E1} / {E2} für ' + p + ':',
             hTronconB: '<p><b>Durchgehender Abschnitt</b>: Bei einem unbefestigten Segment (oder einem im Zustand {E2}) nennt die Karte die Länge des durchgehenden Abschnitts darum herum, gezählt über die von WME geladenen Segmente. Laut Team betrachtet das Routing durchgehende unbefestigte Abschnitte, nicht einzelne Segmente, und die App wird vor langen warnen. Es hilft auch bei „nicht teilen“: 80 m Schotter mitten in einer befestigten Straße sind eine Insel, kein Abschnitt.</p>',
             hMotifsB: 'Ab Zoom 17 erhält jeder genaue Belag zusätzlich sein Materialmuster im Rand (Fugen, Ziegel, Pflaster, Schotter…); allgemeine Werte und Asphalt bleiben einfarbig. Die Muster lassen sich in den Einstellungen ausschalten.',
@@ -440,8 +444,10 @@
             hReglesB: (p) => '<p>Land: <b>' + p + '</b>. Straßentypen und Schwellen der Prüfungen folgen den Regeln dieses Landes, die mit dem Skript veröffentlicht werden. Sie können sich ohne neue Version ändern.</p>',
             lnkDiscuss: 'Diskussion',
             foot: 'Das Skript ändert die Karte nie.',
-            sommeilAbsent: 'Dieses WME liefert den Belag noch nicht (Project Manta). Das Skript wartet und zeigt nichts an.',
+            sommeilAbsent: 'Dieses WME liefert den Belag noch nicht (Project Manta). Das Skript wartet und zeigt nichts an. WME neu laden, um erneut zu prüfen.',
             sommeilIllisible: 'Der Belag ist in dieser WME-Version nicht lesbar. Das Skript ruht, statt etwas Falsches anzuzeigen.',
+            sommeilAttente: 'Abfrage beim Waze-Server, ob der Belag veröffentlicht ist. Bis zur Antwort zeigt das Skript nichts statt Standardwerten an. Es versucht es selbst erneut (oder WME neu laden).',
+            zoneLecture: 'Bereich wird gelesen…',
             ficheTitre: 'Road Surface',
             ficheRev: 'Belag',
             ficheEtat: 'Zustand',
@@ -473,7 +479,7 @@
             tipModeInhab: 'Wie „Beides“, blendet aber {P1} + {E1} aus, den Normalfall: es bleibt nur, was auffällt.',
             tipCsv: 'Kopiert die Tabelle des sichtbaren Bereichs (Belag, Zustand, Segmente, Meter); in eine Tabellenkalkulation eingefügt, landet jeder Wert in seiner Spalte.',
             tipSuivant: 'Wählt das nächste gemeldete Segment aus und zentriert es, alle Prüfungen zusammen.',
-            tipCtlTerre: 'Project Manta wandelt Feldwege in {S8} + {E2} um. Ein befestigter Feldweg oder einer in gutem Zustand wurde wohl versehentlich geändert.',
+            tipCtlTerre: 'Das Team plant, Feldwege in {S8} + {E2} umzuwandeln (wird noch geprüft). Ein befestigter Feldweg oder einer in gutem Zustand verdient einen Blick; nicht massenhaft korrigieren.',
             tipCtlRapide: 'Autobahnen, Schnellstraßen und Rampen sind fast immer befestigt. Die betroffenen Straßentypen hängen von den Regeln Ihres Landes ab.',
             tipCtlDrapeau: 'WME hält das alte Kästchen „Unbefestigt“ im Einklang mit dem Belag. Widersprechen sie sich, ist eines davon falsch.',
             tipCtlMauvais: 'Eine Autobahn oder Schnellstraße in schlechtem Zustand ist selten: prüfen Sie, ob es stimmt (Baustelle, beschädigter Abschnitt).',
@@ -530,7 +536,7 @@
             gS10: 'Suelo natural compactado o camino de tierra, sin piedra añadida.',
             gS11: 'Arena suelta y blanda (pistas desérticas, costeras o rurales).',
             hConsignesT: 'Las pautas del equipo',
-            hConsignesB: '<ol><li><b>No divida un segmento</b> por un cambio de firme o de estado: elija el valor que mejor describa todo el segmento.</li><li><b>En caso de duda, quédese en genérico</b> ({P1} o {S8}): sin foto reciente, no adivine.</li><li><b>{E1} o {E2}</b> se juzga según la realidad local y según lo que se espera de ese firme.</li><li><b>Sin campaña por ahora</b>: tras el paso a producción, el equipo apoyará MapRaids específicos.</li></ol><p><b>Enrutamiento hoy</b>: los firmes pavimentados cuentan como {P1}; grava, tierra, arena y {S8} como la antigua casilla «Sin pavimentar». El estado aún no tiene efecto. Más adelante, el enrutamiento usará ambos, tras consultar a las comunidades.</p>',
+            hConsignesB: '<ol><li><b>No divida un segmento</b> por un cambio de firme o de estado: elija el valor que mejor describa todo el segmento.</li><li><b>En caso de duda, quédese en genérico</b> ({P1} o {S8}): sin foto reciente, no adivine.</li><li><b>{E1} o {E2}</b>: cada comunidad lo define según la realidad local.</li><li><b>Sin campaña por ahora</b>: tras el paso a producción, el equipo apoyará MapRaids específicos.</li></ol><p><b>Enrutamiento hoy</b>: los firmes pavimentados cuentan como {P1}; grava, tierra, arena y {S8} como la antigua casilla «Sin pavimentar». El estado aún no tiene efecto. Más adelante, el enrutamiento usará ambos, tras consultar a las comunidades.</p>',
             consPays: (p) => 'Definición de {E1} / {E2} para ' + p + ':',
             hTronconB: '<p><b>Tramo continuo</b>: para un segmento sin pavimentar (o en estado {E2}), la ficha añade la longitud del tramo continuo a su alrededor, contada sobre los segmentos cargados por WME. Según el equipo, el enrutamiento juzga tramos sin pavimentar continuos, no segmentos sueltos, y la app avisará de los largos. También ayuda con «no dividir»: 80 m de grava en medio de una vía pavimentada son una isla, no un tramo.</p>',
             hMotifsB: 'A partir del zoom 17, cada firme preciso recibe además su textura en el contorno (juntas, ladrillos, adoquines, grava…); los genéricos y el asfalto quedan lisos. Las texturas se desactivan en los ajustes.',
@@ -571,8 +577,10 @@
             hReglesB: (p) => '<p>País: <b>' + p + '</b>. Los tipos de vía y los umbrales de los controles siguen las reglas de este país, publicadas con el script. Pueden cambiar sin nueva versión.</p>',
             lnkDiscuss: 'Debate',
             foot: 'El script nunca modifica el mapa.',
-            sommeilAbsent: 'Este WME aún no proporciona el firme (Project Manta). El script espera y no muestra nada.',
+            sommeilAbsent: 'Este WME aún no proporciona el firme (Project Manta). El script espera y no muestra nada. Recargue WME para volver a comprobarlo.',
             sommeilIllisible: 'El firme no se puede leer en esta versión de WME. El script se suspende en lugar de mostrar algo falso.',
+            sommeilAttente: 'Consultando al servidor de Waze si el firme está publicado. Hasta que responda, el script no muestra nada en lugar de valores por defecto. Lo reintenta solo (o recargue WME).',
+            zoneLecture: 'Leyendo la zona…',
             ficheTitre: 'Road Surface',
             ficheRev: 'Firme',
             ficheEtat: 'Estado',
@@ -604,7 +612,7 @@
             tipModeInhab: 'Como «Ambos», pero oculta {P1} + {E1}, el caso por defecto: solo queda lo que se sale de lo normal.',
             tipCsv: 'Copia la tabla de la zona visible (firme, estado, segmentos, metros); al pegarla en una hoja de cálculo, cada valor cae en su columna.',
             tipSuivant: 'Selecciona y centra el siguiente segmento señalado, todos los controles juntos.',
-            tipCtlTerre: 'Project Manta convierte los caminos de tierra en {S8} + {E2}. Uno pavimentado, o en buen estado, probablemente se cambió por error.',
+            tipCtlTerre: 'El equipo prevé pasar los caminos de tierra a {S8} + {E2} (en verificación). Uno pavimentado, o en buen estado, merece un vistazo; no lo corrija en masa.',
             tipCtlRapide: 'Autopistas, autovías y ramales casi siempre están pavimentados. Los tipos de vía afectados dependen de las reglas de su país.',
             tipCtlDrapeau: 'WME mantiene la antigua casilla «Sin pavimentar» acorde con el firme. Si se contradicen, uno de los dos está mal.',
             tipCtlMauvais: 'Una autopista o autovía en mal estado es rara: compruebe que es real (obras, tramo deteriorado).',
@@ -661,7 +669,7 @@
             gS10: 'Terreno naturale compattato o strada di terra, senza pietre aggiunte.',
             gS11: 'Sabbia sciolta e morbida (piste desertiche, costiere o rurali).',
             hConsignesT: 'Le indicazioni dello staff',
-            hConsignesB: '<ol><li><b>Non dividere un segmento</b> per un cambio di fondo o di stato: scegli il valore che descrive meglio tutto il segmento.</li><li><b>Nel dubbio, resta generico</b> ({P1} o {S8}): senza foto recente, non indovinare.</li><li><b>{E1} o {E2}</b> si giudica secondo la realtà locale e rispetto a ciò che ci si aspetta da quel fondo.</li><li><b>Nessuna campagna per ora</b>: dopo il rilascio in produzione, lo staff sosterrà MapRaid mirati.</li></ol><p><b>Routing oggi</b>: i fondi asfaltati contano come {P1}; ghiaia, terra, sabbia e {S8} come la vecchia casella «Non asfaltata». Lo stato non ha ancora effetto. In seguito il routing userà entrambi, dopo aver consultato le comunità.</p>',
+            hConsignesB: '<ol><li><b>Non dividere un segmento</b> per un cambio di fondo o di stato: scegli il valore che descrive meglio tutto il segmento.</li><li><b>Nel dubbio, resta generico</b> ({P1} o {S8}): senza foto recente, non indovinare.</li><li><b>{E1} o {E2}</b>: ogni comunità lo definisce secondo la realtà locale.</li><li><b>Nessuna campagna per ora</b>: dopo il rilascio in produzione, lo staff sosterrà MapRaid mirati.</li></ol><p><b>Routing oggi</b>: i fondi asfaltati contano come {P1}; ghiaia, terra, sabbia e {S8} come la vecchia casella «Non asfaltata». Lo stato non ha ancora effetto. In seguito il routing userà entrambi, dopo aver consultato le comunità.</p>',
             consPays: (p) => 'Definizione di {E1} / {E2} per ' + p + ':',
             hTronconB: '<p><b>Tratto continuo</b>: per un segmento non asfaltato (o in stato {E2}), la scheda aggiunge la lunghezza del tratto continuo intorno a esso, contata sui segmenti caricati da WME. Secondo lo staff, il routing giudica i tratti non asfaltati continui, non i singoli segmenti, e l’app avviserà di quelli lunghi. Aiuta anche con «non dividere»: 80 m di ghiaia in mezzo a una strada asfaltata sono un’isola, non un tratto.</p>',
             hMotifsB: 'Dallo zoom 17, ogni fondo preciso riceve anche il suo motivo nel contorno (giunti, mattoni, cubetti, ghiaia…); i generici e l’asfalto restano uniti. I motivi si disattivano nelle impostazioni.',
@@ -702,8 +710,10 @@
             hReglesB: (p) => '<p>Paese: <b>' + p + '</b>. I tipi di strada e le soglie dei controlli seguono le regole di questo paese, pubblicate con lo script. Possono cambiare senza nuova versione.</p>',
             lnkDiscuss: 'Discussione',
             foot: 'Lo script non modifica mai la mappa.',
-            sommeilAbsent: 'Questo WME non fornisce ancora il fondo stradale (Project Manta). Lo script attende e non mostra nulla.',
+            sommeilAbsent: 'Questo WME non fornisce ancora il fondo stradale (Project Manta). Lo script attende e non mostra nulla. Ricarica WME per verificare di nuovo.',
             sommeilIllisible: 'Il fondo stradale non è leggibile in questa versione di WME. Lo script si sospende invece di mostrare qualcosa di falso.',
+            sommeilAttente: 'Verifica presso il server di Waze: il fondo stradale è pubblicato? Finché non risponde, lo script non mostra nulla invece di valori predefiniti. Riprova da solo (o ricarica WME).',
+            zoneLecture: 'Lettura della zona…',
             ficheTitre: 'Road Surface',
             ficheRev: 'Fondo',
             ficheEtat: 'Stato',
@@ -735,7 +745,7 @@
             tipModeInhab: 'Come «Entrambi», ma nasconde {P1} + {E1}, il caso predefinito: resta solo ciò che si nota.',
             tipCsv: 'Copia la tabella dell’area visibile (fondo, stato, segmenti, metri); incollata in un foglio di calcolo, ogni valore va nella sua colonna.',
             tipSuivant: 'Seleziona e centra il prossimo segmento segnalato, tutti i controlli insieme.',
-            tipCtlTerre: 'Project Manta converte le strade sterrate in {S8} + {E2}. Una asfaltata, o in buono stato, è stata probabilmente cambiata per errore.',
+            tipCtlTerre: 'Lo staff prevede di convertire le strade sterrate in {S8} + {E2} (in verifica). Una asfaltata, o in buono stato, merita un controllo; non correggere in massa.',
             tipCtlRapide: 'Autostrade, superstrade e rampe sono quasi sempre asfaltate. I tipi di strada interessati dipendono dalle regole del tuo paese.',
             tipCtlDrapeau: 'WME tiene la vecchia casella «Non asfaltata» in accordo con il fondo. Se si contraddicono, uno dei due è sbagliato.',
             tipCtlMauvais: 'Un’autostrada o superstrada in cattivo stato è rara: verifica che sia reale (lavori, tratto dissestato).',
@@ -792,7 +802,7 @@
             gS10: 'Solo natural compactado ou estrada de terra, sem pedra adicionada.',
             gS11: 'Areia solta e fofa (trilhas de deserto, litoral ou zona rural).',
             hConsignesT: 'As orientações da equipe',
-            hConsignesB: '<ol><li><b>Não divida um segmento</b> por mudança de pavimento ou condição: escolha o valor que melhor descreve o segmento inteiro.</li><li><b>Na dúvida, fique no genérico</b> ({P1} ou {S8}): sem foto recente, não adivinhe.</li><li><b>{E1} ou {E2}</b> se julga pela realidade local e pelo que se espera daquele pavimento.</li><li><b>Sem campanha por enquanto</b>: após a liberação em produção, a equipe apoiará MapRaids direcionados.</li></ol><p><b>Roteamento hoje</b>: pavimentos contam como {P1}; cascalho, terra, areia e {S8} como a antiga caixa “Não pavimentada”. A condição ainda não tem efeito. Mais tarde, o roteamento usará os dois, após consulta às comunidades.</p>',
+            hConsignesB: '<ol><li><b>Não divida um segmento</b> por mudança de pavimento ou condição: escolha o valor que melhor descreve o segmento inteiro.</li><li><b>Na dúvida, fique no genérico</b> ({P1} ou {S8}): sem foto recente, não adivinhe.</li><li><b>{E1} ou {E2}</b>: cada comunidade o define conforme a realidade local.</li><li><b>Sem campanha por enquanto</b>: após a liberação em produção, a equipe apoiará MapRaids direcionados.</li></ol><p><b>Roteamento hoje</b>: pavimentos contam como {P1}; cascalho, terra, areia e {S8} como a antiga caixa “Não pavimentada”. A condição ainda não tem efeito. Mais tarde, o roteamento usará os dois, após consulta às comunidades.</p>',
             consPays: (p) => 'Definição de {E1} / {E2} para ' + p + ':',
             hTronconB: '<p><b>Trecho contínuo</b>: para um segmento não pavimentado (ou em condição {E2}), a ficha acrescenta a extensão do trecho contínuo ao redor, contada nos segmentos carregados pelo WME. Segundo a equipe, o roteamento avalia trechos não pavimentados contínuos, não segmentos isolados, e o app avisará sobre os longos. Também ajuda no “não dividir”: 80 m de cascalho no meio de uma via pavimentada são uma ilha, não um trecho.</p>',
             hMotifsB: 'A partir do zoom 17, cada pavimento preciso recebe também sua textura no contorno (juntas, tijolos, paralelepípedos, cascalho…); os genéricos e o asfalto ficam lisos. As texturas podem ser desativadas nas configurações.',
@@ -833,8 +843,10 @@
             hReglesB: (p) => '<p>País: <b>' + p + '</b>. Os tipos de via e os limites das verificações seguem as regras deste país, publicadas com o script. Podem mudar sem nova versão.</p>',
             lnkDiscuss: 'Discussão',
             foot: 'O script nunca altera o mapa.',
-            sommeilAbsent: 'Este WME ainda não fornece o pavimento (Project Manta). O script aguarda e não mostra nada.',
+            sommeilAbsent: 'Este WME ainda não fornece o pavimento (Project Manta). O script aguarda e não mostra nada. Recarregue o WME para verificar de novo.',
             sommeilIllisible: 'O pavimento não pode ser lido nesta versão do WME. O script fica em espera em vez de mostrar algo falso.',
+            sommeilAttente: 'Consultando o servidor do Waze se o pavimento está publicado. Até ele responder, o script não mostra nada em vez de valores padrão. Ele tenta de novo sozinho (ou recarregue o WME).',
+            zoneLecture: 'Lendo a área…',
             ficheTitre: 'Road Surface',
             ficheRev: 'Pavimento',
             ficheEtat: 'Condição',
@@ -866,7 +878,7 @@
             tipModeInhab: 'Como “Ambos”, mas oculta {P1} + {E1}, o caso padrão: só fica o que chama a atenção.',
             tipCsv: 'Copia a tabela da área visível (pavimento, condição, segmentos, metros); colada numa planilha, cada valor cai na sua coluna.',
             tipSuivant: 'Seleciona e centraliza o próximo segmento apontado, todas as verificações juntas.',
-            tipCtlTerre: 'O Project Manta converte as estradas de terra em {S8} + {E2}. Uma pavimentada, ou em boa condição, provavelmente foi alterada por engano.',
+            tipCtlTerre: 'A equipe prevê converter as estradas de terra em {S8} + {E2} (em verificação). Uma pavimentada, ou em boa condição, merece uma olhada; não corrija em massa.',
             tipCtlRapide: 'Rodovias expressas, rodovias principais e acessos quase sempre são pavimentados. Os tipos de via em questão dependem das regras do seu país.',
             tipCtlDrapeau: 'O WME mantém a antiga caixa “Não pavimentada” de acordo com o pavimento. Se eles se contradizem, um dos dois está errado.',
             tipCtlMauvais: 'Uma rodovia expressa ou principal em condição ruim é rara: verifique se é real (obras, trecho danificado).',
@@ -923,7 +935,7 @@
             gS10: 'Solo natural compactado ou caminho de terra, sem pedra adicionada.',
             gS11: 'Areia solta e mole (trilhos de deserto, costeiros ou rurais).',
             hConsignesT: 'As orientações da equipa',
-            hConsignesB: '<ol><li><b>Não divida um segmento</b> por uma mudança de pavimento ou de estado: escolha o valor que melhor descreve todo o segmento.</li><li><b>Na dúvida, fique no genérico</b> ({P1} ou {S8}): sem fotografia recente, não adivinhe.</li><li><b>{E1} ou {E2}</b> julga-se pela realidade local e pelo que se espera desse pavimento.</li><li><b>Sem campanha por agora</b>: após a passagem a produção, a equipa apoiará MapRaids direcionados.</li></ol><p><b>Encaminhamento hoje</b>: os pavimentos contam como {P1}; gravilha, terra, areia e {S8} como a antiga caixa «Não pavimentada». O estado ainda não tem efeito. Mais tarde, o encaminhamento usará ambos, após consulta às comunidades.</p>',
+            hConsignesB: '<ol><li><b>Não divida um segmento</b> por uma mudança de pavimento ou de estado: escolha o valor que melhor descreve todo o segmento.</li><li><b>Na dúvida, fique no genérico</b> ({P1} ou {S8}): sem fotografia recente, não adivinhe.</li><li><b>{E1} ou {E2}</b>: cada comunidade define-o de acordo com a realidade local.</li><li><b>Sem campanha por agora</b>: após a passagem a produção, a equipa apoiará MapRaids direcionados.</li></ol><p><b>Encaminhamento hoje</b>: os pavimentos contam como {P1}; gravilha, terra, areia e {S8} como a antiga caixa «Não pavimentada». O estado ainda não tem efeito. Mais tarde, o encaminhamento usará ambos, após consulta às comunidades.</p>',
             consPays: (p) => 'Definição de {E1} / {E2} para ' + p + ':',
             hTronconB: '<p><b>Troço contínuo</b>: para um segmento não pavimentado (ou em estado {E2}), a ficha acrescenta a extensão do troço contínuo à sua volta, contada nos segmentos carregados pelo WME. Segundo a equipa, o encaminhamento avalia troços não pavimentados contínuos, não segmentos isolados, e a app avisará dos longos. Também ajuda no «não dividir»: 80 m de gravilha a meio de uma estrada pavimentada são uma ilha, não um troço.</p>',
             hMotifsB: 'A partir do zoom 17, cada pavimento preciso recebe também a sua textura no contorno (juntas, tijolos, calçada, gravilha…); os genéricos e o asfalto ficam lisos. As texturas desativam-se nas definições.',
@@ -964,8 +976,10 @@
             hReglesB: (p) => '<p>País: <b>' + p + '</b>. Os tipos de via e os limiares das verificações seguem as regras deste país, publicadas com o script. Podem mudar sem nova versão.</p>',
             lnkDiscuss: 'Discussão',
             foot: 'O script nunca altera o mapa.',
-            sommeilAbsent: 'Este WME ainda não fornece o pavimento (Project Manta). O script aguarda e não mostra nada.',
+            sommeilAbsent: 'Este WME ainda não fornece o pavimento (Project Manta). O script aguarda e não mostra nada. Recarregue o WME para voltar a verificar.',
             sommeilIllisible: 'O pavimento não pode ser lido nesta versão do WME. O script fica em pausa em vez de mostrar algo falso.',
+            sommeilAttente: 'A verificar junto do servidor do Waze se o pavimento está publicado. Até responder, o script não mostra nada em vez de valores predefinidos. Volta a tentar sozinho (ou recarregue o WME).',
+            zoneLecture: 'A ler a área…',
             ficheTitre: 'Road Surface',
             ficheRev: 'Pavimento',
             ficheEtat: 'Estado',
@@ -997,7 +1011,7 @@
             tipModeInhab: 'Como «Ambos», mas oculta {P1} + {E1}, o caso por omissão: só fica o que se destaca.',
             tipCsv: 'Copia a tabela da área visível (pavimento, estado, segmentos, metros); colada numa folha de cálculo, cada valor fica na sua coluna.',
             tipSuivant: 'Seleciona e centra o próximo segmento assinalado, todas as verificações juntas.',
-            tipCtlTerre: 'O Project Manta converte os caminhos de terra em {S8} + {E2}. Um pavimentado, ou em bom estado, foi provavelmente alterado por engano.',
+            tipCtlTerre: 'A equipa prevê converter os caminhos de terra em {S8} + {E2} (em verificação). Um pavimentado, ou em bom estado, merece uma vista de olhos; não corrija em massa.',
             tipCtlRapide: 'Autoestradas, vias rápidas e ramais são quase sempre pavimentados. Os tipos de via em causa dependem das regras do seu país.',
             tipCtlDrapeau: 'O WME mantém a antiga caixa «Não pavimentada» de acordo com o pavimento. Se se contradizem, um dos dois está errado.',
             tipCtlMauvais: 'Uma autoestrada ou via rápida em mau estado é rara: verifique se é real (obras, troço degradado).',
@@ -1054,7 +1068,7 @@
             gS10: 'קרקע טבעית מהודקת או דרך עפר, ללא אבן מוספת.',
             gS11: 'חול רך ותחוח (דרכי מדבר, חוף או כפר).',
             hConsignesT: 'הנחיות הצוות',
-            hConsignesB: '<ol><li><b>אל תפצלו מקטע</b> בגלל שינוי בפני הכביש או במצב: בחרו את הערך שמתאר הכי טוב את כל המקטע.</li><li><b>במקרה של ספק, הישארו בכללי</b> ({P1} או {S8}): בלי תמונה עדכנית, אל תנחשו.</li><li><b>{E1} או {E2}</b> נקבע לפי המציאות המקומית ולפי מה שמצופה מפני כביש אלה.</li><li><b>אין מבצע בינתיים</b>: אחרי ההשקה בייצור, הצוות יתמוך במיפויים ממוקדים (MapRaids).</li></ol><p><b>הניווט היום</b>: פני כביש סלולים נחשבים {P1}; חצץ, עפר, חול ו-{S8} כמו התיבה הישנה „לא סלול“. למצב עדיין אין השפעה. בהמשך הניווט ישתמש בשניהם, אחרי התייעצות עם הקהילות.</p>',
+            hConsignesB: '<ol><li><b>אל תפצלו מקטע</b> בגלל שינוי בפני הכביש או במצב: בחרו את הערך שמתאר הכי טוב את כל המקטע.</li><li><b>במקרה של ספק, הישארו בכללי</b> ({P1} או {S8}): בלי תמונה עדכנית, אל תנחשו.</li><li><b>{E1} או {E2}</b>: כל קהילה מגדירה זאת לפי המציאות המקומית.</li><li><b>אין מבצע בינתיים</b>: אחרי ההשקה בייצור, הצוות יתמוך במיפויים ממוקדים (MapRaids).</li></ol><p><b>הניווט היום</b>: פני כביש סלולים נחשבים {P1}; חצץ, עפר, חול ו-{S8} כמו התיבה הישנה „לא סלול“. למצב עדיין אין השפעה. בהמשך הניווט ישתמש בשניהם, אחרי התייעצות עם הקהילות.</p>',
             consPays: (p) => 'הגדרת {E1} / {E2} עבור ' + p + ':',
             hTronconB: '<p><b>קטע רציף</b>: עבור מקטע לא סלול (או במצב {E2}), הכרטיס מוסיף את אורך הקטע הרציף סביבו, כפי שנספר במקטעים ש-WME טען. לדברי הצוות, הניווט בוחן קטעים לא סלולים רציפים, לא מקטעים בודדים, והאפליקציה תזהיר מפני ארוכים. זה עוזר גם ב„לא לפצל“: 80 מ\' חצץ באמצע כביש סלול הם אי, לא קטע.</p>',
             hMotifsB: 'מזום 17, כל פני כביש מדויקים מקבלים גם את דוגמת החומר שלהם בקו המתאר (תפרים, לבנים, אבני ריצוף, חצץ…); הערכים הכלליים והאספלט נשארים אחידים. ניתן לכבות את הדוגמאות בהגדרות.',
@@ -1095,8 +1109,10 @@
             hReglesB: (p) => '<p>מדינה: <b><bdi>' + p + '</bdi></b>. סוגי הדרכים והספים של הבדיקות נקבעים לפי כללי המדינה, המתפרסמים עם הסקריפט. הם יכולים להשתנות ללא גרסה חדשה.</p>',
             lnkDiscuss: 'דיון',
             foot: 'הסקריפט לעולם אינו משנה את המפה.',
-            sommeilAbsent: 'WME זה עדיין אינו מספק את פני הכביש (Project Manta). הסקריפט ממתין ואינו מציג דבר.',
+            sommeilAbsent: 'WME זה עדיין אינו מספק את פני הכביש (Project Manta). הסקריפט ממתין ואינו מציג דבר. טענו מחדש את WME כדי לבדוק שוב.',
             sommeilIllisible: 'לא ניתן לקרוא את פני הכביש בגרסה זו של WME. הסקריפט נרדם במקום להציג משהו שגוי.',
+            sommeilAttente: 'בודק מול שרת Waze אם פני הכביש מפורסמים. עד שתתקבל תשובה, הסקריפט אינו מציג דבר במקום ערכי ברירת מחדל. הוא ינסה שוב בעצמו (או טענו מחדש את WME).',
+            zoneLecture: 'קורא את האזור…',
             ficheTitre: 'Road Surface',
             ficheRev: 'פני כביש',
             ficheEtat: 'מצב',
@@ -1128,7 +1144,7 @@
             tipModeInhab: 'כמו "שניהם", אבל מסתיר {P1} + {E1}, מקרה ברירת המחדל: נשאר רק מה שבולט.',
             tipCsv: 'מעתיק את טבלת האזור המוצג (פני כביש, מצב, מקטעים, מטרים); בהדבקה בגיליון אלקטרוני כל ערך נכנס לעמודה שלו.',
             tipSuivant: 'בוחר וממרכז את המקטע המסומן הבא, כל הבדיקות יחד.',
-            tipCtlTerre: 'Project Manta ממיר דרכי עפר ל"{S8} + {E2}". דרך עפר סלולה, או במצב טוב, שונתה כנראה בטעות.',
+            tipCtlTerre: 'הצוות מתכנן להמיר דרכי עפר ל"{S8} + {E2}" (בבדיקה). דרך עפר סלולה, או במצב טוב, שווה בדיקה; אל תתקנו באופן גורף.',
             tipCtlRapide: 'כבישים מהירים, כבישים ראשיים ומחלפים כמעט תמיד סלולים. סוגי הדרכים הרלוונטיים תלויים בכללי המדינה שלך.',
             tipCtlDrapeau: 'WME שומר את התיבה הישנה "לא סלול" בהתאמה לפני הכביש. אם הם סותרים, אחד מהם שגוי.',
             tipCtlMauvais: 'כביש מהיר או ראשי במצב גרוע הוא נדיר: בדקו שזה אמיתי (עבודות, קטע פגום).',
@@ -1156,7 +1172,7 @@
     let _lang = 'en';
     const t = (key, ...args) => {
         const v = (DICO[_lang] && DICO[_lang][key]) || DICO.en[key];
-        const r = typeof v === 'function' ? v(...args) : v !== undefined ? v : key;
+        const r = typeof v === 'function' ? v(...args) : v !== void 0 ? v : key;
         // {P1} {S8} {E1} {E2} : les mots mêmes de WME (Bitumé, Non bitumé, Bien, Mauvais), pour ne pas dire
         // « Bon » dans l'aide quand le tableau et le panneau de WME disent « Bien ».
         return typeof r === 'string' && r.includes('{') ? r.replace(/\{(P1|S8|E1|E2)\}/g, (x, k) => k === 'P1' ? nomSurface(1) : k === 'S8' ? nomSurface(8) : nomEtat(k === 'E1' ? 1 : 2)) : r;
@@ -1481,7 +1497,7 @@
     let generation = 0;
     let zoomCourant = 0;
     // Rien n'a bougé depuis la dernière analyse (même vue, mêmes segments, mêmes règles) : on ne refait rien.
-    let versionModele = 0, signature = '';
+    let versionModele = 0, signature = '', signatureMontree = '', dejaAnalyse = false;
     // Laisser la main au navigateur entre deux étapes : un déplacement de carte ne doit jamais attendre WRS.
     const pause = () => new Promise(r => setTimeout(r, 0));
     // Mesures de fluidité, lisibles dans l'onglet Performance du navigateur (wrs-analyse, wrs-dessin) ; sans effet sinon.
@@ -1502,35 +1518,65 @@
         rendreOnglet();
         await rendreFiche();
     }
-    // Le serveur envoie-t-il le revêtement ? true / false, ou null si on n'a pas pu le savoir (on garde alors le modèle).
-    // Une seule réponse sûre suffit pour la session : Manta est en service ou non pour tout l'environnement.
+    // Le serveur envoie-t-il le revêtement ? true / false, ou null tant qu'on ne le sait pas.
+    // Une réponse sûre vaut pour la session : Manta est en service ou non pour tout l'environnement.
+    // Sans réponse nette, le script N'AFFICHE RIEN (état « attente ») : le modèle de WME remplit sinon Bitumé / Bon
+    // partout (audit du 15/12/2026). Nouvel essai DANS LE TEMPS (30 s, 2 min, puis toutes les 15 min), jamais à chaque
+    // déplacement, une seule requête à la fois, sur un autre segment à chaque essai, abandonnée au bout de 8 s.
     // Lecture seule : un GET de Features sur un carré de ~100 m autour d'un segment chargé, même origine que WME.
-    let serveurManta = null, essaisSonde = 0;
-    async function serveurFournitRevetement(tous) {
-        if (serveurManta !== null) return serveurManta;
-        // Trois essais sans réponse nette, puis on s'abstient pour la session (relecture du 15/12/2026) : jamais une
-        // requête par déplacement.
-        if (++essaisSonde > 3) return null;
+    let serveurManta = null, essaisSonde = 0, sondeEnVol = null, prochainEssai = 0, minuterieSonde = 0;
+    const DELAIS_SONDE = [30e3, 120e3, 900e3];
+    function serveurFournitRevetement(tous) {
+        if (serveurManta !== null) return Promise.resolve(serveurManta);
+        if (sondeEnVol) return sondeEnVol;
+        if (pw.performance.now() < prochainEssai) return Promise.resolve(null);
+        sondeEnVol = sonder(tous).then(v => {
+            sondeEnVol = null;
+            // Rien à sonder (aucun segment chargé) : pas un essai ; la prochaine analyse qui en a réessaie aussitôt.
+            if (v === 'rien') return null;
+            // WME sans chemin vers Features : on ne peut pas vérifier, et on ne fera pas mieux plus tard dans la session.
+            if (v === 'impossible') return v;
+            if (v === null) {
+                const d = DELAIS_SONDE[Math.min(essaisSonde, DELAIS_SONDE.length) - 1];
+                prochainEssai = pw.performance.now() + d;
+                clearTimeout(minuterieSonde);
+                minuterieSonde = setTimeout(() => planifier(0, 'sonde'), d + 50);
+            } else {
+                serveurManta = v;
+                if (!v) logUneFois('srv-manta', 'le serveur ne fournit pas le revêtement : mise en sommeil');
+            }
+            return v;
+        });
+        return sondeEnVol;
+    }
+    async function sonder(tous) {
+        let minuterie = 0;
         try {
             const W = pw.W;
             const chemin = W && W.Config && W.Config.paths && W.Config.paths.features;
-            const s = (tous || []).find(x => x && x.geometry && Array.isArray(x.geometry.coordinates) && x.geometry.coordinates.length && Number.isInteger(x.roadType));
-            if (typeof chemin !== 'string' || !s) return null;
+            if (typeof chemin !== 'string') return 'impossible';
+            const cand = (tous || []).filter(x => x && x.geometry && Array.isArray(x.geometry.coordinates) && x.geometry.coordinates.length && Number.isInteger(x.roadType));
+            if (!cand.length) return 'rien';
+            const k = essaisSonde++;
+            const s = cand[(k * 7919) % cand.length];
             const p = s.geometry.coordinates[0], d = 0.0005;
             if (!Array.isArray(p) || !Number.isFinite(p[0]) || !Number.isFinite(p[1])) return null;
             const bbox = [p[0] - d, p[1] - d, p[0] + d, p[1] + d].map(v => v.toFixed(6)).join(',');
-            const r = await pw.fetch(chemin + '?bbox=' + bbox + '&roadTypes=' + s.roadType, { credentials: 'same-origin' });
+            const ac = typeof pw.AbortController === 'function' ? new pw.AbortController() : null;
+            if (ac) minuterie = setTimeout(() => ac.abort(), 8000);
+            const r = await pw.fetch(chemin + '?bbox=' + bbox + '&roadTypes=' + s.roadType, ac ? { credentials: 'same-origin', signal: ac.signal } : { credentials: 'same-origin' });
             if (!r.ok) return null;
             const j = await r.json();
             const objs = j && j.segments && Array.isArray(j.segments.objects) ? j.segments.objects : [];
             if (!objs.length) return null;
-            serveurManta = objs.some(o => o && typeof o === 'object' && 'surface' in o);
-            if (!serveurManta) logUneFois('srv-manta', 'le serveur ne fournit pas le revêtement : mise en sommeil');
-            return serveurManta;
+            return objs.some(o => o && typeof o === 'object' && 'surface' in o);
         } catch (e) { logUneFois('srv:' + e.message, 'sonde serveur : ' + e.message); return null; }
+        finally { clearTimeout(minuterie); }
     }
 
     async function analyserZone() {
+        // Sommeil confirmé par le serveur (tout WME de production aujourd'hui) : rien ne changera avant un rechargement.
+        if (serveurManta === false && analyse.etat === 'absent') return;
         const g = ++generation;
         const t0 = pw.performance.now();
         let tous, emprise;
@@ -1546,7 +1592,16 @@
         if (g !== generation) return;   // une analyse plus récente est partie
         const sig = [emprise.map(v => Number(v).toFixed(6)).join(','), zoomCourant, tous.length, versionModele, reglesEtat, adaptateur.etat].join('|');
         // La signature n'est retenue qu'une fois l'analyse ACHEVÉE : une analyse interrompue ne doit pas en faire sauter une autre.
-        if (sig === signature && analyse.etat === 'ok') return;
+        if (sig === signature && analyse.etat === 'ok') {
+            // Même vue que l'analyse précédente, mais celle-ci a pu être devancée avant d'être montrée : on la montre.
+            if (signatureMontree !== sig) {
+                await dessinerCalque();
+                rendreOnglet();
+                await rendreFiche();
+                if (g === generation) signatureMontree = sig;
+            }
+            return;
+        }
         await lireUnites();
         // Pas de pays lisible : plus de règles propres (celles du pays quitté ne doivent pas suivre la carte).
         try { const p = await sdk.DataModel.Countries.getTopCountry(); paysCourant = p && p.id != null ? { id: p.id, name: p.name || String(p.id) } : null; } catch (e) { paysCourant = null; }
@@ -1555,11 +1610,13 @@
             let etat = adaptateur.diagnostiquer(tous);
             // 0.03.02 — le modèle de WME remplit revêtement et état PAR DÉFAUT (1 Bitumé, 1 Bien) même quand le serveur
             // ne les envoie pas (WME de production v2.382, 14/12/2026 : Civitavecchia, case « non bitumée » lue « Bitumé »,
-            // fausse alerte de désaccord). Seul le serveur dit si Manta est en service : on le lui demande une fois.
+            // fausse alerte de désaccord). Seul le serveur dit si Manta est en service : on le lui demande (audit du 15/12 : sans réponse nette, rien n’est affiché).
             if (etat === 'ok') {
                 const srv = await serveurFournitRevetement(tous);
                 if (g !== generation) return;
                 if (srv === false) etat = adaptateur.etat = 'absent';
+                else if (srv === 'impossible') etat = 'illisible';
+                else if (srv !== true) etat = 'attente';
             }
             const t1 = pw.performance.now();
             const segs = [];
@@ -1576,7 +1633,7 @@
                         id: s.id, roadType: s.roadType, length: s.length, fromNodeId: s.fromNodeId, toNodeId: s.toNodeId,
                         primaryStreetId: s.primaryStreetId, geometry: s.geometry,
                         // Clé absente ⇒ inconnu (pas « faux ») : le contrôle « drapeau » ne juge que ce qu'il voit.
-                        unpaved: fa && typeof fa.unpaved === 'boolean' ? fa.unpaved : undefined,
+                        unpaved: fa && typeof fa.unpaved === 'boolean' ? fa.unpaved : void 0,
                         surface: v.surface, cond: v.cond, visible, rueVide: false,
                     };
                     segs.push(o); parId.set(o.id, o);
@@ -1595,6 +1652,7 @@
             mesurer('wrs-calcul', t2);
             res.stats.nonLus = nonLus;
             analyse = { etat, stats: res.stats, alertes: res.alertes, parId, nonPrecis: res.nonPrecis || [], noeuds: res.noeuds || null };
+            dejaAnalyse = true;
             signature = sig;
         } catch (e) {
             if (g !== generation) return;
@@ -1608,6 +1666,7 @@
         await pause();
         rendreOnglet();
         await rendreFiche();
+        if (g === generation) signatureMontree = sig;
     }
 
     // =====================================================================
@@ -1754,13 +1813,13 @@
             const v = voulu.get(id);
             if (!v || v.cle !== d.cle) { retC.push(...d.c); retT.push(...d.t); retM.push(...d.m); dessines.delete(id); }
         }
-        const ajout = { c: [], t: [], m: [] };
+        const ajout = { c: [], t: [], m: [] }, aNoter = [];
         const noter = (id, v, tr) => dessines.set(id, { cle: v.cle, c: tr.c.map(x => x.id), t: tr.t.map(x => x.id), m: tr.m.map(x => x.id) });
         for (const [id, v] of voulu) {
             if (dessines.has(id)) continue;
             const tr = traitsDe(v.s, v.a);
             ajout.c.push(...tr.c); ajout.t.push(...tr.t); ajout.m.push(...tr.m);
-            noter(id, v, tr);
+            aNoter.push([id, v, tr]);
         }
         try {
             if (retC.length) await sdk.Map.removeFeaturesFromLayer({ layerName: CALQUE, featureIds: retC });
@@ -1771,11 +1830,16 @@
             logUneFois('retirer:' + e.message, 'calque (retrait) : ' + e.message);
             await toutVider();
             const tout = { c: [], t: [], m: [] };
-            for (const [id, v] of voulu) { const tr = traitsDe(v.s, v.a); tout.c.push(...tr.c); tout.t.push(...tr.t); tout.m.push(...tr.m); noter(id, v, tr); }
-            await ajouterTraits(tout);
+            const aNoterTout = [];
+            for (const [id, v] of voulu) { const tr = traitsDe(v.s, v.a); tout.c.push(...tr.c); tout.t.push(...tr.t); tout.m.push(...tr.m); aNoterTout.push([id, v, tr]); }
+            try { await ajouterTraits(tout); } catch (e2) { await toutVider(); throw e2; }
+            for (const [id, v, tr] of aNoterTout) noter(id, v, tr);
             return;
         }
-        await ajouterTraits(ajout);
+        // Noté seulement une fois ajouté : un ajout qui échoue sera retenté au dessin suivant, pas oublié pour de bon.
+        // Un ajout en partie réussi (contour posé, motif refusé) : tout vider, le dessin suivant repart propre.
+        try { await ajouterTraits(ajout); } catch (e) { await toutVider(); throw e; }
+        for (const [id, v, tr] of aNoter) noter(id, v, tr);
         mesurer('wrs-dessin', t0);
     }
 
@@ -1809,7 +1873,7 @@
     // en le disant.
     async function suivant(ctl) {
         let p;
-        if (ctl === undefined || (ctl === null && parcours)) {
+        if (ctl === void 0 || (ctl === null && parcours)) {
             if (!parcours) return;
             const encore = new Set(idsDe(parcours.ctl));
             const courant = parcours.ids[parcours.i];
@@ -2138,12 +2202,12 @@
         const som = panneau.querySelector('#wrs-sommeil');
         const etat = analyse.etat;
         som.hidden = etat === 'ok' || etat === 'inconnu';
-        som.textContent = etat === 'absent' ? t('sommeilAbsent') : etat === 'illisible' ? t('sommeilIllisible') : '';
+        som.textContent = etat === 'absent' ? t('sommeilAbsent') : etat === 'illisible' ? t('sommeilIllisible') : etat === 'attente' ? t('sommeilAttente') : '';
         const zone = panneau.querySelector('#wrs-zone'), ctl = panneau.querySelector('#wrs-ctl');
         const st = analyse.stats;
         if (etat !== 'ok' || !st || !st.n) {
             // Rien de chargé (ouverture dézoomée) : le conseil de zoomer, pas un « — » qui fait croire à une panne.
-            poser(zone, `<p class="wrs-sb-hint">${esc(etat === 'ok' || etat === 'inconnu' ? t('zoneVide') : '—')}</p>`);
+            poser(zone, `<p class="wrs-sb-hint">${esc(etat === 'inconnu' && !dejaAnalyse ? t('zoneLecture') : etat === 'ok' || etat === 'inconnu' ? t('zoneVide') : '—')}</p>`);
         } else {
             // Chaque ligne dessinée sur la carte porte son œil : clic = masquer, double-clic = isoler.
             const oeil = (cle, nom) => {
@@ -2210,8 +2274,10 @@
         const tot = p ? p.gen[u] + p.pb[u] + p.pnb[u] : 0;
         const nNp = analyse.etat === 'ok' ? (analyse.nonPrecis || []).length : 0;
         b.setAttribute('aria-disabled', String(!nNp));
-        b.title = nNp ? t('tipNp') : tot ? t('precAucun') : t('zoneVide');
-        if (!tot) { poser(el, `<p class="wrs-sb-hint">${esc(p ? t('precVide') : analyse.etat === 'ok' || analyse.etat === 'inconnu' ? t('zoneVide') : '—')}</p>`); return; }
+        const e = analyse.etat;
+        const repos = e === 'inconnu' ? t(dejaAnalyse ? 'zoneVide' : 'zoneLecture') : e === 'absent' ? t('sommeilAbsent') : e === 'illisible' ? t('sommeilIllisible') : e === 'attente' ? t('sommeilAttente') : p ? t('precVide') : t('zoneVide');
+        b.title = nNp ? t('tipNp') : tot ? t('precAucun') : repos;
+        if (!tot) { poser(el, `<p class="wrs-sb-hint">${esc(p ? t('precVide') : e === 'inconnu' && !dejaAnalyse ? t('zoneLecture') : e === 'ok' || e === 'inconnu' ? t('zoneVide') : '—')}</p>`); return; }
         const pc = x => x / tot * 100;
         // 99,6 % ne s'arrondit pas à 100 % tant qu'un segment reste à préciser.
         const pct = Math.min(Math.round(pc(p.pb[u] + p.pnb[u])), p.gen[u] > 0 ? 99 : 100);
@@ -3298,7 +3364,8 @@ html[wz-theme="dark"]:not([data-wme-studio]) .overlay-buttons-container :is([dat
         });
         try {
             sdk.Events.trackDataModelEvents({ dataModelName: 'segments' });
-            const modele = raison => () => { versionModele++; planifier(400, raison); };
+            // Seuls les segments comptent (les rues, nœuds, lieux… chargés en même temps ne changent rien au calque).
+            const modele = raison => e => { if (e && e.dataModelName && e.dataModelName !== 'segments') return; versionModele++; planifier(400, raison); };
             ev('wme-data-model-objects-changed', modele('modifies'));
             ev('wme-data-model-objects-added', modele('ajoutes'));
             ev('wme-data-model-objects-removed', modele('retires'));
