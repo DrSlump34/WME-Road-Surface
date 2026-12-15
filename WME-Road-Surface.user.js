@@ -9,20 +9,20 @@
 // @name:he      WME Road Surface
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNOSAyaDZsNyAyMEgyeiIgZmlsbD0iIzNhM2Y0NyIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik05LjI1IDIuN2g1LjVsMi4xIDUuNkg3LjE1eiIgZmlsbD0iI2Q0NzUwZiIvPjxwYXRoIGQ9Ik03LjE1IDguM2g5LjdsMS43NSA0LjlINS40eiIgZmlsbD0iIzlhYTNhYiIvPjxwYXRoIGQ9Ik02LjYgMTAuN2gxMC44TTEyIDguM3YyLjRNOS42IDEwLjd2Mi41TTE0LjQgMTAuN3YyLjUiIHN0cm9rZT0iIzZiNzM3YiIgc3Ryb2tlLXdpZHRoPSIuOCIvPjxwYXRoIGQ9Ik0xMC42IDQuNmguMDFNMTMgNS44aC4wMU0xMS42IDYuOWguMDEiIHN0cm9rZT0iIzdhM2QwNSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMiAxNXYyLjZNMTIgMTkuNnYxLjYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==
 // @namespace    https://github.com/DrSlump34
-// @version      0.03.02
-// @description  Shows road surface and road condition (Project Manta) on the map, counts them in the visible area and flags inconsistencies. Read only: it never edits the map. At startup it reads on GitHub its minimum version and its per-country rules; a withdrawn or modified copy does not start. It checks GreasyFork for updates once a day. Nothing about you or the map is sent.
-// @description:fr Montre le revêtement et l'état des routes (Project Manta) sur la carte, les compte dans la zone affichée et signale les incohérences. Lecture seule : il ne modifie jamais la carte. Au démarrage, il lit sur GitHub sa version minimale et ses règles par pays ; une version retirée ou modifiée ne démarre pas. Il cherche une mise à jour sur GreasyFork une fois par jour. Rien sur vous ni sur la carte n'est envoyé.
-// @description:de Zeigt Fahrbahnbelag und Straßenzustand (Project Manta) auf der Karte, zählt sie im sichtbaren Bereich und meldet Widersprüche. Nur lesend: ändert die Karte nie. Beim Start liest es auf GitHub seine Mindestversion und seine Länderregeln; eine zurückgezogene oder veränderte Kopie startet nicht. Einmal täglich sucht es auf GreasyFork nach Updates. Es wird nichts über Sie oder die Karte gesendet.
-// @description:es Muestra el firme y el estado de las vías (Project Manta) en el mapa, los cuenta en la zona visible y señala las incoherencias. Solo lectura: nunca modifica el mapa. Al iniciarse, lee en GitHub su versión mínima y sus reglas por país; una versión retirada o modificada no se inicia. Busca actualizaciones en GreasyFork una vez al día. No se envía nada sobre usted ni sobre el mapa.
-// @description:it Mostra il fondo stradale e lo stato delle strade (Project Manta) sulla mappa, li conta nell'area visibile e segnala le incoerenze. Sola lettura: non modifica mai la mappa. All'avvio legge su GitHub la sua versione minima e le regole per paese; una versione ritirata o modificata non si avvia. Cerca aggiornamenti su GreasyFork una volta al giorno. Non viene inviato nulla su di te né sulla mappa.
-// @description:pt-BR Mostra o tipo de pavimento e a condição das vias (Project Manta) no mapa, conta-os na área visível e aponta as incoerências. Somente leitura: nunca altera o mapa. Ao iniciar, lê no GitHub sua versão mínima e suas regras por país; uma versão retirada ou modificada não inicia. Procura atualizações no GreasyFork uma vez por dia. Nada sobre você ou o mapa é enviado.
-// @description:pt Mostra o pavimento e o estado das estradas (Project Manta) no mapa, conta-os na área visível e assinala as incoerências. Só leitura: nunca altera o mapa. Ao arrancar, lê no GitHub a sua versão mínima e as suas regras por país; uma versão retirada ou modificada não arranca. Procura atualizações no GreasyFork uma vez por dia. Nada sobre si ou sobre o mapa é enviado.
-// @description:he מציג את סוג פני הכביש ואת מצב הדרך (Project Manta) על המפה, סופר אותם באזור המוצג ומסמן חוסר עקביות. קריאה בלבד: לעולם אינו משנה את המפה. בהפעלה הוא קורא ב-GitHub את הגרסה המינימלית שלו ואת הכללים לפי מדינה; גרסה שהוסרה או שונתה לא תופעל. הוא מחפש עדכונים ב-GreasyFork פעם ביום. שום מידע עליך או על המפה אינו נשלח.
+// @version      0.04.03
+// @description  Shows road surface and road condition (Project Manta) on the map, counts them in the visible area and flags inconsistencies. Read only: it never edits the map. At startup it reads on GitHub its minimum version and its per-country rules; a withdrawn or modified copy does not start. It checks GreasyFork for updates once a day. Nothing about you or the map is sent outside Waze; it only asks the Waze server once whether surfaces are published.
+// @description:fr Montre le revêtement et l'état des routes (Project Manta) sur la carte, les compte dans la zone affichée et signale les incohérences. Lecture seule : il ne modifie jamais la carte. Au démarrage, il lit sur GitHub sa version minimale et ses règles par pays ; une version retirée ou modifiée ne démarre pas. Il cherche une mise à jour sur GreasyFork une fois par jour. Rien sur vous ni sur la carte n'est envoyé hors de Waze ; il demande seulement une fois au serveur de Waze si le revêtement y est publié.
+// @description:de Zeigt Fahrbahnbelag und Straßenzustand (Project Manta) auf der Karte, zählt sie im sichtbaren Bereich und meldet Widersprüche. Nur lesend: ändert die Karte nie. Beim Start liest es auf GitHub seine Mindestversion und seine Länderregeln; eine zurückgezogene oder veränderte Kopie startet nicht. Einmal täglich sucht es auf GreasyFork nach Updates. Nichts über Sie oder die Karte wird außerhalb von Waze gesendet; es fragt nur einmal beim Waze-Server, ob der Belag dort veröffentlicht ist.
+// @description:es Muestra el firme y el estado de las vías (Project Manta) en el mapa, los cuenta en la zona visible y señala las incoherencias. Solo lectura: nunca modifica el mapa. Al iniciarse, lee en GitHub su versión mínima y sus reglas por país; una versión retirada o modificada no se inicia. Busca actualizaciones en GreasyFork una vez al día. No se envía nada sobre usted ni sobre el mapa fuera de Waze; solo pregunta una vez al servidor de Waze si el firme está publicado.
+// @description:it Mostra il fondo stradale e lo stato delle strade (Project Manta) sulla mappa, li conta nell'area visibile e segnala le incoerenze. Sola lettura: non modifica mai la mappa. All'avvio legge su GitHub la sua versione minima e le regole per paese; una versione ritirata o modificata non si avvia. Cerca aggiornamenti su GreasyFork una volta al giorno. Non viene inviato nulla su di te né sulla mappa fuori da Waze; chiede solo una volta al server di Waze se il fondo è pubblicato.
+// @description:pt-BR Mostra o tipo de pavimento e a condição das vias (Project Manta) no mapa, conta-os na área visível e aponta as incoerências. Somente leitura: nunca altera o mapa. Ao iniciar, lê no GitHub sua versão mínima e suas regras por país; uma versão retirada ou modificada não inicia. Procura atualizações no GreasyFork uma vez por dia. Nada sobre você ou o mapa é enviado para fora do Waze; ele só pergunta uma vez ao servidor do Waze se o pavimento está publicado.
+// @description:pt Mostra o pavimento e o estado das estradas (Project Manta) no mapa, conta-os na área visível e assinala as incoerências. Só leitura: nunca altera o mapa. Ao arrancar, lê no GitHub a sua versão mínima e as suas regras por país; uma versão retirada ou modificada não arranca. Procura atualizações no GreasyFork uma vez por dia. Nada sobre si ou sobre o mapa é enviado para fora do Waze; só pergunta uma vez ao servidor do Waze se o pavimento está publicado.
+// @description:he מציג את סוג פני הכביש ואת מצב הדרך (Project Manta) על המפה, סופר אותם באזור המוצג ומסמן חוסר עקביות. קריאה בלבד: לעולם אינו משנה את המפה. בהפעלה הוא קורא ב-GitHub את הגרסה המינימלית שלו ואת הכללים לפי מדינה; גרסה שהוסרה או שונתה לא תופעל. הוא מחפש עדכונים ב-GreasyFork פעם ביום. שום מידע עליך או על המפה אינו נשלח אל מחוץ ל-Waze; הוא רק שואל פעם אחת את שרת Waze אם פני הכביש מפורסמים בו.
 // @author       DrSlump34
 // @copyright    DrSlump34 2026
 // @license      MIT
 // @homepageURL  https://github.com/DrSlump34/WME-Road-Surface
-// @supportURL   https://www.waze.com/discuss/t/script-wme-road-surface/419964
+// @supportURL   https://www.waze.com/discuss/t/script-wme-road-surface/420122
 // @downloadURL  https://update.greasyfork.org/scripts/610673/WME%20Road%20Surface.user.js
 // @updateURL    https://update.greasyfork.org/scripts/610673/WME%20Road%20Surface.meta.js
 // @match        https://www.waze.com/*/editor*
@@ -54,6 +54,10 @@
 
 (function _wmeIntegre() {
     'use strict';
+    // Fluidité (0.04.02) : Tampermonkey exécute le script dans une portée « with » sur un intermédiaire (Proxy) ; chaque
+    // nom global (Number, Map, Math…) y est cherché à travers lui. Dans les boucles sur 2 000 segments, l'analyse prenait
+    // 35 ms au lieu d'une ou deux (mesuré en bêta le 15/12/2026). Liés ici une fois, ils sont trouvés directement.
+    const { Number, Map, Set, Object, Math, Array, String, JSON, Promise } = globalThis;
 
     const SCRIPT_ID = 'wme-road-surface';
     const SCRIPT_NAME = 'WME Road Surface';
@@ -61,11 +65,12 @@
     const OPTS_KEY = 'wrs.opts';
     const CALQUE = 'wrs-revetement';            // contour coloré, SOUS les routes de WME
     const CALQUE_T = 'wrs-revetement-tirets';   // tirets « Mauvais », au-dessus
+    const CALQUE_M = 'wrs-revetement-motifs';   // motifs de matière (zoom 17 et plus), juste au-dessus du contour
     const COUCHE_ID = 'wrs-couche';
     const FICHE_ID = 'wrs-fiche';
     const URL_GH = 'https://github.com/DrSlump34/WME-Road-Surface';
     const URL_GF = 'https://greasyfork.org/scripts/610673-wme-road-surface';
-    const URL_DISCUSS = 'https://www.waze.com/discuss/t/script-wme-road-surface/419964';
+    const URL_DISCUSS = 'https://www.waze.com/discuss/t/script-wme-road-surface/420122';
     const URL_REGLES = 'https://raw.githubusercontent.com/DrSlump34/WME-Road-Surface/master/regles.json';
 
     const pw = (typeof unsafeWindow !== 'undefined') ? unsafeWindow : window;
@@ -89,6 +94,53 @@
 
     const DICO = {
         en: {
+            secPrec: 'Precision of the area',
+            precLibKm: 'of the visible road network has a specific surface (by length)',
+            precLibSeg: 'of the visible road segments have a specific surface',
+            precPb: 'Paved, specified',
+            precPnb: 'Unpaved, specified',
+            precGen: 'Still generic ({P1} or {S8})',
+            precHint: 'Roads only: walking trails, stairways, ferries and railroads are left out. As the Waze staff says: when in doubt, the generic value is the right answer. The goal is not 100 %.',
+            precVide: 'No road in this area.',
+            precAucun: 'Every road in this area has a specific surface.',
+            btnNp: 'Show next not specified',
+            tipNp: 'Selects and centers the next segment still in {P1} or {S8}, longest first. Specify it only if a recent photo or your knowledge of the place shows the surface clearly.',
+            legHint: 'Click: hide · double-click: show only this one',
+            legTout: 'All',
+            legRien: 'None',
+            tipLeg: 'Click: hides or shows this value on the map. Double-click (or Shift+click): shows only this one. Counts and checks are not affected.',
+            tipTout: 'Shows every value on the map.',
+            tipRien: 'Hides every value from the map.',
+            generique: 'generic',
+            secReglages: 'Settings',
+            lblUnite: 'Measure the precision by',
+            uniteLong: 'Length',
+            uniteSeg: 'Segments',
+            tipUnite: 'How the precision percentage is counted: by road length, or by number of segments.',
+            lblMotifs: 'Material patterns (zoom 17 and more)',
+            tipMotifs: 'From zoom 17, draws the texture of each specific surface (joints, bricks, setts, gravel, dirt, sand) in the colored outline. Turn it off for a lighter map.',
+            ficheNp: (i, n) => 'Not specified ' + i + ' of ' + n,
+            ficheTrNb: (l, n) => 'Continuous unpaved stretch: ' + l + ' (' + n + (n > 1 ? ' segments' : ' segment') + ').',
+            ficheTrP: (l, n) => 'Continuous stretch in {E2} condition: ' + l + ' (' + n + (n > 1 ? ' segments' : ' segment') + ').',
+            btnTroncon: 'Select the stretch',
+            tipTroncon: 'Selects every segment of this stretch on the map. Routing and the app warnings look at continuous stretches, not at single segments.',
+            hGuideT: 'Staff guide: recognizing a surface',
+            hGuideB: '<p>The reference photos and descriptions published by the Waze staff, from the best surface (asphalt) to the worst (sand). When in doubt, they are the reference.</p>',
+            guideSource: 'Photos and descriptions: Waze staff (Discuss, 14/12/2026), shown from the Waze server.',
+            gS2: 'Smooth dark grey or black bituminous pavement: the standard modern road.',
+            gS3: 'Light grey rigid cement slabs, often with visible joints or a grooved texture (on the right of the photo, next to asphalt).',
+            gS4: 'Bitumen topped with pressed crushed stone chips (tar and chip): rougher than smooth asphalt.',
+            gS5: 'Fired clay bricks laid in a repeating pattern, often red or brown (urban or historic streets).',
+            gS6: 'Cut rectangular or square stone blocks, usually granite, with flat even tops, laid in neat rows or arcs.',
+            gS7: 'Naturally rounded, irregular stones set into the road: noticeably bumpier and less even than sett.',
+            gS9: 'Unbound crushed stone or pebbles laid over a roadbed.',
+            gS10: 'Natural compacted soil or earth track, without added stone.',
+            gS11: 'Loose, soft sand (desert, coastal or rural sandy tracks).',
+            hConsignesT: 'Staff guidelines',
+            hConsignesB: '<ol><li><b>Do not split a segment</b> for a change of surface or condition: choose the value that best describes the whole segment.</li><li><b>When in doubt, stay generic</b> ({P1} or {S8}): without a recent photo, do not guess.</li><li><b>{E1} or {E2}</b> is judged against local reality, and against what you expect from that surface.</li><li><b>No campaign for now</b>: after the production release, the staff will support targeted MapRaids.</li></ol><p><b>Routing today</b>: paved surfaces count as {P1}; gravel, dirt, sand and {S8} count as the old “Unpaved” box. The condition has no effect yet. Later, routing will use both, after consulting the communities.</p>',
+            consPays: (p) => 'Definition of {E1} / {E2} for ' + p + ':',
+            hTronconB: '<p><b>Continuous stretch</b>: for an unpaved segment (or one in {E2} condition), the card adds the length of the continuous stretch around it, counted over the segments WME has loaded. The staff says routing looks at continuous unpaved stretches, not at single segments, and the app will warn about long ones. It also helps with “do not split”: 80 m of gravel inside a paved road is an island, not a stretch.</p>',
+            hMotifsB: 'From zoom 17, each specific surface also gets its material pattern in the outline (joints, bricks, setts, gravel…); generic values and asphalt stay plain. The patterns can be turned off in the settings.',
             sbHint: 'Shows road surface and road condition (Project Manta) on the map, and flags inconsistencies.',
             secCalque: 'Layer',
             lblCalque: 'Show the layer',
@@ -173,6 +225,53 @@
             hLimitesB: '<p><b>It never edits the map.</b> To change a surface, use the segment panel of WME.</p><p>The WME SDK does not provide surface and condition yet: the script reads them in WME itself, in one single place, and goes to sleep if WME changes. In a WME without Project Manta it waits and shows nothing.</p><p>It only sees the segments WME has loaded: zoom in to see more. The kilometers count the whole length of every segment touching the screen, or passing very close to it.</p>',
         },
         fr: {
+            secPrec: 'Précision de la zone',
+            precLibKm: 'du réseau routier affiché a un revêtement précis (en longueur)',
+            precLibSeg: 'des segments routiers affichés ont un revêtement précis',
+            precPb: 'Bitumé précisé',
+            precPnb: 'Non bitumé précisé',
+            precGen: 'Encore générique ({P1} ou {S8})',
+            precHint: 'Voies routières seulement : sentiers, escaliers, ferries et voies ferrées sont exclus. Le staff le rappelle : dans le doute, le générique reste la bonne réponse. Le but n’est pas d’atteindre 100 %.',
+            precVide: 'Aucune voie routière dans cette zone.',
+            precAucun: 'Toutes les voies de cette zone ont un revêtement précis.',
+            btnNp: 'Voir le suivant non précisé',
+            tipNp: 'Sélectionne et centre le prochain segment encore en {P1} ou {S8}, les plus longs d’abord. Ne le précisez que si une photo récente ou votre connaissance du terrain montre clairement le revêtement.',
+            legHint: 'Clic : masquer · double-clic : isoler',
+            legTout: 'Tout',
+            legRien: 'Rien',
+            tipLeg: 'Clic : masque ou affiche cette valeur sur la carte. Double-clic (ou Maj+clic) : n’affiche qu’elle. Les comptes et les contrôles ne changent pas.',
+            tipTout: 'Affiche toutes les valeurs sur la carte.',
+            tipRien: 'Retire toutes les valeurs de la carte.',
+            generique: 'générique',
+            secReglages: 'Réglages',
+            lblUnite: 'Mesurer la précision en',
+            uniteLong: 'Longueur',
+            uniteSeg: 'Segments',
+            tipUnite: 'Comment se compte le pourcentage de précision : en longueur de route, ou en nombre de segments.',
+            lblMotifs: 'Motifs de matière (zoom 17 et plus)',
+            tipMotifs: 'À partir du zoom 17, dessine dans le contour la matière de chaque revêtement précis (joints, briques, pavés, gravier, terre, sable). À désactiver pour une carte plus légère.',
+            ficheNp: (i, n) => 'Non précisé ' + i + ' sur ' + n,
+            ficheTrNb: (l, n) => 'Tronçon non bitumé continu : ' + l + ' (' + n + (n > 1 ? ' segments':' segment') + ').',
+            ficheTrP: (l, n) => 'Tronçon continu, état {E2} : ' + l + ' (' + n + (n > 1 ? ' segments':' segment') + ').',
+            btnTroncon: 'Sélectionner le tronçon',
+            tipTroncon: 'Sélectionne sur la carte tous les segments de ce tronçon. Le routage et les avertissements de l’appli regardent les tronçons continus, pas chaque segment.',
+            hGuideT: 'Guide du staff : reconnaître un revêtement',
+            hGuideB: '<p>Les photos et descriptions de référence publiées par le staff de Waze, du meilleur revêtement (asphalte) au moins bon (sable). En cas de doute, elles font foi.</p>',
+            guideSource: 'Photos et descriptions : staff de Waze (Discuss, 14/12/2026), affichées depuis le serveur de Waze.',
+            gS2: 'Enrobé lisse gris foncé ou noir : la route moderne courante.',
+            gS3: 'Dalles de ciment gris clair, rigides, souvent avec des joints visibles ou une surface rainurée (à droite sur la photo, à côté de l’asphalte).',
+            gS4: 'Bitume recouvert de gravillons écrasés (enduit, gravillonnage) : plus rugueux que l’enrobé.',
+            gS5: 'Briques de terre cuite posées en motif régulier, souvent rouges ou brunes (rues anciennes ou de centre-ville).',
+            gS6: 'Pierres taillées rectangulaires ou carrées, souvent du granit, dessus plat, posées en rangs ou en arcs.',
+            gS7: 'Pierres arrondies et irrégulières prises dans la chaussée : nettement plus bosselé que le pavé taillé.',
+            gS9: 'Pierres concassées ou cailloux non liés, posés sur la chaussée.',
+            gS10: 'Sol naturel tassé, sans pierres ajoutées.',
+            gS11: 'Sable meuble (pistes côtières, rurales ou du désert).',
+            hConsignesT: 'Les consignes du staff',
+            hConsignesB: '<ol><li><b>Ne coupez pas un segment</b> pour un changement de revêtement ou d’état : choisissez la valeur qui décrit le mieux tout le segment.</li><li><b>Dans le doute, restez générique</b> ({P1} ou {S8}) : sans photo récente, ne devinez pas.</li><li><b>{E1} ou {E2}</b> se juge selon la réalité locale, et par rapport à ce qu’on attend de ce revêtement.</li><li><b>Pas de campagne pour l’instant</b> : après la mise en production, le staff soutiendra des MapRaids ciblés.</li></ol><p><b>Routage aujourd’hui</b> : les revêtements bitumés comptent comme {P1} ; gravier, terre, sable et {S8} comme l’ancienne case « Non bitumée ». L’état n’a encore aucun effet. Plus tard, le routage tiendra compte des deux, après concertation avec les communautés.</p>',
+            consPays: (p) => 'Définition de {E1} / {E2} pour ' + p + ' :',
+            hTronconB: '<p><b>Tronçon continu</b> : pour un segment non bitumé (ou en état {E2}), la fiche ajoute la longueur du tronçon continu autour de lui, comptée sur les segments chargés par WME. Le staff l’indique : le routage juge les tronçons non bitumés continus, pas chaque segment, et l’appli avertira des longs tronçons. C’est aussi une aide pour « ne pas couper » : 80 m de gravier au milieu d’une route bitumée font un îlot, pas un tronçon.</p>',
+            hMotifsB: 'À partir du zoom 17, chaque revêtement précis reçoit aussi son motif de matière dans le contour (joints, briques, pavés, gravier…) ; les génériques et l’asphalte restent unis. Les motifs se désactivent dans les réglages.',
             sbHint: 'Montre le revêtement et l’état des routes (Project Manta) sur la carte, et repère les incohérences.',
             secCalque: 'Calque',
             lblCalque: 'Afficher le calque',
@@ -257,6 +356,53 @@
             hLimitesB: '<p><b>Il ne modifie jamais la carte.</b> Pour changer un revêtement, passez par le panneau du segment de WME.</p><p>Le SDK de WME ne fournit pas encore le revêtement ni l’état : le script les lit dans WME même, à un seul endroit, et se met en sommeil si WME change. Dans un WME sans Project Manta, il attend et n’affiche rien.</p><p>Il ne voit que les segments chargés par WME : zoomez pour en voir plus. Les kilomètres comptent la longueur entière de chaque segment qui touche l’écran ou passe tout près.</p>',
         },
         de: {
+            secPrec: 'Genauigkeit des Bereichs',
+            precLibKm: 'des sichtbaren Straßennetzes haben einen genauen Belag (nach Länge)',
+            precLibSeg: 'der sichtbaren Straßensegmente haben einen genauen Belag',
+            precPb: 'Befestigt, genau angegeben',
+            precPnb: 'Unbefestigt, genau angegeben',
+            precGen: 'Noch allgemein ({P1} oder {S8})',
+            precHint: 'Nur Straßen: Wanderwege, Treppen, Fähren und Bahnstrecken zählen nicht. Wie das Waze-Team sagt: Im Zweifel ist der allgemeine Wert die richtige Antwort. Ziel sind nicht 100 %.',
+            precVide: 'Keine Straße in diesem Bereich.',
+            precAucun: 'Alle Straßen in diesem Bereich haben einen genauen Belag.',
+            btnNp: 'Nächstes ohne genauen Belag',
+            tipNp: 'Wählt das nächste Segment, das noch {P1} oder {S8} ist, und zentriert es – die längsten zuerst. Geben Sie den Belag nur an, wenn ein aktuelles Foto oder Ihre Ortskenntnis ihn klar zeigt.',
+            legHint: 'Klick: ausblenden · Doppelklick: nur diesen zeigen',
+            legTout: 'Alle',
+            legRien: 'Keine',
+            tipLeg: 'Klick: blendet diesen Wert auf der Karte aus oder ein. Doppelklick (oder Umschalt+Klick): zeigt nur diesen. Zählungen und Prüfungen ändern sich nicht.',
+            tipTout: 'Zeigt alle Werte auf der Karte.',
+            tipRien: 'Blendet alle Werte auf der Karte aus.',
+            generique: 'allgemein',
+            secReglages: 'Einstellungen',
+            lblUnite: 'Genauigkeit messen nach',
+            uniteLong: 'Länge',
+            uniteSeg: 'Segmenten',
+            tipUnite: 'Wie der Prozentsatz gezählt wird: nach Straßenlänge oder nach Anzahl der Segmente.',
+            lblMotifs: 'Materialmuster (ab Zoom 17)',
+            tipMotifs: 'Ab Zoom 17 wird die Struktur jedes genauen Belags (Fugen, Ziegel, Pflaster, Schotter, Erde, Sand) im farbigen Rand gezeichnet. Für eine leichtere Karte ausschalten.',
+            ficheNp: (i, n) => 'Ohne genauen Belag ' + i + ' von ' + n,
+            ficheTrNb: (l, n) => 'Durchgehender unbefestigter Abschnitt: ' + l + ' (' + n + (n > 1 ? ' Segmente' : ' Segment') + ').',
+            ficheTrP: (l, n) => 'Durchgehender Abschnitt, Zustand {E2}: ' + l + ' (' + n + (n > 1 ? ' Segmente' : ' Segment') + ').',
+            btnTroncon: 'Abschnitt auswählen',
+            tipTroncon: 'Wählt alle Segmente dieses Abschnitts auf der Karte aus. Routing und Warnungen der App betrachten durchgehende Abschnitte, nicht einzelne Segmente.',
+            hGuideT: 'Leitfaden des Teams: einen Belag erkennen',
+            hGuideB: '<p>Die Referenzfotos und Beschreibungen des Waze-Teams, vom besten Belag (Asphalt) bis zum schlechtesten (Sand). Im Zweifel sind sie maßgeblich.</p>',
+            guideSource: 'Fotos und Beschreibungen: Waze-Team (Discuss, 14.12.2026), vom Waze-Server angezeigt.',
+            gS2: 'Glatter dunkelgrauer oder schwarzer Bitumenbelag: die übliche moderne Straße.',
+            gS3: 'Hellgraue, starre Zementplatten, oft mit sichtbaren Fugen oder geriffelter Oberfläche (rechts auf dem Foto, neben Asphalt).',
+            gS4: 'Bitumen mit aufgewalztem Splitt (Oberflächenbehandlung): rauer als glatter Asphalt.',
+            gS5: 'Gebrannte Ziegel in einem wiederkehrenden Muster, oft rot oder braun (Stadt- oder Altstadtstraßen).',
+            gS6: 'Behauene rechteckige oder quadratische Steinblöcke, meist Granit, mit flacher Oberseite, in Reihen oder Bögen.',
+            gS7: 'Natürlich gerundete, unregelmäßige Steine im Straßenbett: deutlich holpriger als behauenes Pflaster.',
+            gS9: 'Loser Schotter oder Kies auf einem Unterbau.',
+            gS10: 'Natürlich verdichteter Boden oder Erdweg, ohne zugefügte Steine.',
+            gS11: 'Loser, weicher Sand (Wüsten-, Küsten- oder ländliche Sandwege).',
+            hConsignesT: 'Vorgaben des Teams',
+            hConsignesB: '<ol><li><b>Kein Segment teilen</b> wegen eines Belag- oder Zustandswechsels: den Wert wählen, der das ganze Segment am besten beschreibt.</li><li><b>Im Zweifel allgemein bleiben</b> ({P1} oder {S8}): ohne aktuelles Foto nicht raten.</li><li><b>{E1} oder {E2}</b> wird nach der örtlichen Realität beurteilt und danach, was man von diesem Belag erwartet.</li><li><b>Vorerst keine Kampagne</b>: nach dem Produktionsstart unterstützt das Team gezielte MapRaids.</li></ol><p><b>Routing heute</b>: befestigte Beläge zählen als {P1}; Schotter, Erde, Sand und {S8} wie das alte Feld „Unbefestigt“. Der Zustand wirkt noch nicht. Später nutzt das Routing beides, nach Abstimmung mit den Communities.</p>',
+            consPays: (p) => 'Definition von {E1} / {E2} für ' + p + ':',
+            hTronconB: '<p><b>Durchgehender Abschnitt</b>: Bei einem unbefestigten Segment (oder einem im Zustand {E2}) nennt die Karte die Länge des durchgehenden Abschnitts darum herum, gezählt über die von WME geladenen Segmente. Laut Team betrachtet das Routing durchgehende unbefestigte Abschnitte, nicht einzelne Segmente, und die App wird vor langen warnen. Es hilft auch bei „nicht teilen“: 80 m Schotter mitten in einer befestigten Straße sind eine Insel, kein Abschnitt.</p>',
+            hMotifsB: 'Ab Zoom 17 erhält jeder genaue Belag zusätzlich sein Materialmuster im Rand (Fugen, Ziegel, Pflaster, Schotter…); allgemeine Werte und Asphalt bleiben einfarbig. Die Muster lassen sich in den Einstellungen ausschalten.',
             sbHint: 'Zeigt Fahrbahnbelag und Straßenzustand (Project Manta) auf der Karte und findet Widersprüche.',
             secCalque: 'Ebene',
             lblCalque: 'Ebene anzeigen',
@@ -341,6 +487,53 @@
             hLimitesB: '<p><b>Es ändert die Karte nie.</b> Um einen Belag zu ändern, nutzen Sie den Segmentbereich von WME.</p><p>Das WME-SDK liefert Belag und Zustand noch nicht: das Skript liest sie in WME selbst, an einer einzigen Stelle, und ruht, falls sich WME ändert. In einem WME ohne Project Manta wartet es und zeigt nichts.</p><p>Es sieht nur die von WME geladenen Segmente: hineinzoomen, um mehr zu sehen. Die Kilometer zählen die ganze Länge jedes Segments, das den Bildschirm berührt oder sehr nah daran vorbeiführt.</p>',
         },
         es: {
+            secPrec: 'Precisión de la zona',
+            precLibKm: 'de la red viaria visible tiene un firme preciso (por longitud)',
+            precLibSeg: 'de los segmentos viarios visibles tienen un firme preciso',
+            precPb: 'Pavimentado, precisado',
+            precPnb: 'Sin pavimentar, precisado',
+            precGen: 'Aún genérico ({P1} o {S8})',
+            precHint: 'Solo vías de circulación: senderos, escaleras, ferris y vías férreas quedan fuera. Como dice el equipo de Waze: en caso de duda, el valor genérico es la respuesta correcta. El objetivo no es el 100 %.',
+            precVide: 'Ninguna vía en esta zona.',
+            precAucun: 'Todas las vías de esta zona tienen un firme preciso.',
+            btnNp: 'Ver el siguiente sin precisar',
+            tipNp: 'Selecciona y centra el siguiente segmento aún en {P1} o {S8}, los más largos primero. Precíselo solo si una foto reciente o su conocimiento del lugar muestra claramente el firme.',
+            legHint: 'Clic: ocultar · doble clic: mostrar solo este',
+            legTout: 'Todo',
+            legRien: 'Nada',
+            tipLeg: 'Clic: oculta o muestra este valor en el mapa. Doble clic (o Mayús+clic): muestra solo este. Los recuentos y los controles no cambian.',
+            tipTout: 'Muestra todos los valores en el mapa.',
+            tipRien: 'Quita todos los valores del mapa.',
+            generique: 'genérico',
+            secReglages: 'Ajustes',
+            lblUnite: 'Medir la precisión por',
+            uniteLong: 'Longitud',
+            uniteSeg: 'Segmentos',
+            tipUnite: 'Cómo se cuenta el porcentaje de precisión: por longitud de vía o por número de segmentos.',
+            lblMotifs: 'Texturas del material (zoom 17 y más)',
+            tipMotifs: 'A partir del zoom 17, dibuja en el contorno la textura de cada firme preciso (juntas, ladrillos, adoquines, grava, tierra, arena). Desactívelo para un mapa más ligero.',
+            ficheNp: (i, n) => 'Sin precisar ' + i + ' de ' + n,
+            ficheTrNb: (l, n) => 'Tramo sin pavimentar continuo: ' + l + ' (' + n + (n > 1 ? ' segmentos' : ' segmento') + ').',
+            ficheTrP: (l, n) => 'Tramo continuo en estado {E2}: ' + l + ' (' + n + (n > 1 ? ' segmentos' : ' segmento') + ').',
+            btnTroncon: 'Seleccionar el tramo',
+            tipTroncon: 'Selecciona en el mapa todos los segmentos de este tramo. El enrutamiento y los avisos de la app miran tramos continuos, no segmentos sueltos.',
+            hGuideT: 'Guía del equipo: reconocer un firme',
+            hGuideB: '<p>Las fotos y descripciones de referencia publicadas por el equipo de Waze, del mejor firme (asfalto) al peor (arena). En caso de duda, son la referencia.</p>',
+            guideSource: 'Fotos y descripciones: equipo de Waze (Discuss, 14/12/2026), mostradas desde el servidor de Waze.',
+            gS2: 'Pavimento bituminoso liso gris oscuro o negro: la carretera moderna habitual.',
+            gS3: 'Losas de cemento gris claro, rígidas, a menudo con juntas visibles o superficie ranurada (a la derecha en la foto, junto al asfalto).',
+            gS4: 'Betún cubierto de gravilla prensada (tratamiento superficial): más rugoso que el asfalto liso.',
+            gS5: 'Ladrillos de arcilla cocida en un patrón repetido, a menudo rojos o marrones (calles urbanas o históricas).',
+            gS6: 'Bloques de piedra tallada rectangulares o cuadrados, normalmente granito, de cara plana, en hileras o arcos.',
+            gS7: 'Piedras redondeadas e irregulares en la calzada: claramente más irregular que el adoquín tallado.',
+            gS9: 'Piedra triturada o grava suelta sobre la explanada.',
+            gS10: 'Suelo natural compactado o camino de tierra, sin piedra añadida.',
+            gS11: 'Arena suelta y blanda (pistas desérticas, costeras o rurales).',
+            hConsignesT: 'Las pautas del equipo',
+            hConsignesB: '<ol><li><b>No divida un segmento</b> por un cambio de firme o de estado: elija el valor que mejor describa todo el segmento.</li><li><b>En caso de duda, quédese en genérico</b> ({P1} o {S8}): sin foto reciente, no adivine.</li><li><b>{E1} o {E2}</b> se juzga según la realidad local y según lo que se espera de ese firme.</li><li><b>Sin campaña por ahora</b>: tras el paso a producción, el equipo apoyará MapRaids específicos.</li></ol><p><b>Enrutamiento hoy</b>: los firmes pavimentados cuentan como {P1}; grava, tierra, arena y {S8} como la antigua casilla «Sin pavimentar». El estado aún no tiene efecto. Más adelante, el enrutamiento usará ambos, tras consultar a las comunidades.</p>',
+            consPays: (p) => 'Definición de {E1} / {E2} para ' + p + ':',
+            hTronconB: '<p><b>Tramo continuo</b>: para un segmento sin pavimentar (o en estado {E2}), la ficha añade la longitud del tramo continuo a su alrededor, contada sobre los segmentos cargados por WME. Según el equipo, el enrutamiento juzga tramos sin pavimentar continuos, no segmentos sueltos, y la app avisará de los largos. También ayuda con «no dividir»: 80 m de grava en medio de una vía pavimentada son una isla, no un tramo.</p>',
+            hMotifsB: 'A partir del zoom 17, cada firme preciso recibe además su textura en el contorno (juntas, ladrillos, adoquines, grava…); los genéricos y el asfalto quedan lisos. Las texturas se desactivan en los ajustes.',
             sbHint: 'Muestra el firme y el estado de las vías (Project Manta) en el mapa y detecta incoherencias.',
             secCalque: 'Capa',
             lblCalque: 'Mostrar la capa',
@@ -425,6 +618,53 @@
             hLimitesB: '<p><b>Nunca modifica el mapa.</b> Para cambiar un firme, use el panel del segmento de WME.</p><p>El SDK de WME aún no proporciona el firme ni el estado: el script los lee en el propio WME, en un único lugar, y se suspende si WME cambia. En un WME sin Project Manta, espera y no muestra nada.</p><p>Solo ve los segmentos cargados por WME: acerque el zoom para ver más. Los kilómetros cuentan la longitud entera de cada segmento que toca la pantalla o pasa muy cerca.</p>',
         },
         it: {
+            secPrec: 'Precisione della zona',
+            precLibKm: 'della rete stradale visibile ha un fondo preciso (per lunghezza)',
+            precLibSeg: 'dei segmenti stradali visibili hanno un fondo preciso',
+            precPb: 'Asfaltato, precisato',
+            precPnb: 'Non asfaltato, precisato',
+            precGen: 'Ancora generico ({P1} o {S8})',
+            precHint: 'Solo strade: sentieri, scale, traghetti e ferrovie sono esclusi. Come ricorda lo staff di Waze: nel dubbio, il valore generico è la risposta giusta. L’obiettivo non è il 100 %.',
+            precVide: 'Nessuna strada in questa zona.',
+            precAucun: 'Tutte le strade di questa zona hanno un fondo preciso.',
+            btnNp: 'Vedi il prossimo non precisato',
+            tipNp: 'Seleziona e centra il prossimo segmento ancora {P1} o {S8}, i più lunghi per primi. Precisalo solo se una foto recente o la tua conoscenza del luogo mostra chiaramente il fondo.',
+            legHint: 'Clic: nascondi · doppio clic: mostra solo questo',
+            legTout: 'Tutto',
+            legRien: 'Niente',
+            tipLeg: 'Clic: nasconde o mostra questo valore sulla mappa. Doppio clic (o Maiusc+clic): mostra solo questo. Conteggi e controlli non cambiano.',
+            tipTout: 'Mostra tutti i valori sulla mappa.',
+            tipRien: 'Toglie tutti i valori dalla mappa.',
+            generique: 'generico',
+            secReglages: 'Impostazioni',
+            lblUnite: 'Misura la precisione per',
+            uniteLong: 'Lunghezza',
+            uniteSeg: 'Segmenti',
+            tipUnite: 'Come si conta la percentuale di precisione: per lunghezza di strada o per numero di segmenti.',
+            lblMotifs: 'Motivi del materiale (zoom 17 e oltre)',
+            tipMotifs: 'Dallo zoom 17 disegna nel contorno la trama di ogni fondo preciso (giunti, mattoni, cubetti, ghiaia, terra, sabbia). Disattivalo per una mappa più leggera.',
+            ficheNp: (i, n) => 'Non precisato ' + i + ' di ' + n,
+            ficheTrNb: (l, n) => 'Tratto non asfaltato continuo: ' + l + ' (' + n + (n > 1 ? ' segmenti' : ' segmento') + ').',
+            ficheTrP: (l, n) => 'Tratto continuo in stato {E2}: ' + l + ' (' + n + (n > 1 ? ' segmenti' : ' segmento') + ').',
+            btnTroncon: 'Seleziona il tratto',
+            tipTroncon: 'Seleziona sulla mappa tutti i segmenti di questo tratto. Il routing e gli avvisi dell’app guardano tratti continui, non singoli segmenti.',
+            hGuideT: 'Guida dello staff: riconoscere un fondo',
+            hGuideB: '<p>Le foto e le descrizioni di riferimento pubblicate dallo staff di Waze, dal fondo migliore (asfalto) al peggiore (sabbia). Nel dubbio, fanno fede.</p>',
+            guideSource: 'Foto e descrizioni: staff di Waze (Discuss, 14/12/2026), mostrate dal server di Waze.',
+            gS2: 'Pavimentazione bituminosa liscia grigio scuro o nera: la strada moderna comune.',
+            gS3: 'Lastre di cemento grigio chiaro, rigide, spesso con giunti visibili o superficie scanalata (a destra nella foto, accanto all’asfalto).',
+            gS4: 'Bitume ricoperto di pietrisco pressato (trattamento superficiale): più ruvido dell’asfalto liscio.',
+            gS5: 'Mattoni di argilla cotta posati in uno schema regolare, spesso rossi o marroni (strade urbane o storiche).',
+            gS6: 'Blocchi di pietra tagliata rettangolari o quadrati, di solito granito, con superficie piana, in file o ad archi.',
+            gS7: 'Pietre arrotondate e irregolari nella carreggiata: nettamente più sconnesso dei cubetti tagliati.',
+            gS9: 'Pietrisco o ciottoli non legati posati sul fondo stradale.',
+            gS10: 'Terreno naturale compattato o strada di terra, senza pietre aggiunte.',
+            gS11: 'Sabbia sciolta e morbida (piste desertiche, costiere o rurali).',
+            hConsignesT: 'Le indicazioni dello staff',
+            hConsignesB: '<ol><li><b>Non dividere un segmento</b> per un cambio di fondo o di stato: scegli il valore che descrive meglio tutto il segmento.</li><li><b>Nel dubbio, resta generico</b> ({P1} o {S8}): senza foto recente, non indovinare.</li><li><b>{E1} o {E2}</b> si giudica secondo la realtà locale e rispetto a ciò che ci si aspetta da quel fondo.</li><li><b>Nessuna campagna per ora</b>: dopo il rilascio in produzione, lo staff sosterrà MapRaid mirati.</li></ol><p><b>Routing oggi</b>: i fondi asfaltati contano come {P1}; ghiaia, terra, sabbia e {S8} come la vecchia casella «Non asfaltata». Lo stato non ha ancora effetto. In seguito il routing userà entrambi, dopo aver consultato le comunità.</p>',
+            consPays: (p) => 'Definizione di {E1} / {E2} per ' + p + ':',
+            hTronconB: '<p><b>Tratto continuo</b>: per un segmento non asfaltato (o in stato {E2}), la scheda aggiunge la lunghezza del tratto continuo intorno a esso, contata sui segmenti caricati da WME. Secondo lo staff, il routing giudica i tratti non asfaltati continui, non i singoli segmenti, e l’app avviserà di quelli lunghi. Aiuta anche con «non dividere»: 80 m di ghiaia in mezzo a una strada asfaltata sono un’isola, non un tratto.</p>',
+            hMotifsB: 'Dallo zoom 17, ogni fondo preciso riceve anche il suo motivo nel contorno (giunti, mattoni, cubetti, ghiaia…); i generici e l’asfalto restano uniti. I motivi si disattivano nelle impostazioni.',
             sbHint: 'Mostra il fondo stradale e lo stato delle strade (Project Manta) sulla mappa e trova le incoerenze.',
             secCalque: 'Livello',
             lblCalque: 'Mostra il livello',
@@ -509,6 +749,53 @@
             hLimitesB: '<p><b>Non modifica mai la mappa.</b> Per cambiare un fondo, usa il pannello del segmento di WME.</p><p>L’SDK di WME non fornisce ancora fondo e stato: lo script li legge in WME stesso, in un solo punto, e si sospende se WME cambia. In un WME senza Project Manta attende e non mostra nulla.</p><p>Vede solo i segmenti caricati da WME: aumenta lo zoom per vederne di più. I chilometri contano l’intera lunghezza di ogni segmento che tocca lo schermo o vi passa molto vicino.</p>',
         },
         'pt-BR': {
+            secPrec: 'Precisão da área',
+            precLibKm: 'da malha viária visível tem um pavimento preciso (por extensão)',
+            precLibSeg: 'dos segmentos viários visíveis têm um pavimento preciso',
+            precPb: 'Pavimentado, especificado',
+            precPnb: 'Não pavimentado, especificado',
+            precGen: 'Ainda genérico ({P1} ou {S8})',
+            precHint: 'Somente vias de tráfego: trilhas, escadas, balsas e ferrovias ficam de fora. Como lembra a equipe do Waze: na dúvida, o valor genérico é a resposta certa. A meta não é 100 %.',
+            precVide: 'Nenhuma via nesta área.',
+            precAucun: 'Todas as vias desta área têm um pavimento preciso.',
+            btnNp: 'Ver o próximo não especificado',
+            tipNp: 'Seleciona e centraliza o próximo segmento ainda em {P1} ou {S8}, os mais longos primeiro. Especifique só se uma foto recente ou seu conhecimento do local mostrar o pavimento com clareza.',
+            legHint: 'Clique: ocultar · clique duplo: mostrar só este',
+            legTout: 'Tudo',
+            legRien: 'Nada',
+            tipLeg: 'Clique: oculta ou mostra este valor no mapa. Clique duplo (ou Shift+clique): mostra só este. Contagens e verificações não mudam.',
+            tipTout: 'Mostra todos os valores no mapa.',
+            tipRien: 'Tira todos os valores do mapa.',
+            generique: 'genérico',
+            secReglages: 'Configurações',
+            lblUnite: 'Medir a precisão por',
+            uniteLong: 'Extensão',
+            uniteSeg: 'Segmentos',
+            tipUnite: 'Como a porcentagem de precisão é contada: por extensão de via ou por número de segmentos.',
+            lblMotifs: 'Texturas do material (zoom 17 ou mais)',
+            tipMotifs: 'A partir do zoom 17, desenha no contorno a textura de cada pavimento preciso (juntas, tijolos, paralelepípedos, cascalho, terra, areia). Desative para um mapa mais leve.',
+            ficheNp: (i, n) => 'Não especificado ' + i + ' de ' + n,
+            ficheTrNb: (l, n) => 'Trecho não pavimentado contínuo: ' + l + ' (' + n + (n > 1 ? ' segmentos' : ' segmento') + ').',
+            ficheTrP: (l, n) => 'Trecho contínuo em condição {E2}: ' + l + ' (' + n + (n > 1 ? ' segmentos' : ' segmento') + ').',
+            btnTroncon: 'Selecionar o trecho',
+            tipTroncon: 'Seleciona no mapa todos os segmentos deste trecho. O roteamento e os avisos do app olham trechos contínuos, não segmentos isolados.',
+            hGuideT: 'Guia da equipe: reconhecer um pavimento',
+            hGuideB: '<p>As fotos e descrições de referência publicadas pela equipe do Waze, do melhor pavimento (asfalto) ao pior (areia). Na dúvida, elas são a referência.</p>',
+            guideSource: 'Fotos e descrições: equipe do Waze (Discuss, 14/12/2026), exibidas a partir do servidor do Waze.',
+            gS2: 'Pavimento betuminoso liso cinza-escuro ou preto: a via moderna comum.',
+            gS3: 'Placas de cimento cinza-claro, rígidas, muitas vezes com juntas visíveis ou superfície ranhurada (à direita na foto, ao lado do asfalto).',
+            gS4: 'Betume coberto de brita prensada (tratamento superficial): mais áspero que o asfalto liso.',
+            gS5: 'Tijolos de argila cozida em padrão repetido, muitas vezes vermelhos ou marrons (ruas urbanas ou históricas).',
+            gS6: 'Blocos de pedra talhada retangulares ou quadrados, geralmente granito, com topo plano, em fileiras ou arcos.',
+            gS7: 'Pedras arredondadas e irregulares no leito: bem mais irregular que o paralelepípedo talhado.',
+            gS9: 'Brita ou pedregulho solto sobre o leito da via.',
+            gS10: 'Solo natural compactado ou estrada de terra, sem pedra adicionada.',
+            gS11: 'Areia solta e fofa (trilhas de deserto, litoral ou zona rural).',
+            hConsignesT: 'As orientações da equipe',
+            hConsignesB: '<ol><li><b>Não divida um segmento</b> por mudança de pavimento ou condição: escolha o valor que melhor descreve o segmento inteiro.</li><li><b>Na dúvida, fique no genérico</b> ({P1} ou {S8}): sem foto recente, não adivinhe.</li><li><b>{E1} ou {E2}</b> se julga pela realidade local e pelo que se espera daquele pavimento.</li><li><b>Sem campanha por enquanto</b>: após a liberação em produção, a equipe apoiará MapRaids direcionados.</li></ol><p><b>Roteamento hoje</b>: pavimentos contam como {P1}; cascalho, terra, areia e {S8} como a antiga caixa “Não pavimentada”. A condição ainda não tem efeito. Mais tarde, o roteamento usará os dois, após consulta às comunidades.</p>',
+            consPays: (p) => 'Definição de {E1} / {E2} para ' + p + ':',
+            hTronconB: '<p><b>Trecho contínuo</b>: para um segmento não pavimentado (ou em condição {E2}), a ficha acrescenta a extensão do trecho contínuo ao redor, contada nos segmentos carregados pelo WME. Segundo a equipe, o roteamento avalia trechos não pavimentados contínuos, não segmentos isolados, e o app avisará sobre os longos. Também ajuda no “não dividir”: 80 m de cascalho no meio de uma via pavimentada são uma ilha, não um trecho.</p>',
+            hMotifsB: 'A partir do zoom 17, cada pavimento preciso recebe também sua textura no contorno (juntas, tijolos, paralelepípedos, cascalho…); os genéricos e o asfalto ficam lisos. As texturas podem ser desativadas nas configurações.',
             sbHint: 'Mostra o tipo de pavimento e a condição das vias (Project Manta) no mapa e aponta incoerências.',
             secCalque: 'Camada',
             lblCalque: 'Mostrar a camada',
@@ -593,6 +880,53 @@
             hLimitesB: '<p><b>Ele nunca altera o mapa.</b> Para mudar um pavimento, use o painel do segmento do WME.</p><p>O SDK do WME ainda não fornece pavimento e condição: o script os lê no próprio WME, num único lugar, e fica em espera se o WME mudar. Num WME sem Project Manta, ele aguarda e não mostra nada.</p><p>Ele só vê os segmentos carregados pelo WME: aproxime o zoom para ver mais. Os quilômetros contam o comprimento inteiro de cada segmento que toca a tela ou passa bem perto dela.</p>',
         },
         'pt-PT': {
+            secPrec: 'Precisão da área',
+            precLibKm: 'da rede viária visível tem um pavimento preciso (por extensão)',
+            precLibSeg: 'dos segmentos viários visíveis têm um pavimento preciso',
+            precPb: 'Pavimentado, especificado',
+            precPnb: 'Não pavimentado, especificado',
+            precGen: 'Ainda genérico ({P1} ou {S8})',
+            precHint: 'Só vias de circulação: trilhos, escadas, ferries e linhas férreas ficam de fora. Como lembra a equipa do Waze: na dúvida, o valor genérico é a resposta certa. O objetivo não são os 100 %.',
+            precVide: 'Nenhuma via nesta área.',
+            precAucun: 'Todas as vias desta área têm um pavimento preciso.',
+            btnNp: 'Ver o seguinte não especificado',
+            tipNp: 'Seleciona e centra o segmento seguinte ainda em {P1} ou {S8}, os mais longos primeiro. Especifique-o só se uma fotografia recente ou o seu conhecimento do local mostrar o pavimento com clareza.',
+            legHint: 'Clique: ocultar · duplo clique: mostrar só este',
+            legTout: 'Tudo',
+            legRien: 'Nada',
+            tipLeg: 'Clique: oculta ou mostra este valor no mapa. Duplo clique (ou Shift+clique): mostra só este. As contagens e as verificações não mudam.',
+            tipTout: 'Mostra todos os valores no mapa.',
+            tipRien: 'Retira todos os valores do mapa.',
+            generique: 'genérico',
+            secReglages: 'Definições',
+            lblUnite: 'Medir a precisão por',
+            uniteLong: 'Extensão',
+            uniteSeg: 'Segmentos',
+            tipUnite: 'Como se conta a percentagem de precisão: por extensão de via ou por número de segmentos.',
+            lblMotifs: 'Texturas do material (zoom 17 ou mais)',
+            tipMotifs: 'A partir do zoom 17, desenha no contorno a textura de cada pavimento preciso (juntas, tijolos, calçada, gravilha, terra, areia). Desative para um mapa mais leve.',
+            ficheNp: (i, n) => 'Não especificado ' + i + ' de ' + n,
+            ficheTrNb: (l, n) => 'Troço não pavimentado contínuo: ' + l + ' (' + n + (n > 1 ? ' segmentos' : ' segmento') + ').',
+            ficheTrP: (l, n) => 'Troço contínuo em estado {E2}: ' + l + ' (' + n + (n > 1 ? ' segmentos' : ' segmento') + ').',
+            btnTroncon: 'Selecionar o troço',
+            tipTroncon: 'Seleciona no mapa todos os segmentos deste troço. O encaminhamento e os avisos da app olham para troços contínuos, não para segmentos isolados.',
+            hGuideT: 'Guia da equipa: reconhecer um pavimento',
+            hGuideB: '<p>As fotografias e descrições de referência publicadas pela equipa do Waze, do melhor pavimento (asfalto) ao pior (areia). Na dúvida, são a referência.</p>',
+            guideSource: 'Fotografias e descrições: equipa do Waze (Discuss, 14/12/2026), apresentadas a partir do servidor do Waze.',
+            gS2: 'Pavimento betuminoso liso cinzento-escuro ou preto: a estrada moderna habitual.',
+            gS3: 'Lajes de cimento cinzento-claro, rígidas, muitas vezes com juntas visíveis ou superfície ranhurada (à direita na fotografia, ao lado do asfalto).',
+            gS4: 'Betume coberto de gravilha prensada (revestimento superficial): mais rugoso do que o asfalto liso.',
+            gS5: 'Tijolos de barro cozido num padrão repetido, muitas vezes vermelhos ou castanhos (ruas urbanas ou históricas).',
+            gS6: 'Blocos de pedra talhada retangulares ou quadrados, geralmente granito, de topo plano, em fiadas ou arcos.',
+            gS7: 'Pedras arredondadas e irregulares no leito: bem mais irregular do que a calçada talhada.',
+            gS9: 'Brita ou seixos soltos sobre o leito da estrada.',
+            gS10: 'Solo natural compactado ou caminho de terra, sem pedra adicionada.',
+            gS11: 'Areia solta e mole (trilhos de deserto, costeiros ou rurais).',
+            hConsignesT: 'As orientações da equipa',
+            hConsignesB: '<ol><li><b>Não divida um segmento</b> por uma mudança de pavimento ou de estado: escolha o valor que melhor descreve todo o segmento.</li><li><b>Na dúvida, fique no genérico</b> ({P1} ou {S8}): sem fotografia recente, não adivinhe.</li><li><b>{E1} ou {E2}</b> julga-se pela realidade local e pelo que se espera desse pavimento.</li><li><b>Sem campanha por agora</b>: após a passagem a produção, a equipa apoiará MapRaids direcionados.</li></ol><p><b>Encaminhamento hoje</b>: os pavimentos contam como {P1}; gravilha, terra, areia e {S8} como a antiga caixa «Não pavimentada». O estado ainda não tem efeito. Mais tarde, o encaminhamento usará ambos, após consulta às comunidades.</p>',
+            consPays: (p) => 'Definição de {E1} / {E2} para ' + p + ':',
+            hTronconB: '<p><b>Troço contínuo</b>: para um segmento não pavimentado (ou em estado {E2}), a ficha acrescenta a extensão do troço contínuo à sua volta, contada nos segmentos carregados pelo WME. Segundo a equipa, o encaminhamento avalia troços não pavimentados contínuos, não segmentos isolados, e a app avisará dos longos. Também ajuda no «não dividir»: 80 m de gravilha a meio de uma estrada pavimentada são uma ilha, não um troço.</p>',
+            hMotifsB: 'A partir do zoom 17, cada pavimento preciso recebe também a sua textura no contorno (juntas, tijolos, calçada, gravilha…); os genéricos e o asfalto ficam lisos. As texturas desativam-se nas definições.',
             sbHint: 'Mostra o pavimento e o estado das estradas (Project Manta) no mapa e assinala incoerências.',
             secCalque: 'Camada',
             lblCalque: 'Mostrar a camada',
@@ -677,6 +1011,53 @@
             hLimitesB: '<p><b>Nunca altera o mapa.</b> Para mudar um pavimento, use o painel do segmento do WME.</p><p>O SDK do WME ainda não fornece pavimento nem estado: o script lê-os no próprio WME, num único sítio, e fica em pausa se o WME mudar. Num WME sem Project Manta, aguarda e não mostra nada.</p><p>Só vê os segmentos carregados pelo WME: aproxime o zoom para ver mais. Os quilómetros contam o comprimento inteiro de cada segmento que toca o ecrã ou passa muito perto.</p>',
         },
         he: {
+            secPrec: 'דיוק האזור',
+            precLibKm: 'מרשת הדרכים המוצגת יש פני כביש מדויקים (לפי אורך)',
+            precLibSeg: 'ממקטעי הדרך המוצגים יש פני כביש מדויקים',
+            precPb: 'סלול, מפורט',
+            precPnb: 'לא סלול, מפורט',
+            precGen: 'עדיין כללי ({P1} או {S8})',
+            precHint: 'דרכים בלבד: שבילים, מדרגות, מעבורות ומסילות אינם נספרים. כפי שצוות Waze מזכיר: במקרה של ספק, הערך הכללי הוא התשובה הנכונה. המטרה אינה 100 %.',
+            precVide: 'אין דרך באזור זה.',
+            precAucun: 'לכל הדרכים באזור זה יש פני כביש מדויקים.',
+            btnNp: 'הצג את הבא שלא פורט',
+            tipNp: 'בוחר וממרכז את המקטע הבא שעדיין {P1} או {S8}, הארוכים קודם. פרטו אותו רק אם תמונה עדכנית או היכרותכם עם המקום מראות בבירור את פני הכביש.',
+            legHint: 'לחיצה: הסתרה · לחיצה כפולה: רק ערך זה',
+            legTout: 'הכול',
+            legRien: 'כלום',
+            tipLeg: 'לחיצה: מסתירה או מציגה ערך זה במפה. לחיצה כפולה (או Shift+לחיצה): מציגה רק אותו. הספירות והבדיקות אינן משתנות.',
+            tipTout: 'מציג את כל הערכים במפה.',
+            tipRien: 'מסיר את כל הערכים מהמפה.',
+            generique: 'כללי',
+            secReglages: 'הגדרות',
+            lblUnite: 'מדידת הדיוק לפי',
+            uniteLong: 'אורך',
+            uniteSeg: 'מקטעים',
+            tipUnite: 'כיצד נספר אחוז הדיוק: לפי אורך הדרך או לפי מספר המקטעים.',
+            lblMotifs: 'דוגמאות חומר (זום 17 ומעלה)',
+            tipMotifs: 'מזום 17, משרטט בקו המתאר את מרקם כל פני כביש מדויקים (תפרים, לבנים, אבני ריצוף, חצץ, עפר, חול). כבו למפה קלה יותר.',
+            ficheNp: (i, n) => 'לא פורט ' + i + ' מתוך ' + n,
+            ficheTrNb: (l, n) => 'קטע לא סלול רציף: ' + l + ' (' + (n > 1 ? n + ' מקטעים' : 'מקטע אחד') + ').',
+            ficheTrP: (l, n) => 'קטע רציף במצב {E2}: ' + l + ' (' + (n > 1 ? n + ' מקטעים' : 'מקטע אחד') + ').',
+            btnTroncon: 'בחירת הקטע',
+            tipTroncon: 'בוחר במפה את כל מקטעי הקטע הזה. הניווט והאזהרות של האפליקציה מתייחסים לקטעים רציפים, לא למקטעים בודדים.',
+            hGuideT: 'מדריך הצוות: זיהוי פני כביש',
+            hGuideB: '<p>תמונות ותיאורי הייחוס שפרסם צוות Waze, מפני הכביש הטובים ביותר (אספלט) ועד הגרועים ביותר (חול). במקרה של ספק, הם הקובעים.</p>',
+            guideSource: 'תמונות ותיאורים: צוות Waze (Discuss, 14/12/2026), מוצגים משרת Waze.',
+            gS2: 'ציפוי ביטומני חלק אפור כהה או שחור: הכביש המודרני הרגיל.',
+            gS3: 'לוחות מלט אפורים בהירים, קשיחים, לרוב עם תפרים גלויים או משטח מחורץ (מימין בתמונה, ליד האספלט).',
+            gS4: 'ביטומן מכוסה שבבי אבן כתושים ודחוסים: מחוספס יותר מאספלט חלק.',
+            gS5: 'לבני חרס שרופות בדוגמה חוזרת, לרוב אדומות או חומות (רחובות עירוניים או היסטוריים).',
+            gS6: 'גושי אבן מסותתים מלבניים או מרובעים, לרוב גרניט, עם פנים שטוחות, בשורות או בקשתות.',
+            gS7: 'אבנים מעוגלות ולא סדירות בתשתית הדרך: משובשות יותר באופן ניכר מאבן מסותתת.',
+            gS9: 'אבן כתושה או חלוקים לא מלוכדים על תשתית הדרך.',
+            gS10: 'קרקע טבעית מהודקת או דרך עפר, ללא אבן מוספת.',
+            gS11: 'חול רך ותחוח (דרכי מדבר, חוף או כפר).',
+            hConsignesT: 'הנחיות הצוות',
+            hConsignesB: '<ol><li><b>אל תפצלו מקטע</b> בגלל שינוי בפני הכביש או במצב: בחרו את הערך שמתאר הכי טוב את כל המקטע.</li><li><b>במקרה של ספק, הישארו בכללי</b> ({P1} או {S8}): בלי תמונה עדכנית, אל תנחשו.</li><li><b>{E1} או {E2}</b> נקבע לפי המציאות המקומית ולפי מה שמצופה מפני כביש אלה.</li><li><b>אין מבצע בינתיים</b>: אחרי ההשקה בייצור, הצוות יתמוך במיפויים ממוקדים (MapRaids).</li></ol><p><b>הניווט היום</b>: פני כביש סלולים נחשבים {P1}; חצץ, עפר, חול ו-{S8} כמו התיבה הישנה „לא סלול“. למצב עדיין אין השפעה. בהמשך הניווט ישתמש בשניהם, אחרי התייעצות עם הקהילות.</p>',
+            consPays: (p) => 'הגדרת {E1} / {E2} עבור ' + p + ':',
+            hTronconB: '<p><b>קטע רציף</b>: עבור מקטע לא סלול (או במצב {E2}), הכרטיס מוסיף את אורך הקטע הרציף סביבו, כפי שנספר במקטעים ש-WME טען. לדברי הצוות, הניווט בוחן קטעים לא סלולים רציפים, לא מקטעים בודדים, והאפליקציה תזהיר מפני ארוכים. זה עוזר גם ב„לא לפצל“: 80 מ\' חצץ באמצע כביש סלול הם אי, לא קטע.</p>',
+            hMotifsB: 'מזום 17, כל פני כביש מדויקים מקבלים גם את דוגמת החומר שלהם בקו המתאר (תפרים, לבנים, אבני ריצוף, חצץ…); הערכים הכלליים והאספלט נשארים אחידים. ניתן לכבות את הדוגמאות בהגדרות.',
             sbHint: 'מציג את סוג פני הכביש ואת מצב הדרך (Project Manta) על המפה ומאתר חוסר עקביות.',
             secCalque: 'שכבה',
             lblCalque: 'הצגת השכבה',
@@ -807,6 +1188,41 @@
         8: '#d4750f', 9: '#a47d09', 10: '#41281b', 11: '#6c6a19',
     };
     const COULEUR_MAUVAIS = '#d50000';
+    // Motifs de matière (0.04, maquette validée le 15/12/2026) : un trait de MÊME largeur que la bande de couleur, en
+    // tirets, posé sur elle et sous la route de WME : seuls ses bords se voient, de part et d'autre de la route. Une
+    // entité de plus par segment, et seulement à partir du zoom 17. Le premier nombre est le trait DESSINÉ (joint,
+    // grain), le second le fond de couleur laissé visible. Les génériques (Bitumé, Non bitumé) et l'asphalte, surface
+    // lisse de référence, restent unis. WME rend un motif chiffré tel quel, en pixels (relevé le 13/12/2026).
+    const MOTIFS = {
+        3: ['1.5 14', '#ffffff'],                     // béton : dalles et joints
+        4: ['1 2', '#9fd0f0'],                        // enduit : gravillons fins
+        5: ['1.2 5', '#ffffff'],                      // brique
+        6: ['1.2 2.6', '#ffffff'],                    // pavé taillé : petits blocs réguliers
+        7: ['1.4 3.5 1.4 2.2 1.4 4.2', '#ffffff'],    // pierres arrondies : irrégulier
+        9: ['1.3 2.4', '#f6e7a8'],                    // gravier
+        10: ['7 5', '#9c6a45'],                       // terre : taches
+        11: ['1 1.8', '#f2eeb0'],                     // sable fin
+    };
+    const ZOOM_MOTIFS = 17;
+    // Types qui ne portent pas de circulation : le staff leur donne des valeurs « sans effet sur le routage » (412264,
+    // 16/09/2026). Ils ne comptent ni dans la précision de la zone ni dans un tronçon continu.
+    // 5 sentier, 9 allée piétonne, 10 passerelle, 15 ferry, 16 escalier, 18 voie ferrée, 19 piste d'aéroport.
+    const NON_ROUTIERS = new Set([5, 9, 10, 15, 16, 18, 19]);
+    // Les photos de référence du staff (Discuss 419937, Ruben, 14/12/2026), classées du meilleur revêtement au pire.
+    // Affichées depuis le serveur de Waze (publiques, et autorisées dans WME : mesuré le 15/12/2026), jamais copiées,
+    // et chargées seulement quand on ouvre la section de l'aide.
+    const PHOTOS = 'https://web-assets.waze.com/discuss/prod/';
+    const GUIDE = [
+        [2, 'gS2', 'optimized/3X/3/0/301037fbd37043f156283b1477a046024fb1f99b_2_233x175.jpeg'],
+        [3, 'gS3', 'optimized/3X/f/8/f8215ae98394d52a362b9b09b92ae3cc9d9ea5a9_2_233x311.jpeg'],
+        [4, 'gS4', 'optimized/3X/8/0/80da2c009a30e99143b3d5fbc06aea8ac0b2f0cf_2_233x175.jpeg'],
+        [5, 'gS5', 'optimized/3X/5/9/590e921fb0f6bfcbd244363708d0c9bd16cb5f29_2_233x175.jpeg'],
+        [6, 'gS6', 'optimized/3X/9/f/9fc812419db61a3812c9b8b1b7f351aee653b459_2_233x184.jpeg'],
+        [7, 'gS7', 'optimized/3X/a/5/a510def203000a795004af562015629aafae4899_2_233x175.jpeg'],
+        [9, 'gS9', 'optimized/3X/d/0/d03d8f9aed3d2d5c519ae390506c31e40c4ece91_2_233x156.jpeg'],
+        [10, 'gS10', 'original/3X/0/b/0b71abc9173143b724a845345a824aec9df4e614.jpeg'],
+        [11, 'gS11', 'optimized/3X/e/9/e917a6b7964ada43e390ad2332354c65791f48a1_2_233x155.jpeg'],
+    ];
     // Largeur (px) de la route que WME dessine, par type et par zoom, MESURÉE dans les tuiles de WME (bêta v2.385-6,
     // Le Tampon, 13/12/2026, médianes) : rues 7 (z16) 9 (z17) 13 (z18-19) ; principales 6 (z14) 12 (z16) ;
     // secondaires 8 (z14) 11 (z16) 12 (z17) 14 (z18) 15-16 (z19-20) ; autoroutes 14 (z14) 16 (z16) jusqu'à 18.
@@ -819,9 +1235,10 @@
         const t = LARGEUR_ROUTE[rt] || LARGEUR_RUE;
         return t[z >= 18 ? 3 : z === 17 ? 2 : z === 16 ? 1 : 0];
     };
-    // Épaisseur d'un trait du contour : 'l' = liseré blanc, 's' = couleur ; les autres traits ont leur w.
+    // Épaisseur d'un trait du contour : 'l' = liseré blanc, 's' = couleur, 'm' = motif (même largeur que la couleur) ;
+    // les autres traits ont leur w.
     const epaisseur = (p, z) => {
-        if (p.k !== 'l' && p.k !== 's') return p.w;
+        if (p.k !== 'l' && p.k !== 's' && p.k !== 'm') return p.w;
         const m = z >= 18 ? 4 : 3;
         return largeurRoute(p.rt, z) + 2 * m + (p.k === 'l' ? 4 : 0);
     };
@@ -924,6 +1341,13 @@
             if (Number.isFinite(r.court) && r.court >= 5 && r.court <= 500) o.court = r.court;
             // Les contrôles retenus pour ce pays : une liste vide éteindrait tout en silence, elle est refusée.
             if (Array.isArray(r.actifs) && r.actifs.length && r.actifs.every(k => CONTROLES.includes(k))) o.actifs = [...new Set(r.actifs)];
+            // La définition locale de « Bon / Mauvais » (le staff la laisse à chaque communauté), par langue : texte
+            // brut, court, affiché tel quel (échappé) dans l'aide.
+            if (r.etat && typeof r.etat === 'object' && !Array.isArray(r.etat)) {
+                const d = {};
+                for (const [l, v] of Object.entries(r.etat)) if (/^[a-z]{2}(-[A-Z]{2})?$/.test(l) && typeof v === 'string' && v.trim() && v.length <= 600) d[l] = v.trim();
+                if (Object.keys(d).length) o.etat = d;
+            }
             if (Object.keys(o).length) out[id] = o;
         }
         return out;
@@ -953,7 +1377,10 @@
     const CONTROLES = ['terre', 'rapide', 'drapeau', 'mauvais', 'court'];
     const NOM_CTL = { terre: 'ctlTerre', rapide: 'ctlRapide', drapeau: 'ctlDrapeau', mauvais: 'ctlMauvais', court: 'ctlCourt' };
     const TIP_CTL = { terre: 'tipCtlTerre', rapide: 'tipCtlRapide', drapeau: 'tipCtlDrapeau', mauvais: 'tipCtlMauvais', court: 'tipCtlCourt' };
-    const OPTS_DEFAUT = { calque: true, fiche: true, mode: 'inhab', off: [] };
+    // masques : ce que la légende retire du calque (codes de revêtement, et 'p' pour les tirets « Mauvais ») ;
+    // unite : la précision de la zone en kilomètres ('km') ou en segments ('seg') ; motifs : motifs de matière au zoom 17+.
+    const OPTS_DEFAUT = { calque: true, fiche: true, mode: 'inhab', off: [], masques: [], unite: 'km', motifs: true };
+    const MASQUABLES = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', 'p'];
     let opts = Object.assign({}, OPTS_DEFAUT);
     function lireOpts() {
         try {
@@ -963,6 +1390,9 @@
                 fiche: typeof o.fiche === 'boolean' ? o.fiche : OPTS_DEFAUT.fiche,
                 mode: ['rev', 'etat', 'deux', 'inhab'].includes(o.mode) ? o.mode : OPTS_DEFAUT.mode,
                 off: Array.isArray(o.off) ? o.off.filter(k => CONTROLES.includes(k)) : [],
+                masques: Array.isArray(o.masques) ? [...new Set(o.masques.map(String).filter(k => MASQUABLES.includes(k)))] : [],
+                unite: o.unite === 'seg' ? 'seg' : 'km',
+                motifs: typeof o.motifs === 'boolean' ? o.motifs : OPTS_DEFAUT.motifs,
             };
         } catch (e) { return Object.assign({}, OPTS_DEFAUT); }
     }
@@ -984,7 +1414,7 @@
     // =====================================================================
 
     // Le résultat de la dernière analyse : tout l'affichage en découle.
-    let analyse = { etat: 'inconnu', stats: null, alertes: {}, parId: new Map() };
+    let analyse = { etat: 'inconnu', stats: null, alertes: {}, parId: new Map(), nonPrecis: [], noeuds: null };
 
     const dansEmprise = (geom, e) => {
         const c = geom && geom.coordinates;
@@ -998,6 +1428,9 @@
     // Séparé de WME pour être éprouvé hors du navigateur (tools/banc-analyse.js).
     function analyser(segs, r) {
         const stats = { surf: {}, cond: { 1: { n: 0, m: 0 }, 2: { n: 0, m: 0 } }, sansEtat: { n: 0, m: 0 }, nonLus: { n: 0, m: 0 }, n: 0, m: 0, combi: {} };
+        // Précision de la zone (0.04) : sur les seules voies routières, part des revêtements précis contre les génériques.
+        stats.prec = { gen: { n: 0, m: 0 }, pb: { n: 0, m: 0 }, pnb: { n: 0, m: 0 } };
+        const nonPrecis = [];
         for (const k of Object.keys(SURFACES)) stats.surf[k] = { n: 0, m: 0 };
         const alertes = {};
         for (const k of CONTROLES) alertes[k] = [];
@@ -1014,6 +1447,11 @@
             if (!stats.combi[ck]) stats.combi[ck] = { surface: s.surface, cond: s.cond, n: 0, m: 0 };
             stats.combi[ck].n++; stats.combi[ck].m += L;
             const nb = nonBitume(s.surface);
+            if (!NON_ROUTIERS.has(s.roadType)) {
+                const p = stats.prec[s.surface === 1 || s.surface === 8 ? 'gen' : nb ? 'pnb' : 'pb'];
+                p.n++; p.m += L;
+                if (s.surface === 1 || s.surface === 8) nonPrecis.push(s);
+            }
             if (r.terre.includes(s.roadType) && (!nb || s.cond === 1)) alertes.terre.push(s.id);
             if (r.rapide.includes(s.roadType) && nb) alertes.rapide.push(s.id);
             if (typeof s.unpaved === 'boolean' && s.unpaved !== nb) alertes.drapeau.push(s.id);
@@ -1028,16 +1466,27 @@
                 if (a && b && a.surface === b.surface && a.surface !== s.surface) alertes.court.push(s.id);
             }
         }
-        return { stats, alertes };
+        // Les plus longs d'abord : c'est là qu'une précision apporte le plus.
+        nonPrecis.sort((a, b) => (Number(b.length) || 0) - (Number(a.length) || 0));
+        return { stats, alertes, nonPrecis: nonPrecis.map(s => s.id), noeuds: parNoeud };
     }
 
     let planif = null;
-    function planifier(ms) {
+    function planifier(ms, raison) {
+        try { pw.performance.mark('wrs-planif-' + (raison || '?')); } catch (e) { }
         clearTimeout(planif);
         planif = setTimeout(() => { analyserZone().catch(e => logUneFois('analyse', 'analyse : ' + e.message)); }, ms == null ? 250 : ms);
     }
 
     let generation = 0;
+    let zoomCourant = 0;
+    // Rien n'a bougé depuis la dernière analyse (même vue, mêmes segments, mêmes règles) : on ne refait rien.
+    let versionModele = 0, signature = '';
+    // Laisser la main au navigateur entre deux étapes : un déplacement de carte ne doit jamais attendre WRS.
+    const pause = () => new Promise(r => setTimeout(r, 0));
+    // Mesures de fluidité, lisibles dans l'onglet Performance du navigateur (wrs-analyse, wrs-dessin) ; sans effet sinon.
+    const mesurer = (nom, debut) => { try { pw.performance.measure(nom, { start: debut, end: pw.performance.now() }); } catch (e) { } };    // wrs-analyse est un temps ÉCOULÉ (il compte les attentes du SDK, pendant lesquelles WME travaille) ; wrs-lecture,
+    // wrs-calcul, wrs-dessin et wrs-onglet sont les tranches de calcul de WRS lui-même, sans attente.
     const ruesVides = new Map();    // id de rue ⇒ true si sans nom (ou illisible : on s'abstient)
     async function rueVide(id) {
         if (ruesVides.has(id)) return ruesVides.get(id);
@@ -1048,7 +1497,7 @@
     }
     // Une analyse qui échoue n'affiche JAMAIS l'ancienne : elle vide le calque et met le script en sommeil.
     async function poserEchec() {
-        analyse = { etat: 'illisible', stats: null, alertes: {}, parId: new Map() };
+        analyse = { etat: 'illisible', stats: null, alertes: {}, parId: new Map(), nonPrecis: [], noeuds: null };
         await dessinerCalque();
         rendreOnglet();
         await rendreFiche();
@@ -1056,9 +1505,12 @@
     // Le serveur envoie-t-il le revêtement ? true / false, ou null si on n'a pas pu le savoir (on garde alors le modèle).
     // Une seule réponse sûre suffit pour la session : Manta est en service ou non pour tout l'environnement.
     // Lecture seule : un GET de Features sur un carré de ~100 m autour d'un segment chargé, même origine que WME.
-    let serveurManta = null;
+    let serveurManta = null, essaisSonde = 0;
     async function serveurFournitRevetement(tous) {
         if (serveurManta !== null) return serveurManta;
+        // Trois essais sans réponse nette, puis on s'abstient pour la session (relecture du 15/12/2026) : jamais une
+        // requête par déplacement.
+        if (++essaisSonde > 3) return null;
         try {
             const W = pw.W;
             const chemin = W && W.Config && W.Config.paths && W.Config.paths.features;
@@ -1080,16 +1532,21 @@
 
     async function analyserZone() {
         const g = ++generation;
+        const t0 = pw.performance.now();
         let tous, emprise;
         try {
             tous = await sdk.DataModel.Segments.getAll();
             emprise = await sdk.Map.getMapExtent();
+            zoomCourant = Number(await sdk.Map.getZoomLevel()) || 0;
         } catch (e) {
             if (g !== generation) return;
             logUneFois('sdk:' + e.message, 'lecture de la zone : ' + e.message);
             return poserEchec();
         }
         if (g !== generation) return;   // une analyse plus récente est partie
+        const sig = [emprise.map(v => Number(v).toFixed(6)).join(','), zoomCourant, tous.length, versionModele, reglesEtat, adaptateur.etat].join('|');
+        // La signature n'est retenue qu'une fois l'analyse ACHEVÉE : une analyse interrompue ne doit pas en faire sauter une autre.
+        if (sig === signature && analyse.etat === 'ok') return;
         await lireUnites();
         // Pas de pays lisible : plus de règles propres (celles du pays quitté ne doivent pas suivre la carte).
         try { const p = await sdk.DataModel.Countries.getTopCountry(); paysCourant = p && p.id != null ? { id: p.id, name: p.name || String(p.id) } : null; } catch (e) { paysCourant = null; }
@@ -1104,6 +1561,7 @@
                 if (g !== generation) return;
                 if (srv === false) etat = adaptateur.etat = 'absent';
             }
+            const t1 = pw.performance.now();
             const segs = [];
             const parId = new Map();
             const nonLus = { n: 0, m: 0 };
@@ -1124,18 +1582,30 @@
                     segs.push(o); parId.set(o.id, o);
                 }
                 // Le nom de rue n'est demandé que pour les segments courts : ce sont les seuls que « court » examine.
-                for (const o of segs) if (o.visible && o.primaryStreetId != null && (Number(o.length) || 0) < r.court) o.rueVide = await rueVide(o.primaryStreetId);
+                // Les rues encore inconnues sont demandées ENSEMBLE (une à une, la première analyse d'une zone attendait
+                // chaque réponse du SDK).
+                mesurer('wrs-lecture', t1);
+                const courts = segs.filter(o => o.visible && o.primaryStreetId != null && (Number(o.length) || 0) < r.court);
+                await Promise.all([...new Set(courts.map(o => o.primaryStreetId))].filter(id => !ruesVides.has(id)).map(rueVide));
+                for (const o of courts) o.rueVide = ruesVides.get(o.primaryStreetId) !== false;
                 if (g !== generation) return;
             }
+            const t2 = pw.performance.now();
             const res = analyser(segs, r);
+            mesurer('wrs-calcul', t2);
             res.stats.nonLus = nonLus;
-            analyse = { etat, stats: res.stats, alertes: res.alertes, parId };
+            analyse = { etat, stats: res.stats, alertes: res.alertes, parId, nonPrecis: res.nonPrecis || [], noeuds: res.noeuds || null };
+            signature = sig;
         } catch (e) {
             if (g !== generation) return;
             logUneFois('analyse:' + e.message, 'analyse : ' + e.message);
             return poserEchec();
         }
+        mesurer('wrs-analyse', t0);
+        await pause();
+        if (g !== generation) return;
         await dessinerCalque();
+        await pause();
         rendreOnglet();
         await rendreFiche();
     }
@@ -1145,11 +1615,15 @@
     // =====================================================================
 
     // Que montrer d'un segment selon le mode : couleur du revêtement (ou rien), tirets « Mauvais » (ou non).
-    function aspect(s, mode) {
+    // La légende peut retirer un revêtement (ou les tirets « Mauvais ») du calque : opts.masques.
+    // Le motif de matière s'ajoute à la couleur à partir du zoom 17, si le réglage le permet.
+    function aspect(s, mode, z) {
         const habituel = s.surface === 1 && s.cond !== 2;
-        const couleur = mode === 'etat' ? null : (mode === 'inhab' && habituel) ? null : COULEURS[s.surface];
-        const tirets = mode !== 'rev' && s.cond === 2;
-        return { couleur, tirets };
+        const masque = opts.masques.includes(String(s.surface));
+        const couleur = mode === 'etat' || masque ? null : (mode === 'inhab' && habituel) ? null : COULEURS[s.surface];
+        const tirets = mode !== 'rev' && s.cond === 2 && !opts.masques.includes('p');
+        const motif = couleur && opts.motifs && z >= ZOOM_MOTIFS && MOTIFS[s.surface] ? MOTIFS[s.surface] : null;
+        return { couleur, tirets, motif };
     }
 
     // Deux calques (0.03.01, retour de MisterLogik le 13/12/2026 : avec WME Color Highlights, qui recolore les routes
@@ -1161,12 +1635,15 @@
             coul: ctx => ctx.feature.properties.c,
             ep: ctx => epaisseur(ctx.feature.properties, Number(ctx.zoomLevel) || 18),
             tiret: ctx => ctx.feature.properties.d,
+            // Un motif en tirets se dessine à bouts carrés : arrondis, ses traits fins devenaient des pastilles.
+            bout: ctx => ctx.feature.properties.k === 'm' ? 'butt' : 'round',
         },
-        styleRules: [{ style: { strokeColor: '${coul}', strokeWidth: '${ep}', strokeDashstyle: '${tiret}', strokeOpacity: 1, strokeLinecap: 'round', pointerEvents: 'none' } }],
+        styleRules: [{ style: { strokeColor: '${coul}', strokeWidth: '${ep}', strokeDashstyle: '${tiret}', strokeOpacity: 1, strokeLinecap: '${bout}', pointerEvents: 'none' } }],
     };
-    const CALQUES = [CALQUE, CALQUE_T];
+    const CALQUES = [CALQUE, CALQUE_M, CALQUE_T];
     async function poserCalque() {
         await sdk.Map.addLayer(Object.assign({ layerName: CALQUE }, STYLE));
+        await sdk.Map.addLayer(Object.assign({ layerName: CALQUE_M }, STYLE));
         await sdk.Map.addLayer(Object.assign({ layerName: CALQUE_T }, STYLE));
         // Juste sous les routes de WME (« roads », 2065 en bêta v2.385-6) et au-dessus de l'imagerie (2010). Sans le
         // z-index, le contour resterait au-dessus et recouvrirait la route : on le dit dans la console.
@@ -1174,7 +1651,11 @@
             const zr = Number(await sdk.Map.getLayerZIndex({ layerName: 'roads' }));
             let zi = 0;
             try { zi = Number(await sdk.Map.getLayerZIndex({ layerName: 'satellite_imagery' })) || 0; } catch (e) { }
-            if (zr > 0) await sdk.Map.setLayerZIndex({ layerName: CALQUE, zIndex: Math.max(zr - 5, zi + 1) });
+            if (zr > 0) {
+                await sdk.Map.setLayerZIndex({ layerName: CALQUE, zIndex: Math.max(zr - 5, zi + 1) });
+                // Le motif juste au-dessus du contour, et toujours sous la route.
+                await sdk.Map.setLayerZIndex({ layerName: CALQUE_M, zIndex: Math.max(zr - 4, zi + 2) });
+            }
             else logUneFois('z', 'calque : profondeur des routes de WME illisible, contour laissé au-dessus');
         } catch (e) { logUneFois('z', 'calque : z-index impossible : ' + e.message); }
         for (const n of CALQUES) {
@@ -1213,9 +1694,9 @@
     // Dessin INCRÉMENTAL : seuls les segments qui apparaissent, disparaissent ou changent d'aspect (ou de tracé)
     // sont retirés et ajoutés. Tout redessiner à chaque déplacement coûtait ~1 s de gel en mode « Les deux »
     // (Saint-Denis, zoom 15, 2 540 segments colorés : trois tâches de ~350 ms par déplacement, mesuré le 13/12/2026).
-    const dessines = new Map();   // id de segment ⇒ { cle, c: ids du contour, t: ids des tirets }
+    const dessines = new Map();   // id de segment ⇒ { cle, c: ids du contour, m: ids du motif, t: ids des tirets }
     const traitsDe = (s, a) => {
-        const c = [], t = [];
+        const c = [], t = [], m = [];
         // Contour : liseré blanc puis couleur, plus larges que la route de WME qui les recouvre au milieu. Il reste
         // 3 ou 4 px de couleur et 2 px de blanc de chaque côté : la couleur est donc toujours vue sur le blanc, comme au
         // banc de palette (tools/banc-palette.js), et le blanc la détache du satellite.
@@ -1224,6 +1705,7 @@
             c.push({ type: 'Feature', id: 'wrs-l-' + s.id, geometry: s.geometry, properties: { c: '#ffffff', k: 'l', rt: s.roadType, d: 'solid' } });
             c.push({ type: 'Feature', id: 'wrs-s-' + s.id, geometry: s.geometry, properties: { c: a.couleur, k: 's', rt: s.roadType, d: 'solid' } });
         }
+        if (a.motif) m.push({ type: 'Feature', id: 'wrs-m-' + s.id, geometry: s.geometry, properties: { c: a.motif[1], k: 'm', rt: s.roadType, d: a.motif[0] } });
         // Tirets rouges bordés de blanc : rouge seul sur orange (non bitumé) ne se voyait pas (essai en bêta, 13/12).
         // WME étire le motif NOMMÉ selon l'épaisseur ('dash' = 4 × w : rouge w3 ⇒ 12,12), mais pas un motif
         // écrit en chiffres, rendu tel quel (relevé dans le DOM le 13/12/2026 : « 2 2 » ⇒ 2,2). Le liseré
@@ -1232,13 +1714,13 @@
             t.push({ type: 'Feature', id: 'wrs-h-' + s.id, geometry: s.geometry, properties: { c: '#ffffff', w: 6, d: '12 12' } });
             t.push({ type: 'Feature', id: 'wrs-c-' + s.id, geometry: s.geometry, properties: { c: COULEUR_MAUVAIS, w: 3, d: 'dash' } });
         }
-        return { c, t };
+        return { c, t, m };
     };
     // L'empreinte d'un segment dessiné : son aspect, son type (largeur du contour) et son tracé (nombre de points,
     // premier, milieu, dernier).
     const empreinte = (s, a) => {
         const c = s.geometry.coordinates, m = c[c.length >> 1];
-        return (a.couleur || '') + '|' + a.tirets + '|' + s.roadType + '|' + c.length + '|' + c[0] + '|' + m + '|' + c[c.length - 1];
+        return (a.couleur || '') + '|' + (a.motif ? a.motif[0] : '') + '|' + a.tirets + '|' + s.roadType + '|' + c.length + '|' + c[0] + '|' + m + '|' + c[c.length - 1];
     };
     async function toutVider() {
         dessines.clear();
@@ -1254,43 +1736,47 @@
     }
     async function ajouterTraits(tr) {
         await ajouterA(CALQUE, tr.c);
+        await ajouterA(CALQUE_M, tr.m);
         await ajouterA(CALQUE_T, tr.t);
     }
     async function dessinerMaintenant() {
         // Calque masqué ou script en sommeil : rien de dessiné (il sera dessiné quand on le réaffiche).
         if (analyse.etat !== 'ok' || !opts.calque) { if (dessines.size) await toutVider(); return; }
+        const t0 = pw.performance.now();
         const voulu = new Map();
         for (const s of analyse.parId.values()) {
             if (!s.visible || !s.geometry || s.geometry.type !== 'LineString' || !s.geometry.coordinates.length) continue;
-            const a = aspect(s, opts.mode);
+            const a = aspect(s, opts.mode, zoomCourant);
             if (a.couleur || a.tirets) voulu.set(s.id, { s, a, cle: empreinte(s, a) });
         }
-        const retC = [], retT = [];
+        const retC = [], retT = [], retM = [];
         for (const [id, d] of dessines) {
             const v = voulu.get(id);
-            if (!v || v.cle !== d.cle) { retC.push(...d.c); retT.push(...d.t); dessines.delete(id); }
+            if (!v || v.cle !== d.cle) { retC.push(...d.c); retT.push(...d.t); retM.push(...d.m); dessines.delete(id); }
         }
-        const ajout = { c: [], t: [] };
-        const noter = (id, v, tr) => dessines.set(id, { cle: v.cle, c: tr.c.map(x => x.id), t: tr.t.map(x => x.id) });
+        const ajout = { c: [], t: [], m: [] };
+        const noter = (id, v, tr) => dessines.set(id, { cle: v.cle, c: tr.c.map(x => x.id), t: tr.t.map(x => x.id), m: tr.m.map(x => x.id) });
         for (const [id, v] of voulu) {
             if (dessines.has(id)) continue;
             const tr = traitsDe(v.s, v.a);
-            ajout.c.push(...tr.c); ajout.t.push(...tr.t);
+            ajout.c.push(...tr.c); ajout.t.push(...tr.t); ajout.m.push(...tr.m);
             noter(id, v, tr);
         }
         try {
             if (retC.length) await sdk.Map.removeFeaturesFromLayer({ layerName: CALQUE, featureIds: retC });
+            if (retM.length) await sdk.Map.removeFeaturesFromLayer({ layerName: CALQUE_M, featureIds: retM });
             if (retT.length) await sdk.Map.removeFeaturesFromLayer({ layerName: CALQUE_T, featureIds: retT });
         } catch (e) {
             // Repli : tout redessiner plutôt que laisser un trait périmé.
             logUneFois('retirer:' + e.message, 'calque (retrait) : ' + e.message);
             await toutVider();
-            const tout = { c: [], t: [] };
-            for (const [id, v] of voulu) { const tr = traitsDe(v.s, v.a); tout.c.push(...tr.c); tout.t.push(...tr.t); noter(id, v, tr); }
+            const tout = { c: [], t: [], m: [] };
+            for (const [id, v] of voulu) { const tr = traitsDe(v.s, v.a); tout.c.push(...tr.c); tout.t.push(...tr.t); tout.m.push(...tr.m); noter(id, v, tr); }
             await ajouterTraits(tout);
             return;
         }
         await ajouterTraits(ajout);
+        mesurer('wrs-dessin', t0);
     }
 
     // =====================================================================
@@ -1308,7 +1794,9 @@
         try { await sdk.Map.setMapCenter({ lonLat: centre }); } catch (e) { log('centrage : ' + e.message); }
     }
     // Un contrôle donné, ou tous ceux qui ont des alertes (dans l'ordre de la liste), à la suite.
+    // 'prec' : le parcours des segments encore génériques (précision de la zone), les plus longs d'abord.
     function idsDe(ctl) {
+        if (ctl === 'prec') return analyse.nonPrecis || [];
         if (ctl) return actif(ctl) ? analyse.alertes[ctl] || [] : [];
         const vus = new Set(), out = [];
         for (const k of CONTROLES.filter(actif)) for (const id of analyse.alertes[k] || []) if (!vus.has(id)) { vus.add(id); out.push(id); }
@@ -1340,6 +1828,40 @@
         parcours = null; await rendreFiche();
     }
     const motifsDe = id => CONTROLES.filter(k => actif(k) && (analyse.alertes[k] || []).includes(id));
+
+    // Tronçon continu (0.04) : le staff dit que le routage juge les tronçons NON BITUMÉS CONTINUS, pas chaque segment, et
+    // l'appli avertira des « longs tronçons » non bitumés ou en mauvais état (418881 #50, 419937, 13/12/2026). Depuis le
+    // segment choisi, on suit de nœud en nœud les voies routières de même nature, dans les segments chargés par WME.
+    // Index nœud ⇒ segments, calculé une fois par analyse et seulement quand la fiche en a besoin.
+    function noeuds() {
+        if (analyse.noeuds) return analyse.noeuds;
+        const n = new Map();
+        const aj = (nd, s) => { if (nd == null) return; let l = n.get(nd); if (!l) n.set(nd, (l = [])); l.push(s); };
+        for (const s of analyse.parId.values()) { aj(s.fromNodeId, s); aj(s.toNodeId, s); }
+        return (analyse.noeuds = n);
+    }
+    // critere(s) : le segment fait-il partie du tronçon ? Rend { m, ids, borne } ; borne = tronçon coupé à TRONCON_MAX.
+    // Un FIL, pas un réseau (relecture indépendante du 15/12/2026) : de chaque bout, on ne continue que si UN seul segment
+    // de même nature prolonge la route ; un embranchement arrête le tronçon (sans cela, un maillage de pistes devenait un
+    // « tronçon » de 38 km).
+    const TRONCON_MAX = 500;
+    function troncon(dep, critere) {
+        if (!dep || NON_ROUTIERS.has(dep.roadType) || !critere(dep)) return null;
+        const nx = noeuds(), vus = new Set([dep.id]), ids = [dep.id];
+        let m = Number(dep.length) || 0, borne = false;
+        for (const depart of [dep.fromNodeId, dep.toNodeId]) {
+            let s = dep, nd = depart;
+            while (nd != null && !borne) {
+                const suite = (nx.get(nd) || []).filter(o => o !== s && !NON_ROUTIERS.has(o.roadType) && critere(o));
+                if (suite.length !== 1 || vus.has(suite[0].id)) break;
+                s = suite[0]; vus.add(s.id); ids.push(s.id); m += Number(s.length) || 0;
+                if (ids.length >= TRONCON_MAX) borne = true;
+                nd = s.fromNodeId === nd ? s.toNodeId : s.fromNodeId;
+            }
+        }
+        return { m, ids, borne };
+    }
+    let tronconMontre = null;     // ids du dernier tronçon affiché dans la fiche (bouton « Sélectionner le tronçon »)
 
     // =====================================================================
     //  La fiche sur la carte (le panneau latéral disparaît dès qu'on sélectionne)
@@ -1411,6 +1933,11 @@
             f.addEventListener('click', ev => {
                 if (ev.target.closest('[data-wrs="fermer"]')) { ficheFermee = true; f.hidden = true; }
                 else if (ev.target.closest('[data-wrs="suivant"]')) { refocus = true; suivant(); }
+                else {
+                    const b = ev.target.closest('[data-wrs="troncon"]');
+                    const ids = b && tronconMontre ? tronconMontre[b.getAttribute('data-tr')] : null;
+                    if (ids && ids.length) sdk.Editing.setSelection({ selection: { ids: ids.slice(), objectType: 'segment' } }).catch(e => log('sélection du tronçon : ' + e.message));
+                }
             });
         }
         f.dir = _lang === 'he' ? 'rtl' : 'ltr';
@@ -1426,6 +1953,13 @@
                 `<dt>${esc(t('ficheRev'))}</dt><dd><span class="wrs-puce" style="background:${COULEURS[s.surface]}"></span><bdi>${esc(nomSurface(s.surface) + fam)}</bdi></dd>` +
                 `<dt>${esc(t('ficheEtat'))}</dt><dd>${s.cond === 2 ? '<span class="wrs-puce wrs-puce-mauvais"></span>' : ''}${esc(s.cond ? nomEtat(s.cond) : '?')}</dd></dl>` +
                 `<p class="wrs-fi-effet">${esc((analyse.alertes.drapeau || []).includes(s.id) ? t('ficheEffetIncertain') : nonBitume(s.surface) ? t('ficheEffetNb') : t('ficheEffetAucun'))}</p>`;
+            // Le tronçon continu non bitumé, puis en mauvais état, autour du segment : ce que le routage et l'appli regardent.
+            const trNb = nonBitume(s.surface) ? troncon(s, o => nonBitume(o.surface)) : null;
+            const trP = s.cond === 2 ? troncon(s, o => o.cond === 2) : null;
+            tronconMontre = { nb: trNb ? trNb.ids : null, p: trP ? trP.ids : null };
+            const ligneTr = (tr, cle, cible) => tr ? `<div class="wrs-fi-tr"><p>${esc(t(cle, (tr.borne ? '≥ ' : '') + fmtKm(tr.m), tr.ids.length))}</p>` +
+                (tr.ids.length > 1 ? `<button type="button" class="wrs-btn-sec" data-wrs="troncon" data-tr="${cible}" title="${esc(t('tipTroncon'))}">${esc(t('btnTroncon'))}</button>` : '') + '</div>' : '';
+            corps += ligneTr(trNb, 'ficheTrNb', 'nb') + ligneTr(trP, 'ficheTrP', 'p');
         } else if (ids.length > 1) {
             const rep = {};
             for (const s of lus) { const k = nomSurface(s.surface) + (s.cond === 2 ? ' · ' + nomEtat(2) : ''); rep[k] = (rep[k] || 0) + 1; }
@@ -1443,7 +1977,7 @@
         if (parcours) {
             const n = parcours.ids.length;
             pied = (parcours.boucle ? `<p class="wrs-fi-boucle" role="status">${esc(t('ficheBoucle'))}</p>` : '') +
-                `<div class="wrs-fi-pied"><span>${esc(t('ficheCtl', parcours.i + 1, n))}</span><button type="button" class="wrs-btn" data-wrs="suivant" title="${esc(t('tipSuivant'))}">${esc(t('ficheSuivant'))} ›</button></div>`;
+                `<div class="wrs-fi-pied"><span>${esc(t(parcours.ctl === 'prec' ? 'ficheNp' : 'ficheCtl', parcours.i + 1, n))}</span><button type="button" class="wrs-btn" data-wrs="suivant" title="${esc(t('tipSuivant'))}">${esc(t('ficheSuivant'))} ›</button></div>`;
         }
         f.innerHTML = `<div class="wrs-fi-titre"><span class="wrs-fi-ico">${icone(14)}</span>${esc(t('ficheTitre'))}<button type="button" class="wrs-fi-x" data-wrs="fermer" aria-label="${esc(t('ficheFermer'))}" title="${esc(t('ficheFermer'))}">×</button></div>${alerte}${corps}${pied}`;
         f.hidden = !corps && !alerte;
@@ -1529,7 +2063,14 @@
     //  Onglet Scripts
     // =====================================================================
     const MODES = [['rev', 'modeRev', 'tipModeRev'], ['etat', 'modeEtat', 'tipModeEtat'], ['deux', 'modeDeux', 'tipModeDeux'], ['inhab', 'modeInhab', 'tipModeInhab']];
-    const AIDE = [{ id: 'comment', t: 'hCommentT' }, { id: 'couleurs', t: 'hCouleursT' }, { id: 'controles', t: 'hCtlT' }, { id: 'fiche', t: 'hFicheT' }, { id: 'regles', t: 'hReglesT' }, { id: 'limites', t: 'hLimitesT' }];
+    // 0.04 : le guide du staff (photos de référence) et ses consignes, juste après le mode d'emploi.
+    const AIDE = [{ id: 'comment', t: 'hCommentT' }, { id: 'guide', t: 'hGuideT' }, { id: 'consignes', t: 'hConsignesT' }, { id: 'couleurs', t: 'hCouleursT' }, { id: 'controles', t: 'hCtlT' }, { id: 'fiche', t: 'hFicheT' }, { id: 'regles', t: 'hReglesT' }, { id: 'limites', t: 'hLimitesT' }];
+    // La légende suit le classement du staff (419937 #7) : le générique en tête de sa famille, puis du meilleur au pire.
+    const ORDRE_LEG = [[1, 2, 3, 4, 5, 6, 7], [8, 9, 10, 11]];
+    const RANG = {}; GUIDE.forEach(([s], i) => { RANG[s] = i + 1; });
+    // N'écrire dans le DOM que ce qui a changé : l'onglet est rendu à chaque déplacement de carte, et reconstruire des
+    // tableaux identiques coûtait un recalcul de mise en page à chaque fois (et faisait perdre le survol en cours).
+    const poser = (el, html) => { if (el && el._wrs !== html) { el._wrs = html; el.innerHTML = html; } };
     let panneau = null;
 
     const construireOnglet = () => `
@@ -1551,12 +2092,25 @@
         <label class="wrs-toggle-lbl" for="wrs-opt-fiche">${t('lblFiche')}</label>
         <label class="wrs-toggle"><input type="checkbox" id="wrs-opt-fiche" ${opts.fiche ? 'checked' : ''}><span class="wrs-toggle-slider"></span></label>
     </div>
+    <div class="wrs-sb-sec">&#x1F4C8; ${t('secPrec')}</div>
+    <div id="wrs-prec"></div>
+    <div class="wrs-sb-action"><button type="button" class="wrs-btn-sec" id="wrs-np">${t('btnNp')}</button></div>
     <div class="wrs-sb-sec">&#x1F4CA; ${t('secZone')}</div>
+    <div class="wrs-leg-outils"><span class="wrs-sb-hint">${t('legHint')}</span><span><button type="button" class="wrs-lien" data-legtout="1" title="${esc(t('tipTout'))}">${t('legTout')}</button> &#xB7; <button type="button" class="wrs-lien" data-legtout="0" title="${esc(t('tipRien'))}">${t('legRien')}</button></span></div>
     <div id="wrs-zone"></div>
     <div class="wrs-sb-action"><button type="button" class="wrs-btn-sec" id="wrs-csv" title="${esc(t('tipCsv'))}">${t('btnCsv')}</button><span class="wrs-sb-etat" id="wrs-csv-msg" role="status"></span></div>
     <div class="wrs-sb-sec">&#x1F50E; ${t('secCtl')}</div>
     <div id="wrs-ctl"></div>
     <div class="wrs-sb-action"><button type="button" class="wrs-btn" id="wrs-suivant">${t('btnSuivant')}</button></div>
+    <div class="wrs-sb-sec">&#x2699;&#xFE0F; ${t('secReglages')}</div>
+    <div class="wrs-toggle-row" title="${esc(t('tipUnite'))}">
+        <span class="wrs-toggle-lbl" id="wrs-unite-lbl">${t('lblUnite')}</span>
+        <span class="wrs-modes wrs-modes-2" role="radiogroup" aria-labelledby="wrs-unite-lbl">${[['km', 'uniteLong'], ['seg', 'uniteSeg']].map(([u, k]) => `<button type="button" class="wrs-mode${opts.unite === u ? ' on' : ''}" data-unite="${u}" role="radio" aria-checked="${opts.unite === u}">${t(k)}</button>`).join('')}</span>
+    </div>
+    <div class="wrs-toggle-row" title="${esc(t('tipMotifs'))}">
+        <label class="wrs-toggle-lbl" for="wrs-opt-motifs">${t('lblMotifs')}</label>
+        <label class="wrs-toggle"><input type="checkbox" id="wrs-opt-motifs" ${opts.motifs ? 'checked' : ''}><span class="wrs-toggle-slider"></span></label>
+    </div>
     <div class="wrs-sb-sec">&#x2753; ${t('secAide')}</div>
     ${AIDE.map((s, i) => `
     <div class="wrs-help-section">
@@ -1576,6 +2130,11 @@
 
     function rendreOnglet() {
         if (!panneau) return;
+        const t0 = pw.performance.now();
+        rendreOngletSansMesure();
+        mesurer('wrs-onglet', t0);
+    }
+    function rendreOngletSansMesure() {
         const som = panneau.querySelector('#wrs-sommeil');
         const etat = analyse.etat;
         som.hidden = etat === 'ok' || etat === 'inconnu';
@@ -1584,26 +2143,31 @@
         const st = analyse.stats;
         if (etat !== 'ok' || !st || !st.n) {
             // Rien de chargé (ouverture dézoomée) : le conseil de zoomer, pas un « — » qui fait croire à une panne.
-            zone.innerHTML = `<p class="wrs-sb-hint">${esc(etat === 'ok' || etat === 'inconnu' ? t('zoneVide') : '—')}</p>`;
+            poser(zone, `<p class="wrs-sb-hint">${esc(etat === 'ok' || etat === 'inconnu' ? t('zoneVide') : '—')}</p>`);
         } else {
-            const ligne = (puce, nom, v) => `<tr class="${v.n ? '' : 'wrs-zero'}"><td>${puce}<bdi>${esc(nom)}</bdi></td><td class="wrs-n">${v.n.toLocaleString(_lang)}</td><td class="wrs-km">${v.n ? fmtKm(v.m) : '—'}</td></tr>`;
-            const fam = txt => `<tr class="wrs-fam"><td colspan="3">${esc(txt)}</td></tr>`;
+            // Chaque ligne dessinée sur la carte porte son œil : clic = masquer, double-clic = isoler.
+            const oeil = (cle, nom) => {
+                const cache = opts.masques.includes(cle);
+                return `<button type="button" class="wrs-oeil${cache ? ' off' : ''}" data-leg="${cle}" aria-pressed="${!cache}" aria-label="${nom}" title="${esc(t('tipLeg'))}">${cache ? '&#x2298;' : '&#x1F441;'}</button>`;
+            };
+            const ligne = (puce, nom, v, cle) => `<tr class="${v.n ? '' : 'wrs-zero'}${cle && opts.masques.includes(cle) ? ' wrs-masque' : ''}"><td class="wrs-o">${cle ? oeil(cle, nom.replace(/<[^>]*>/g, '')) : ''}</td><td>${puce}<bdi>${nom}</bdi></td><td class="wrs-n">${v.n.toLocaleString(_lang)}</td><td class="wrs-km">${v.n ? fmtKm(v.m) : '—'}</td></tr>`;
+            const fam = txt => `<tr class="wrs-fam"><td colspan="4">${esc(txt)}</td></tr>`;
             const puce = s => `<span class="wrs-puce" style="background:${COULEURS[s]}"></span>`;
-            let h = '<table class="wrs-leg">' + fam(t('famPaved'));
-            for (let s = 1; s <= 7; s++) h += ligne(puce(s), nomSurface(s), st.surf[s]);
-            h += fam(t('famUnpaved'));
-            for (let s = 8; s <= 11; s++) h += ligne(puce(s), nomSurface(s), st.surf[s]);
-            h += fam(t('famEtat')) + ligne('<span class="wrs-puce wrs-puce-bon"></span>', nomEtat(1), st.cond[1]) + ligne('<span class="wrs-puce wrs-puce-mauvais"></span>', nomEtat(2), st.cond[2]);
+            const nomLeg = s => esc(nomSurface(s)) + (s === 1 || s === 8 ? ` <i class="wrs-gen">(${esc(t('generique'))})</i>` : '');
+            let h = '<table class="wrs-leg">';
+            [t('famPaved'), t('famUnpaved')].forEach((f, i) => { h += fam(f); for (const s of ORDRE_LEG[i]) h += ligne(puce(s), nomLeg(s), st.surf[s], String(s)); });
+            h += fam(t('famEtat')) + ligne('<span class="wrs-puce wrs-puce-bon"></span>', esc(nomEtat(1)), st.cond[1]) + ligne('<span class="wrs-puce wrs-puce-mauvais"></span>', esc(nomEtat(2)), st.cond[2], 'p');
             // Ce que le script n'a pas pu classer : dit, pour que les sommes restent justes à l'œil.
-            if (st.sansEtat.n) h += ligne('<span class="wrs-puce"></span>', t('lblSansEtat'), st.sansEtat);
-            if (st.nonLus && st.nonLus.n) h += fam('') + ligne('<span class="wrs-puce"></span>', t('lblNonLus'), st.nonLus);
-            zone.innerHTML = h + '</table>';
+            if (st.sansEtat.n) h += ligne('<span class="wrs-puce"></span>', esc(t('lblSansEtat')), st.sansEtat);
+            if (st.nonLus && st.nonLus.n) h += fam('') + ligne('<span class="wrs-puce"></span>', esc(t('lblNonLus')), st.nonLus);
+            poser(zone, h + '</table>');
         }
+        rendrePrecision();
         const r0 = regles();
-        if (etat !== 'ok') { ctl.innerHTML = ''; }
+        if (etat !== 'ok') { poser(ctl, ''); }
         else {
             const r = regles();
-            ctl.innerHTML = '<div class="wrs-ctl">' + CONTROLES.map(k => {
+            poser(ctl, '<div class="wrs-ctl">' + CONTROLES.map(k => {
                 const on = actif(k), n = on ? (analyse.alertes[k] || []).length : 0;
                 // aria-disabled et non disabled : un bouton désactivé n'affiche pas son infobulle, qui explique le contrôle.
                 const tip = t(TIP_CTL[k], seuil(r.court)) + (!actifPays(k) ? ' — ' + t('ctlPays') : n ? ' — ' + t('ctlTip') : '');
@@ -1611,7 +2175,7 @@
                 // La case à cocher est À CÔTÉ du bouton (jamais dedans : deux commandes imbriquées).
                 return `<div class="wrs-ctl-r${on ? '' : ' wrs-off'}"><label class="wrs-ctl-c" title="${esc(t(actifPays(k) ? 'tipCtlBasc' : 'ctlPays'))}"><input type="checkbox" data-on="${k}" aria-label="${nom}" ${actif(k) ? 'checked' : ''}${actifPays(k) ? '' : ' disabled'}></label>` +
                     `<button type="button" class="wrs-ctl-l ${!on ? 'wrs-eteint' : n ? 'wrs-alerte' : 'wrs-ok'}" data-ctl="${k}" data-n="${n}" aria-disabled="${!n}" title="${esc(tip)}"><span>${nom}</span><b>${on ? n : esc(t('ctlOff'))}</b></button></div>`;
-            }).join('') + '</div>';
+            }).join('') + '</div>');
         }
         const tot = etat === 'ok' ? idsDe(null).length : 0;
         const b = panneau.querySelector('#wrs-suivant');
@@ -1624,12 +2188,61 @@
         if (corpsRegles) {
             const noms = l => l.map(nomType).join(', ') || '—';
             const source = reglesPropres() ? t('reglesPropres') : reglesEtat === 'futur' ? t('reglesFutur') : reglesEtat === 'echec' ? t('reglesInjoignable') : t('reglesDefaut');
-            corpsRegles.innerHTML = t('hReglesB', esc(paysCourant ? paysCourant.name : '—')) + '<p>' + esc(source) + '</p><p>' +
-                esc(t('reglesValeurs', noms(r0.rapide), noms(r0.mauvaisRapide), noms(r0.terre), seuil(r0.court))) + '</p>';
+            poser(corpsRegles, t('hReglesB', esc(paysCourant ? paysCourant.name : '—')) + '<p>' + esc(source) + '</p><p>' +
+                esc(t('reglesValeurs', noms(r0.rapide), noms(r0.mauvaisRapide), noms(r0.terre), seuil(r0.court))) + '</p>');
         }
         const corpsCtl = panneau.querySelector('[data-corps="controles"]');
         // Le nom au-dessus de son explication : en deux colonnes, les noms longs (allemand) écrasaient l'explication (vu le 13/12/2026).
-        if (corpsCtl) corpsCtl.innerHTML = CONTROLES.map(k => `<div class="wrs-help-ctl"><b>${esc(t(NOM_CTL[k], seuil(r0.court)))}</b><p>${esc(t(TIP_CTL[k], seuil(r0.court)))}</p></div>`).join('');
+        if (corpsCtl) poser(corpsCtl, CONTROLES.map(k => `<div class="wrs-help-ctl"><b>${esc(t(NOM_CTL[k], seuil(r0.court)))}</b><p>${esc(t(TIP_CTL[k], seuil(r0.court)))}</p></div>`).join(''));
+        // Les consignes du staff, et la définition locale de Bon / Mauvais si le pays en a écrit une (regles.json).
+        const corpsCons = panneau.querySelector('[data-corps="consignes"]');
+        if (corpsCons) {
+            const d = r0.etat ? r0.etat[_lang] || r0.etat[_lang.slice(0, 2)] || r0.etat.en : '';
+            poser(corpsCons, t('hConsignesB') + (d ? `<p class="wrs-cons-pays"><b>${esc(t('consPays', paysCourant ? paysCourant.name : '—'))}</b> ${esc(d)}</p>` : ''));
+        }
+    }
+
+    // Précision de la zone : la part des voies routières dont le revêtement est précisé (en longueur ou en segments).
+    function rendrePrecision() {
+        const el = panneau.querySelector('#wrs-prec'), b = panneau.querySelector('#wrs-np');
+        const st = analyse.stats, p = analyse.etat === 'ok' && st ? st.prec : null;
+        const u = opts.unite === 'seg' ? 'n' : 'm';
+        const tot = p ? p.gen[u] + p.pb[u] + p.pnb[u] : 0;
+        const nNp = analyse.etat === 'ok' ? (analyse.nonPrecis || []).length : 0;
+        b.setAttribute('aria-disabled', String(!nNp));
+        b.title = nNp ? t('tipNp') : tot ? t('precAucun') : t('zoneVide');
+        if (!tot) { poser(el, `<p class="wrs-sb-hint">${esc(p ? t('precVide') : analyse.etat === 'ok' || analyse.etat === 'inconnu' ? t('zoneVide') : '—')}</p>`); return; }
+        const pc = x => x / tot * 100;
+        // 99,6 % ne s'arrondit pas à 100 % tant qu'un segment reste à préciser.
+        const pct = Math.min(Math.round(pc(p.pb[u] + p.pnb[u])), p.gen[u] > 0 ? 99 : 100);
+        const val = v => opts.unite === 'seg' ? v.n.toLocaleString(_lang) : fmtKm(v.m);
+        const barre = [['pb', '#046db2'], ['pnb', '#d4750f'], ['gen', '#b8c2cc']].map(([k, c]) => `<span style="width:${pc(p[k][u]).toFixed(2)}%;background:${c}"></span>`).join('');
+        const lg = (k, c, cle) => `<li><span class="wrs-pastille" style="background:${c}"></span>${esc(t(cle))}<b>${val(p[k])}</b></li>`;
+        poser(el, `<div class="wrs-prec"><div class="wrs-prec-tete"><b>${pct.toLocaleString(_lang)}&#xA0;%</b><span>${esc(t(opts.unite === 'seg' ? 'precLibSeg' : 'precLibKm'))}</span></div>` +
+            `<div class="wrs-prec-barre" role="img" aria-label="${pct} %">${barre}</div><ul class="wrs-prec-lg">${lg('pb', '#046db2', 'precPb')}${lg('pnb', '#d4750f', 'precPnb')}${lg('gen', '#b8c2cc', 'precGen')}</ul>` +
+            `<p class="wrs-sb-hint">${esc(t('precHint'))}</p></div>`);
+    }
+
+    // Le guide du staff : les 9 photos de référence, construites à la PREMIÈRE ouverture de la section (aucune image
+    // demandée au serveur de Waze tant qu'on ne regarde pas).
+    function rendreGuide(corps) {
+        if (corps._wrs) return;
+        poser(corps, t('hGuideB') + '<div class="wrs-guide">' + GUIDE.map(([s, cle, chemin], i) =>
+            `<figure class="wrs-carte"><img src="${PHOTOS + chemin}" alt="${esc(nomSurface(s))}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption><span class="wrs-puce" style="background:${COULEURS[s]}"></span><b><bdi>${esc(nomSurface(s))}</bdi></b><span class="wrs-rang">${i + 1}/${GUIDE.length}</span><p>${esc(t(cle))}</p></figcaption></figure>`).join('') +
+            `</div><p class="wrs-sb-hint">${esc(t('guideSource'))}</p>`);
+    }
+
+    // Le calque redessiné une seule fois pour une rafale de clics dans la légende (le double-clic en fait trois, sur
+    // 150 à 400 ms) : 320 ms d'attente ; la légende, elle, répond tout de suite.
+    let minuterieDessin = 0;
+    const redessinerBientot = () => { clearTimeout(minuterieDessin); minuterieDessin = setTimeout(() => dessinerCalque().catch(e => log('calque : ' + e.message)), 320); };
+    function masquer(cle, seul) {
+        const tous = MASQUABLES.slice();
+        if (seul) opts.masques = tous.filter(k => k !== cle);
+        else opts.masques = opts.masques.includes(cle) ? opts.masques.filter(k => k !== cle) : opts.masques.concat(cle);
+        ecrireOpts(); rendreOnglet(); redessinerBientot();
+        const nv = panneau && panneau.querySelector('[data-leg="' + cle + '"]');
+        if (nv) nv.focus();
     }
 
     async function poserOnglet() {
@@ -1641,10 +2254,10 @@
             res.tabPane.innerHTML = construireOnglet();
             panneau = res.tabPane;
             panneau.querySelector('[data-corps="comment"]').innerHTML = t('hCommentB');
-            panneau.querySelector('[data-corps="fiche"]').innerHTML = t('hFicheB');
+            panneau.querySelector('[data-corps="fiche"]').innerHTML = t('hFicheB') + t('hTronconB');
             panneau.querySelector('[data-corps="limites"]').innerHTML = t('hLimitesB');
             // Les couleurs : la phrase, puis chaque revêtement avec sa couleur et le nom que WME lui donne.
-            panneau.querySelector('[data-corps="couleurs"]').innerHTML = '<p>' + t('hCouleursB') + '</p><table class="wrs-help-table">' +
+            panneau.querySelector('[data-corps="couleurs"]').innerHTML = '<p>' + t('hCouleursB') + '</p><p>' + t('hMotifsB') + '</p><table class="wrs-help-table">' +
                 Object.keys(SURFACES).map(k => `<tr><td><span class="wrs-puce" style="background:${COULEURS[k]}"></span></td><td><bdi>${esc(nomSurface(+k))}</bdi></td></tr>`).join('') +
                 `<tr><td><span class="wrs-puce wrs-puce-mauvais"></span></td><td><bdi>${esc(nomEtat(2))}</bdi></td></tr></table>`;
             majRendre();
@@ -1664,12 +2277,16 @@
                 if (nv) nv.focus();
             });
             panneau.querySelector('#wrs-opt-fiche').addEventListener('change', ev => { opts.fiche = ev.target.checked; ecrireOpts(); ficheFermee = false; rendreFiche(); });
+            panneau.querySelector('#wrs-opt-motifs').addEventListener('change', ev => { opts.motifs = ev.target.checked; ecrireOpts(); redessinerBientot(); });
+            // Double-clic sur un œil : n'afficher que cette valeur (les deux clics qui le précèdent se sont annulés).
+            panneau.addEventListener('dblclick', ev => { const o = ev.target.closest('[data-leg]'); if (o) { ev.preventDefault(); masquer(o.getAttribute('data-leg'), true); } });
             // Groupe de radios : les flèches passent d'un mode à l'autre (et le choisissent), à l'envers en RTL.
             panneau.addEventListener('keydown', ev => {
-                const mo = ev.target.closest('[data-mode]');
+                const mo = ev.target.closest('[data-mode], [data-unite]');
                 if (!mo || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(ev.key)) return;
                 ev.preventDefault();
-                const tous = [...panneau.querySelectorAll('[data-mode]')], i = tous.indexOf(mo);
+                const sel = mo.hasAttribute('data-mode') ? '[data-mode]' : '[data-unite]';
+                const tous = [...panneau.querySelectorAll(sel)], i = tous.indexOf(mo);
                 const rtl = getComputedStyle(mo).direction === 'rtl';
                 const pas = ev.key === 'ArrowUp' ? -1 : ev.key === 'ArrowDown' ? 1 : ev.key === 'ArrowLeft' ? (rtl ? 1 : -1) : ev.key === 'ArrowRight' ? (rtl ? -1 : 1) : 0;
                 const j = ev.key === 'Home' ? 0 : ev.key === 'End' ? tous.length - 1 : (i + pas + tous.length) % tous.length;
@@ -1686,6 +2303,19 @@
                     return;
                 }
                 if (ev.target.closest('#wrs-csv')) { copierCsv(); return; }
+                const oe = ev.target.closest('[data-leg]');
+                if (oe) { masquer(oe.getAttribute('data-leg'), ev.shiftKey); return; }
+                const lt = ev.target.closest('[data-legtout]');
+                if (lt) { opts.masques = lt.getAttribute('data-legtout') === '1' ? [] : MASQUABLES.slice(); ecrireOpts(); rendreOnglet(); redessinerBientot(); return; }
+                const un = ev.target.closest('[data-unite]');
+                if (un) {
+                    opts.unite = un.getAttribute('data-unite'); ecrireOpts();
+                    for (const x of panneau.querySelectorAll('[data-unite]')) { const on = x === un; x.classList.toggle('on', on); x.setAttribute('aria-checked', String(on)); }
+                    rendrePrecision();
+                    return;
+                }
+                const np = ev.target.closest('#wrs-np');
+                if (np) { if (np.getAttribute('aria-disabled') !== 'true') { ficheFermee = false; parcours = null; suivant('prec'); } return; }
                 const sv = ev.target.closest('#wrs-suivant');
                 if (sv) { if (sv.getAttribute('aria-disabled') !== 'true') { ficheFermee = false; suivant(null); } return; }
                 const c = ev.target.closest('[data-ctl]');
@@ -1694,6 +2324,7 @@
                 if (h) {
                     const corps = panneau.querySelector('[data-corps="' + h.getAttribute('data-aide') + '"]');
                     const ouvrir = corps.hidden;
+                    if (ouvrir && corps.getAttribute('data-corps') === 'guide') rendreGuide(corps);
                     corps.hidden = !ouvrir;
                     h.classList.toggle('on', ouvrir);
                     h.setAttribute('aria-expanded', String(ouvrir));
@@ -1817,6 +2448,39 @@
 .wrs-fi-rep { list-style: none; margin: 0; padding: 2px 10px 8px; }
 .wrs-fi-rep li { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; }
 .wrs-fi-alerte { margin: 6px 8px 0; padding: 5px 8px; border-inline-start: 4px solid #c62828; border-radius: 4px; background: #ffebee; color: #8e0000; font-size: 11px; line-height: 1.45; }
+.wrs-fi-tr { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 10px 6px; border-top: 1px solid #eef1f4; }
+.wrs-fi-tr p { margin: 0; font-size: 11px; line-height: 1.4; }
+.wrs-fi-tr .wrs-btn-sec { flex-shrink: 0; }
+.wrs-prec { border: 1px solid var(--wrs-border); border-radius: var(--wrs-radius); padding: 7px 9px; background: var(--wrs-surface); }
+.wrs-prec-tete { display: flex; align-items: baseline; gap: 8px; }
+.wrs-prec-tete b { font-size: 20px; color: var(--wrs-blue-btn); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wrs-prec-tete span { font-size: 11px; color: var(--wrs-text2); line-height: 1.35; }
+.wrs-prec-barre { display: flex; height: 8px; margin: 6px 0; border-radius: 4px; overflow: hidden; background: #eef1f4; }
+.wrs-prec-barre span { display: block; height: 100%; }
+.wrs-prec-lg { list-style: none; margin: 0 0 5px; padding: 0; }
+.wrs-prec-lg li { display: flex; align-items: center; gap: 6px; font-size: 11px; padding: 1px 0; }
+.wrs-prec-lg li b { margin-inline-start: auto; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wrs-pastille { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+.wrs-leg-outils { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin-bottom: 3px; }
+.wrs-lien { height: auto; min-height: 0; margin: 0; padding: 0; border: 0; background: none; color: var(--wrs-blue-dk); font: 600 11px 'Rubik','Open Sans',sans-serif; cursor: pointer; }
+.wrs-lien:hover { text-decoration: underline; }
+.wrs-leg td.wrs-o { width: 20px; padding: 0; }
+.wrs-oeil { width: 20px; height: 20px; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 4px; background: none; font-size: 12px; line-height: 1; cursor: pointer; }
+.wrs-oeil:hover { background: #eef4fb; }
+.wrs-oeil.off { color: var(--wrs-text2); }
+.wrs-leg tr.wrs-masque td:not(.wrs-o) { opacity: .45; }
+.wrs-gen { color: var(--wrs-text2); font-weight: 400; }
+.wrs-modes-2 { display: inline-grid; grid-template-columns: auto auto; gap: 4px; }
+.wrs-guide { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 6px 0; }
+.wrs-carte { margin: 0; border: 1px solid var(--wrs-border); border-radius: var(--wrs-radius); overflow: hidden; background: var(--wrs-surface); }
+.wrs-carte img { display: block; width: 100%; height: 120px; object-fit: cover; background: #eef1f4; }
+.wrs-carte figcaption { padding: 5px 8px 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; }
+.wrs-carte figcaption p { flex-basis: 100%; margin: 3px 0 0; font-size: 11px; color: var(--wrs-text2); line-height: 1.4; }
+.wrs-rang { margin-inline-start: auto; font-size: 10px; color: var(--wrs-text2); font-variant-numeric: tabular-nums; }
+.wrs-help-body ol { margin: 0 0 6px; padding-inline-start: 18px; }
+.wrs-help-body li { margin-bottom: 3px; }
+.wrs-cons-pays { padding: 5px 7px; border-radius: 6px; background: #e3f2fd; }
+#wrs-np[aria-disabled="true"] { opacity: .5; cursor: help; }
 .wrs-fi-pied { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-top: 1px solid var(--wrs-border); font-size: 11px; color: var(--wrs-text2); }
 `;
 
@@ -2619,8 +3283,10 @@ html[wz-theme="dark"]:not([data-wme-studio]) .overlay-buttons-container :is([dat
         verifierMaj();
 
         const ev = (nom, f) => { try { sdk.Events.on({ eventName: nom, eventHandler: f }); } catch (e) { log('événement ' + nom + ' : ' + e.message); } };
-        ev('wme-map-data-loaded', () => planifier());
-        ev('wme-map-move-end', () => planifier());
+        // Un déplacement est presque toujours suivi d'un chargement de données : la fin du déplacement attend un peu,
+        // pour que les deux ne fassent qu'UNE analyse (mesuré le 15/12/2026 en bêta : deux analyses par déplacement).
+        ev('wme-map-data-loaded', () => planifier(150, 'donnees'));
+        ev('wme-map-move-end', () => planifier(500, 'deplacement'));
         ev('wme-selection-changed', () => {
             // Une sélection faite à la main (hors du segment parcouru) arrête le parcours des contrôles.
             sdk.Editing.getSelection().then(sel => {
@@ -2632,9 +3298,10 @@ html[wz-theme="dark"]:not([data-wme-studio]) .overlay-buttons-container :is([dat
         });
         try {
             sdk.Events.trackDataModelEvents({ dataModelName: 'segments' });
-            ev('wme-data-model-objects-changed', () => planifier(400));
-            ev('wme-data-model-objects-added', () => planifier(400));
-            ev('wme-data-model-objects-removed', () => planifier(400));
+            const modele = raison => () => { versionModele++; planifier(400, raison); };
+            ev('wme-data-model-objects-changed', modele('modifies'));
+            ev('wme-data-model-objects-added', modele('ajoutes'));
+            ev('wme-data-model-objects-removed', modele('retires'));
         } catch (e) { log('suivi des segments : ' + e.message); }
 
         planifier(0);
