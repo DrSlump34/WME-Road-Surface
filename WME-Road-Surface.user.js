@@ -9,7 +9,7 @@
 // @name:he      WME Road Surface
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNOSAyaDZsNyAyMEgyeiIgZmlsbD0iIzNhM2Y0NyIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik05LjI1IDIuN2g1LjVsMi4xIDUuNkg3LjE1eiIgZmlsbD0iI2Q0NzUwZiIvPjxwYXRoIGQ9Ik03LjE1IDguM2g5LjdsMS43NSA0LjlINS40eiIgZmlsbD0iIzlhYTNhYiIvPjxwYXRoIGQ9Ik02LjYgMTAuN2gxMC44TTEyIDguM3YyLjRNOS42IDEwLjd2Mi41TTE0LjQgMTAuN3YyLjUiIHN0cm9rZT0iIzZiNzM3YiIgc3Ryb2tlLXdpZHRoPSIuOCIvPjxwYXRoIGQ9Ik0xMC42IDQuNmguMDFNMTMgNS44aC4wMU0xMS42IDYuOWguMDEiIHN0cm9rZT0iIzdhM2QwNSIgc3Ryb2tlLXdpZHRoPSIxLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMiAxNXYyLjZNMTIgMTkuNnYxLjYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==
 // @namespace    https://github.com/DrSlump34
-// @version      0.06.01
+// @version      0.07.00
 // @description  Shows road surface and road condition (Project Manta) on the map, counts them in the visible area and flags inconsistencies. Read only: it never edits the map. At startup it reads on GitHub its minimum version and its per-country rules; a withdrawn or modified copy does not start. It checks GreasyFork for updates once a day. Nothing about you or the map is sent outside Waze; it only asks the Waze server whether surfaces are published.
 // @description:fr Montre le revêtement et l'état des routes (Project Manta) sur la carte, les compte dans la zone affichée et signale les incohérences. Lecture seule : il ne modifie jamais la carte. Au démarrage, il lit sur GitHub sa version minimale et ses règles par pays ; une version retirée ou modifiée ne démarre pas. Il cherche une mise à jour sur GreasyFork chaque jour. Rien sur vous ni sur la carte ne sort de Waze ; il demande seulement au serveur de Waze si le revêtement est publié.
 // @description:de Zeigt Fahrbahnbelag und Straßenzustand (Project Manta) auf der Karte, zählt sie im sichtbaren Bereich und meldet Widersprüche. Nur lesend: ändert die Karte nie. Beim Start liest es auf GitHub seine Mindestversion und seine Länderregeln; eine zurückgezogene oder veränderte Kopie startet nicht. Einmal täglich sucht es auf GreasyFork nach Updates. Nichts über Sie oder die Karte wird außerhalb von Waze gesendet; es fragt nur beim Waze-Server, ob der Belag dort veröffentlicht ist.
@@ -146,7 +146,7 @@
             hConsignesB: '<ol><li><b>Do not split a segment</b> for a change of surface or condition: choose the value that best describes the whole segment. Judge whether a short section really changes the driving.</li><li><b>When in doubt, stay generic</b> ({P1} or {S8}): without a recent photo, do not guess.</li><li><b>{E1} or {E2}</b>: each community defines it according to local reality.</li><li><b>Pace</b>: after the production release, the staff will support targeted efforts, MapRaids included. Nothing stops you from specifying what you know.</li></ol><p><b>Routing today</b>: paved surfaces count as {P1}; gravel, dirt, sand and {S8} count as the old “Unpaved” box. The condition has no effect yet. Later, routing will use both, after consulting the communities.</p>',
             consPays: (p) => 'Definition of {E1} / {E2} for ' + p + ':',
             hTronconB: '<p><b>Continuous stretch</b>: for an unpaved segment (or one in {E2} condition), the card adds the length of the continuous stretch around it, counted over the segments WME has loaded. The staff says routing looks at continuous unpaved stretches, not at single segments, and the app will warn about long ones. It also helps with “do not split”: 80 m of gravel inside a paved road is an island, not a stretch. The length stops at the first fork and at the edge of the loaded segments, which reach a little beyond the view: “≥” marks a stretch that ends outside the view and may go on beyond.</p>',
-            hMotifsB: 'From zoom 17, each specific surface also gets its material pattern in the outline (joints, bricks, setts, gravel…); generic values and asphalt stay plain. The patterns can be turned off in the settings.',
+            hMotifsB: 'From zoom 17, each specific surface also gets its material pattern in the outline (joints, bricks, setts, gravel…); asphalt stays plain. Generic values are drawn dashed at every zoom, so they can be told apart without relying on color. The patterns can be turned off in the settings.',
             sbHint: 'Shows road surface and road condition (Project Manta) on the map, and flags inconsistencies.',
             secCalque: 'Layer',
             lblCalque: 'Show the layer',
@@ -234,7 +234,7 @@
             tipCtlMauvais: 'A freeway or major highway in Poor condition is rare: check that the damage is lasting. Works are a closure, not a condition.',
             tipCtlCourt: (m) => 'A short segment whose surface differs from both neighbours of the same street, all three specified. Check: a bridge or a ford often has its own surface; elsewhere it may be a slip (under ' + m + ').',
             hCouleursT: 'The colors',
-            hCouleursB: 'Each surface has its own color, drawn as an outline on both sides of the WME road, with a white edge: the WME road (and whatever other scripts draw on it) stays visible in the middle. Poor condition dashes run along the road itself. Paved surfaces are in cool colors (greys, blues, violets), unpaved ones in warm colors (orange, ochre, brown, olive). Poor condition: red dashes edged with white. Paved and unpaved stay distinct for the three common color blindnesses; within one family two surfaces may look alike: the name (card, table) is what counts.',
+            hCouleursB: 'Each surface has its own color, drawn as an outline on both sides of the WME road, with a white edge: the WME road (and whatever other scripts draw on it) stays visible in the middle. Poor condition dashes run along the road itself. Generic values (Paved, Unpaved) have a dashed colored outline. Paved surfaces are in cool colors (greys, blues, violets), unpaved ones in warm colors (orange, ochre, brown, olive). Poor condition: red dashes edged with white. Paved and unpaved stay distinct for the three common color blindnesses; within one family two surfaces may look alike: the name (card, table) is what counts.',
             hCtlT: 'The checks, one by one',
             hFicheT: 'The card on the map',
             hFicheB: '<p>The side panel closes as soon as you select something on the map: the card takes over. It shows the surface and the condition of the selected segment, with the same words as WME, and what this changes for routing today.</p><p>With several segments selected, it gives the breakdown. When you go through the checks, it tells why the segment is flagged and offers <b>Next</b>.</p><p>Close it with <b>×</b>: it comes back at the next selection.</p>',
@@ -294,7 +294,7 @@
             hConsignesB: '<ol><li><b>Ne coupez pas un segment</b> pour un changement de revêtement ou d’état : choisissez la valeur qui décrit le mieux tout le segment. Jugez si un passage court change vraiment la conduite.</li><li><b>Dans le doute, restez générique</b> ({P1} ou {S8}) : sans photo récente, ne devinez pas.</li><li><b>{E1} ou {E2}</b> : chaque communauté le définit selon la réalité locale.</li><li><b>Rythme</b> : après la mise en production, le staff soutiendra des efforts ciblés, MapRaids compris. Rien n’interdit de préciser ce que vous connaissez.</li></ol><p><b>Routage aujourd’hui</b> : les revêtements bitumés comptent comme {P1} ; gravier, terre, sable et {S8} comme l’ancienne case « Non bitumée ». L’état n’a encore aucun effet. Plus tard, le routage tiendra compte des deux, après concertation avec les communautés.</p>',
             consPays: (p) => 'Définition de {E1} / {E2} pour ' + p + ' :',
             hTronconB: '<p><b>Tronçon continu</b> : pour un segment non bitumé (ou en état {E2}), la fiche ajoute la longueur du tronçon continu autour de lui, comptée sur les segments chargés par WME. Le staff l’indique : le routage juge les tronçons non bitumés continus, pas chaque segment, et l’appli avertira des longs tronçons. C’est aussi une aide pour « ne pas couper » : 80 m de gravier au milieu d’une route bitumée font un îlot, pas un tronçon. La longueur s’arrête au premier embranchement et au bord des segments chargés, qui débordent un peu de la vue : « ≥ » signale un tronçon qui finit hors de la vue et peut continuer au-delà.</p>',
-            hMotifsB: 'À partir du zoom 17, chaque revêtement précis reçoit aussi son motif de matière dans le contour (joints, briques, pavés, gravier…) ; les génériques et l’asphalte restent unis. Les motifs se désactivent dans les réglages.',
+            hMotifsB: 'À partir du zoom 17, chaque revêtement précis reçoit aussi son motif de matière dans le contour (joints, briques, pavés, gravier…) ; l’asphalte reste uni. Les génériques sont tracés en tirets à tout zoom, pour les reconnaître sans se fier à la couleur. Les motifs se désactivent dans les réglages.',
             sbHint: 'Montre le revêtement et l’état des routes (Project Manta) sur la carte, et repère les incohérences.',
             secCalque: 'Calque',
             lblCalque: 'Afficher le calque',
@@ -382,7 +382,7 @@
             tipCtlMauvais: 'Une autoroute ou une voie rapide en Mauvais état est rare : vérifiez que la dégradation est durable. Un chantier relève d’une fermeture, pas de l’état.',
             tipCtlCourt: (m) => 'Un segment court dont le revêtement diffère de ses deux voisins de la même rue, tous trois précisés. Vérifiez : un pont, un gué ont souvent leur propre revêtement ; ailleurs, c’est peut-être un oubli (sous ' + m + ').',
             hCouleursT: 'Les couleurs',
-            hCouleursB: 'Chaque revêtement a sa couleur, dessinée en contour de part et d’autre de la route de WME, sur un liseré blanc : la route de WME (et ce qu’y dessinent d’autres scripts) reste visible au milieu. Les tirets du mauvais état courent sur la route elle-même. Les bitumés sont en couleurs froides (gris, bleus, violets), les non bitumés en couleurs chaudes (orange, ocre, brun, olive). Mauvais état : tirets rouges bordés de blanc. Bitumés et non bitumés restent distincts pour les trois daltonismes courants ; à l’intérieur d’une famille, deux revêtements peuvent se ressembler : le nom (fiche, tableau) fait foi.',
+            hCouleursB: 'Chaque revêtement a sa couleur, dessinée en contour de part et d’autre de la route de WME, sur un liseré blanc : la route de WME (et ce qu’y dessinent d’autres scripts) reste visible au milieu. Les tirets du mauvais état courent sur la route elle-même. Les génériques (Bitumé, Non bitumé) ont un contour coloré en tirets. Les bitumés sont en couleurs froides (gris, bleus, violets), les non bitumés en couleurs chaudes (orange, ocre, brun, olive). Mauvais état : tirets rouges bordés de blanc. Bitumés et non bitumés restent distincts pour les trois daltonismes courants ; à l’intérieur d’une famille, deux revêtements peuvent se ressembler : le nom (fiche, tableau) fait foi.',
             hCtlT: 'Les contrôles, un par un',
             hFicheT: 'La fiche sur la carte',
             hFicheB: '<p>Le panneau latéral se ferme dès qu’on sélectionne quelque chose sur la carte : la fiche prend le relais. Elle montre le revêtement et l’état du segment sélectionné, avec les mots de WME, et ce que cela change pour le routage aujourd’hui.</p><p>Avec plusieurs segments sélectionnés, elle donne la répartition. Pendant le parcours des contrôles, elle dit pourquoi le segment est signalé et propose <b>Suivant</b>.</p><p>Fermez-la avec <b>×</b> : elle revient à la sélection suivante.</p>',
@@ -442,7 +442,7 @@
             hConsignesB: '<ol><li><b>Kein Segment teilen</b> wegen eines Belag- oder Zustandswechsels: den Wert wählen, der das ganze Segment am besten beschreibt. Beurteilen Sie, ob ein kurzer Abschnitt das Fahren wirklich verändert.</li><li><b>Im Zweifel allgemein bleiben</b> ({P1} oder {S8}): ohne aktuelles Foto nicht raten.</li><li><b>{E1} oder {E2}</b>: jede Community legt es nach der örtlichen Realität fest.</li><li><b>Tempo</b>: nach dem Produktionsstart unterstützt das Team gezielte Aktionen, MapRaids eingeschlossen. Nichts hindert Sie, anzugeben, was Sie kennen.</li></ol><p><b>Routing heute</b>: befestigte Beläge zählen als {P1}; Schotter, Erde, Sand und {S8} wie das alte Feld „Unbefestigt“. Der Zustand wirkt noch nicht. Später nutzt das Routing beides, nach Abstimmung mit den Communities.</p>',
             consPays: (p) => 'Definition von {E1} / {E2} für ' + p + ':',
             hTronconB: '<p><b>Durchgehender Abschnitt</b>: Bei einem unbefestigten Segment (oder einem im Zustand {E2}) nennt die Infokarte die Länge des durchgehenden Abschnitts darum herum, gezählt über die von WME geladenen Segmente. Laut Team betrachtet das Routing durchgehende unbefestigte Abschnitte, nicht einzelne Segmente, und die App wird vor langen warnen. Es hilft auch bei „nicht teilen“: 80 m Schotter mitten in einer befestigten Straße sind eine Insel, kein Abschnitt. Die Länge endet an der ersten Abzweigung und am Rand der geladenen Segmente, die etwas über die Ansicht hinausreichen: „≥“ kennzeichnet einen Abschnitt, der außerhalb der Ansicht endet und weitergehen kann.</p>',
-            hMotifsB: 'Ab Zoom 17 erhält jeder genaue Belag zusätzlich sein Materialmuster im Rand (Fugen, Ziegel, Pflaster, Schotter…); allgemeine Werte und Asphalt bleiben einfarbig. Die Muster lassen sich in den Einstellungen ausschalten.',
+            hMotifsB: 'Ab Zoom 17 erhält jeder genaue Belag zusätzlich sein Materialmuster im Rand (Fugen, Ziegel, Pflaster, Schotter…); Asphalt bleibt einfarbig. Allgemeine Werte werden in jeder Zoomstufe gestrichelt gezeichnet, damit man sie erkennt, ohne sich auf die Farbe zu verlassen. Die Muster lassen sich in den Einstellungen ausschalten.',
             sbHint: 'Zeigt Fahrbahnbelag und Straßenzustand (Project Manta) auf der Karte und findet Widersprüche.',
             secCalque: 'Ebene',
             lblCalque: 'Ebene anzeigen',
@@ -530,7 +530,7 @@
             tipCtlMauvais: 'Eine Autobahn oder Schnellstraße in schlechtem Zustand ist selten: prüfen, ob der Schaden dauerhaft ist. Eine Baustelle ist eine Sperrung, kein Zustand.',
             tipCtlCourt: (m) => 'Ein kurzes Segment, dessen Belag sich von beiden Nachbarn derselben Straße unterscheidet, alle drei genau angegeben. Prüfen: Eine Brücke oder Furt hat oft einen eigenen Belag; sonst ist es vielleicht ein Versehen (unter ' + m + ').',
             hCouleursT: 'Die Farben',
-            hCouleursB: 'Jeder Belag hat seine Farbe, als Kontur auf beiden Seiten der WME-Straße, mit weißem Rand: die WME-Straße (und was andere Skripte darauf zeichnen) bleibt in der Mitte sichtbar. Die Striche für schlechten Zustand laufen auf der Straße selbst. Befestigte Beläge in kühlen Farben (Grau, Blau, Violett), unbefestigte in warmen Farben (Orange, Ocker, Braun, Oliv). Schlechter Zustand: rote, weiß umrandete Striche. Befestigt und unbefestigt bleiben bei den drei häufigen Farbsehschwächen unterscheidbar; innerhalb einer Familie können sich zwei Beläge ähneln: der Name (Infokarte, Tabelle) zählt.',
+            hCouleursB: 'Jeder Belag hat seine Farbe, als Kontur auf beiden Seiten der WME-Straße, mit weißem Rand: die WME-Straße (und was andere Skripte darauf zeichnen) bleibt in der Mitte sichtbar. Die Striche für schlechten Zustand laufen auf der Straße selbst. Allgemeine Werte haben eine gestrichelte farbige Kontur. Befestigte Beläge in kühlen Farben (Grau, Blau, Violett), unbefestigte in warmen Farben (Orange, Ocker, Braun, Oliv). Schlechter Zustand: rote, weiß umrandete Striche. Befestigt und unbefestigt bleiben bei den drei häufigen Farbsehschwächen unterscheidbar; innerhalb einer Familie können sich zwei Beläge ähneln: der Name (Infokarte, Tabelle) zählt.',
             hCtlT: 'Die Prüfungen im Einzelnen',
             hFicheT: 'Die Infokarte auf der Karte',
             hFicheB: '<p>Der Seitenbereich schließt sich, sobald Sie etwas auf der Karte auswählen: die Infokarte übernimmt. Sie zeigt Belag und Zustand des ausgewählten Segments mit den Worten von WME und was das heute für das Routing ändert.</p><p>Bei mehreren Segmenten zeigt sie die Verteilung. Beim Durchgehen der Prüfungen nennt sie den Grund und bietet <b>Weiter</b> an.</p><p>Mit <b>×</b> schließen: sie kommt bei der nächsten Auswahl wieder.</p>',
@@ -590,7 +590,7 @@
             hConsignesB: '<ol><li><b>No divida un segmento</b> por un cambio de firme o de estado: elija el valor que mejor describa todo el segmento. Juzgue si un tramo corto cambia de verdad la conducción.</li><li><b>En caso de duda, quédese en genérico</b> ({P1} o {S8}): sin foto reciente, no adivine.</li><li><b>{E1} o {E2}</b>: cada comunidad lo define según la realidad local.</li><li><b>Ritmo</b>: tras el paso a producción, el equipo apoyará esfuerzos específicos, MapRaids incluidos. Nada impide precisar lo que usted conoce.</li></ol><p><b>Enrutamiento hoy</b>: los firmes pavimentados cuentan como {P1}; grava, tierra, arena y {S8} como la antigua casilla «Sin pavimentar». El estado aún no tiene efecto. Más adelante, el enrutamiento usará ambos, tras consultar a las comunidades.</p>',
             consPays: (p) => 'Definición de {E1} / {E2} para ' + p + ':',
             hTronconB: '<p><b>Tramo continuo</b>: para un segmento sin pavimentar (o en estado {E2}), la ficha añade la longitud del tramo continuo a su alrededor, contada sobre los segmentos cargados por WME. Según el equipo, el enrutamiento juzga tramos sin pavimentar continuos, no segmentos sueltos, y la app avisará de los largos. También ayuda con «no dividir»: 80 m de grava en medio de una vía pavimentada son una isla, no un tramo. La longitud se detiene en la primera bifurcación y en el borde de los segmentos cargados, que rebasan un poco la vista: «≥» señala un tramo que termina fuera de la vista y puede seguir más allá.</p>',
-            hMotifsB: 'A partir del zoom 17, cada firme preciso recibe además su textura en el contorno (juntas, ladrillos, adoquines, grava…); los genéricos y el asfalto quedan lisos. Las texturas se desactivan en los ajustes.',
+            hMotifsB: 'A partir del zoom 17, cada firme preciso recibe además su textura en el contorno (juntas, ladrillos, adoquines, grava…); el asfalto queda liso. Los genéricos se dibujan a trazos en cualquier zoom, para reconocerlos sin depender del color. Las texturas se desactivan en los ajustes.',
             sbHint: 'Muestra el firme y el estado de las vías (Project Manta) en el mapa y detecta incoherencias.',
             secCalque: 'Capa',
             lblCalque: 'Mostrar la capa',
@@ -678,7 +678,7 @@
             tipCtlMauvais: 'Una autopista o autovía en mal estado es rara: compruebe que el deterioro es duradero. Unas obras son un cierre, no un estado.',
             tipCtlCourt: (m) => 'Un segmento corto cuyo firme difiere de sus dos vecinos de la misma calle, los tres precisados. Compruebe: un puente o un vado suelen tener su propio firme; en otro caso, quizá sea un descuido (menos de ' + m + ').',
             hCouleursT: 'Los colores',
-            hCouleursB: 'Cada firme tiene su color, dibujado como contorno a ambos lados de la vía de WME, con un borde blanco: la vía de WME (y lo que otros scripts dibujan en ella) sigue visible en el centro. Los trazos de mal estado van sobre la propia vía. Los pavimentados van en colores fríos (grises, azules, violetas), los no pavimentados en colores cálidos (naranja, ocre, marrón, oliva). Mal estado: trazos rojos bordeados de blanco. Pavimentados y no pavimentados siguen siendo distintos para los tres daltonismos comunes; dentro de una familia, dos firmes pueden parecerse: el nombre (ficha, tabla) es lo que cuenta.',
+            hCouleursB: 'Cada firme tiene su color, dibujado como contorno a ambos lados de la vía de WME, con un borde blanco: la vía de WME (y lo que otros scripts dibujan en ella) sigue visible en el centro. Los trazos de mal estado van sobre la propia vía. Los genéricos tienen un contorno de color a trazos. Los pavimentados van en colores fríos (grises, azules, violetas), los no pavimentados en colores cálidos (naranja, ocre, marrón, oliva). Mal estado: trazos rojos bordeados de blanco. Pavimentados y no pavimentados siguen siendo distintos para los tres daltonismos comunes; dentro de una familia, dos firmes pueden parecerse: el nombre (ficha, tabla) es lo que cuenta.',
             hCtlT: 'Los controles, uno por uno',
             hFicheT: 'La ficha en el mapa',
             hFicheB: '<p>El panel lateral se cierra en cuanto se selecciona algo en el mapa: la ficha toma el relevo. Muestra el firme y el estado del segmento seleccionado, con las palabras de WME, y lo que eso cambia hoy en el enrutamiento.</p><p>Con varios segmentos seleccionados, da el reparto. Al recorrer los controles, dice por qué se señala el segmento y ofrece <b>Siguiente</b>.</p><p>Ciérrela con <b>×</b>: vuelve en la siguiente selección.</p>',
@@ -738,7 +738,7 @@
             hConsignesB: '<ol><li><b>Non dividere un segmento</b> per un cambio di fondo o di stato: scegli il valore che descrive meglio tutto il segmento. Valuta se un breve tratto cambia davvero la guida.</li><li><b>Nel dubbio, resta generico</b> ({P1} o {S8}): senza foto recente, non indovinare.</li><li><b>{E1} o {E2}</b>: ogni comunità lo definisce secondo la realtà locale.</li><li><b>Ritmo</b>: dopo il rilascio in produzione, lo staff sosterrà sforzi mirati, MapRaid compresi. Niente vieta di precisare ciò che conosci.</li></ol><p><b>Instradamento oggi</b>: i fondi asfaltati contano come {P1}; ghiaia, terra, sabbia e {S8} come la vecchia casella «Non asfaltata». Lo stato non ha ancora effetto. In seguito l’instradamento userà entrambi, dopo aver consultato le comunità.</p>',
             consPays: (p) => 'Definizione di {E1} / {E2} per ' + p + ':',
             hTronconB: '<p><b>Tratto continuo</b>: per un segmento non asfaltato (o in stato {E2}), la scheda aggiunge la lunghezza del tratto continuo intorno a esso, contata sui segmenti caricati da WME. Secondo lo staff, l’instradamento giudica i tratti non asfaltati continui, non i singoli segmenti, e l’app avviserà di quelli lunghi. Aiuta anche con «non dividere»: 80 m di ghiaia in mezzo a una strada asfaltata sono un’isola, non un tratto. La lunghezza si ferma al primo bivio e al bordo dei segmenti caricati, che vanno un po’ oltre la vista: «≥» indica un tratto che finisce fuori vista e può proseguire oltre.</p>',
-            hMotifsB: 'Dallo zoom 17, ogni fondo preciso riceve anche il suo motivo nel contorno (giunti, mattoni, cubetti, ghiaia…); i generici e l’asfalto restano uniti. I motivi si disattivano nelle impostazioni.',
+            hMotifsB: 'Dallo zoom 17, ogni fondo preciso riceve anche il suo motivo nel contorno (giunti, mattoni, cubetti, ghiaia…); l’asfalto resta in tinta unita. I generici sono tracciati a tratteggio a ogni livello di zoom, per riconoscerli senza affidarsi al colore. I motivi si disattivano nelle impostazioni.',
             sbHint: 'Mostra il fondo stradale e lo stato delle strade (Project Manta) sulla mappa e trova le incoerenze.',
             secCalque: 'Livello',
             lblCalque: 'Mostra il livello',
@@ -826,7 +826,7 @@
             tipCtlMauvais: 'Un’autostrada o superstrada in cattivo stato è rara: verifica che il degrado sia duraturo. Un cantiere è una chiusura, non uno stato.',
             tipCtlCourt: (m) => 'Un segmento corto il cui fondo differisce dai due vicini della stessa via, tutti e tre precisati. Verifica: un ponte o un guado hanno spesso un fondo proprio; altrove forse è una svista (sotto ' + m + ').',
             hCouleursT: 'I colori',
-            hCouleursB: 'Ogni fondo ha il suo colore, disegnato come contorno ai due lati della strada di WME, con un bordo bianco: la strada di WME (e ciò che altri script vi disegnano) resta visibile al centro. I trattini del cattivo stato corrono sulla strada stessa. Gli asfaltati in colori freddi (grigi, blu, viola), i non asfaltati in colori caldi (arancio, ocra, marrone, oliva). Cattivo stato: trattini rossi bordati di bianco. Asfaltati e non asfaltati restano distinti per i tre daltonismi più comuni; all’interno di una famiglia due fondi possono somigliarsi: fa fede il nome (scheda, tabella).',
+            hCouleursB: 'Ogni fondo ha il suo colore, disegnato come contorno ai due lati della strada di WME, con un bordo bianco: la strada di WME (e ciò che altri script vi disegnano) resta visibile al centro. I trattini del cattivo stato corrono sulla strada stessa. I generici hanno un contorno colorato tratteggiato. Gli asfaltati in colori freddi (grigi, blu, viola), i non asfaltati in colori caldi (arancio, ocra, marrone, oliva). Cattivo stato: trattini rossi bordati di bianco. Asfaltati e non asfaltati restano distinti per i tre daltonismi più comuni; all’interno di una famiglia due fondi possono somigliarsi: fa fede il nome (scheda, tabella).',
             hCtlT: 'I controlli, uno per uno',
             hFicheT: 'La scheda sulla mappa',
             hFicheB: '<p>Il pannello laterale si chiude appena si seleziona qualcosa sulla mappa: la scheda prende il suo posto. Mostra il fondo e lo stato del segmento selezionato, con le parole di WME, e cosa cambia oggi per l’instradamento.</p><p>Con più segmenti selezionati, dà la ripartizione. Durante il giro dei controlli, dice perché il segmento è segnalato e propone <b>Successivo</b>.</p><p>Chiudila con <b>×</b>: torna alla selezione seguente.</p>',
@@ -886,7 +886,7 @@
             hConsignesB: '<ol><li><b>Não divida um segmento</b> por mudança de pavimento ou condição: escolha o valor que melhor descreve o segmento inteiro. Avalie se um trecho curto muda de fato a condução.</li><li><b>Na dúvida, fique no genérico</b> ({P1} ou {S8}): sem foto recente, não adivinhe.</li><li><b>{E1} ou {E2}</b>: cada comunidade o define conforme a realidade local.</li><li><b>Ritmo</b>: após a liberação em produção, a equipe apoiará esforços direcionados, MapRaids incluídos. Nada impede de especificar o que você conhece.</li></ol><p><b>Roteamento hoje</b>: as superfícies pavimentadas contam como {P1}; cascalho, terra, areia e {S8} como a antiga caixa “Não pavimentada”. A condição ainda não tem efeito. Mais tarde, o roteamento usará os dois, após consulta às comunidades.</p>',
             consPays: (p) => 'Definição de {E1} / {E2} para ' + p + ':',
             hTronconB: '<p><b>Trecho contínuo</b>: para um segmento não pavimentado (ou em condição {E2}), a ficha acrescenta a extensão do trecho contínuo ao redor, contada nos segmentos carregados pelo WME. Segundo a equipe, o roteamento avalia trechos não pavimentados contínuos, não segmentos isolados, e o app avisará sobre os longos. Também ajuda no “não dividir”: 80 m de cascalho no meio de uma via pavimentada são uma ilha, não um trecho. O comprimento para na primeira bifurcação e na borda dos segmentos carregados, que passam um pouco da vista: “≥” indica um trecho que termina fora da vista e pode continuar além.</p>',
-            hMotifsB: 'A partir do zoom 17, cada pavimento preciso recebe também sua textura no contorno (juntas, tijolos, paralelepípedos, cascalho…); os genéricos e o asfalto ficam lisos. As texturas podem ser desativadas nas configurações.',
+            hMotifsB: 'A partir do zoom 17, cada pavimento preciso recebe também sua textura no contorno (juntas, tijolos, paralelepípedos, cascalho…); o asfalto fica liso. Os genéricos são desenhados tracejados em qualquer zoom, para reconhecê-los sem depender da cor. As texturas podem ser desativadas nas configurações.',
             sbHint: 'Mostra o tipo de pavimento e a condição das vias (Project Manta) no mapa e aponta incoerências.',
             secCalque: 'Camada',
             lblCalque: 'Mostrar a camada',
@@ -974,7 +974,7 @@
             tipCtlMauvais: 'Uma rodovia expressa ou principal em condição ruim é rara: confira se o desgaste é duradouro. Obras são um fechamento, não uma condição.',
             tipCtlCourt: (m) => 'Um segmento curto cujo pavimento difere dos dois vizinhos da mesma rua, os três especificados. Confira: uma ponte ou um vau costumam ter pavimento próprio; fora isso, talvez seja um descuido (abaixo de ' + m + ').',
             hCouleursT: 'As cores',
-            hCouleursB: 'Cada pavimento tem sua cor, desenhada como contorno dos dois lados da via do WME, com borda branca: a via do WME (e o que outros scripts desenham nela) continua visível no meio. Os traços de condição ruim correm sobre a própria via. Os pavimentados em cores frias (cinzas, azuis, violetas), os não pavimentados em cores quentes (laranja, ocre, marrom, oliva). Condição ruim: traços vermelhos com borda branca. Pavimentados e não pavimentados continuam distintos para os três daltonismos comuns; dentro de uma família, dois pavimentos podem se parecer: vale o nome (ficha, tabela).',
+            hCouleursB: 'Cada pavimento tem sua cor, desenhada como contorno dos dois lados da via do WME, com borda branca: a via do WME (e o que outros scripts desenham nela) continua visível no meio. Os traços de condição ruim correm sobre a própria via. Os genéricos têm um contorno colorido tracejado. Os pavimentados em cores frias (cinzas, azuis, violetas), os não pavimentados em cores quentes (laranja, ocre, marrom, oliva). Condição ruim: traços vermelhos com borda branca. Pavimentados e não pavimentados continuam distintos para os três daltonismos comuns; dentro de uma família, dois pavimentos podem se parecer: vale o nome (ficha, tabela).',
             hCtlT: 'As verificações, uma a uma',
             hFicheT: 'A ficha no mapa',
             hFicheB: '<p>O painel lateral fecha assim que algo é selecionado no mapa: a ficha assume. Ela mostra o pavimento e a condição do segmento selecionado, com as palavras do WME, e o que isso muda hoje no roteamento.</p><p>Com vários segmentos selecionados, dá a distribuição. Ao percorrer as verificações, diz por que o segmento foi apontado e oferece <b>Próximo</b>.</p><p>Feche-a com <b>×</b>: ela volta na próxima seleção.</p>',
@@ -1034,7 +1034,7 @@
             hConsignesB: '<ol><li><b>Não divida um segmento</b> por uma mudança de pavimento ou de estado: escolha o valor que melhor descreve todo o segmento. Avalie se um troço curto muda realmente a condução.</li><li><b>Na dúvida, fique no genérico</b> ({P1} ou {S8}): sem fotografia recente, não adivinhe.</li><li><b>{E1} ou {E2}</b>: cada comunidade define-o de acordo com a realidade local.</li><li><b>Ritmo</b>: após a passagem a produção, a equipa apoiará esforços direcionados, MapRaids incluídos. Nada impede de especificar o que conhece.</li></ol><p><b>Encaminhamento hoje</b>: as superfícies pavimentadas contam como {P1}; gravilha, terra, areia e {S8} como a antiga caixa «Não pavimentada». O estado ainda não tem efeito. Mais tarde, o encaminhamento usará ambos, após consulta às comunidades.</p>',
             consPays: (p) => 'Definição de {E1} / {E2} para ' + p + ':',
             hTronconB: '<p><b>Troço contínuo</b>: para um segmento não pavimentado (ou em estado {E2}), a ficha acrescenta a extensão do troço contínuo à sua volta, contada nos segmentos carregados pelo WME. Segundo a equipa, o encaminhamento avalia troços não pavimentados contínuos, não segmentos isolados, e a app avisará dos longos. Também ajuda no «não dividir»: 80 m de gravilha a meio de uma estrada pavimentada são uma ilha, não um troço. O comprimento para na primeira bifurcação e no limite dos segmentos carregados, que ultrapassam um pouco a vista: «≥» indica um troço que termina fora da vista e pode continuar para lá.</p>',
-            hMotifsB: 'A partir do zoom 17, cada pavimento preciso recebe também a sua textura no contorno (juntas, tijolos, calçada, gravilha…); os genéricos e o asfalto ficam lisos. As texturas desativam-se nas definições.',
+            hMotifsB: 'A partir do zoom 17, cada pavimento preciso recebe também a sua textura no contorno (juntas, tijolos, calçada, gravilha…); o asfalto fica liso. Os genéricos são desenhados a tracejado em qualquer zoom, para os reconhecer sem depender da cor. As texturas desativam-se nas definições.',
             sbHint: 'Mostra o pavimento e o estado das estradas (Project Manta) no mapa e assinala incoerências.',
             secCalque: 'Camada',
             lblCalque: 'Mostrar a camada',
@@ -1122,7 +1122,7 @@
             tipCtlMauvais: 'Uma autoestrada ou via rápida em mau estado é rara: verifique se a degradação é duradoura. Obras são um corte, não um estado.',
             tipCtlCourt: (m) => 'Um segmento curto cujo pavimento difere dos dois vizinhos da mesma rua, os três especificados. Verifique: uma ponte ou um vau têm muitas vezes pavimento próprio; fora isso, talvez seja um lapso (abaixo de ' + m + ').',
             hCouleursT: 'As cores',
-            hCouleursB: 'Cada pavimento tem a sua cor, desenhada como contorno dos dois lados da via do WME, com orla branca: a via do WME (e o que outros scripts nela desenham) mantém-se visível ao meio. Os traços de mau estado correm sobre a própria via. Os pavimentados em cores frias (cinzentos, azuis, violetas), os não pavimentados em cores quentes (laranja, ocre, castanho, azeitona). Mau estado: traços vermelhos orlados de branco. Pavimentados e não pavimentados mantêm-se distintos para os três daltonismos comuns; dentro de uma família, dois pavimentos podem parecer-se: vale o nome (ficha, tabela).',
+            hCouleursB: 'Cada pavimento tem a sua cor, desenhada como contorno dos dois lados da via do WME, com orla branca: a via do WME (e o que outros scripts nela desenham) mantém-se visível ao meio. Os traços de mau estado correm sobre a própria via. Os genéricos têm um contorno colorido tracejado. Os pavimentados em cores frias (cinzentos, azuis, violetas), os não pavimentados em cores quentes (laranja, ocre, castanho, azeitona). Mau estado: traços vermelhos orlados de branco. Pavimentados e não pavimentados mantêm-se distintos para os três daltonismos comuns; dentro de uma família, dois pavimentos podem parecer-se: vale o nome (ficha, tabela).',
             hCtlT: 'As verificações, uma a uma',
             hFicheT: 'A ficha no mapa',
             hFicheB: '<p>O painel lateral fecha-se assim que algo é selecionado no mapa: a ficha toma o lugar. Mostra o pavimento e o estado do segmento selecionado, com as palavras do WME, e o que isso muda hoje no encaminhamento.</p><p>Com vários segmentos selecionados, dá a distribuição. Ao percorrer as verificações, diz porque o segmento foi assinalado e propõe <b>Seguinte</b>.</p><p>Feche-a com <b>×</b>: volta na seleção seguinte.</p>',
@@ -1182,7 +1182,7 @@
             hConsignesB: '<ol><li><b>אל תפצלו מקטע</b> בגלל שינוי בפני הכביש או במצב: בחרו את הערך שמתאר הכי טוב את כל המקטע. שקלו אם קטע קצר באמת משנה את הנהיגה.</li><li><b>במקרה של ספק, הישארו בכללי</b> ({P1} או {S8}): בלי תמונה עדכנית, אל תנחשו.</li><li><b>{E1} או {E2}</b>: כל קהילה מגדירה זאת לפי המציאות המקומית.</li><li><b>קצב</b>: אחרי ההשקה בייצור, הצוות יתמוך במאמצים ממוקדים, כולל מיפויים (MapRaids). שום דבר לא מונע מכם לפרט את מה שאתם מכירים.</li></ol><p><b>הניווט היום</b>: פני כביש סלולים נחשבים {P1}; חצץ, עפר, חול ו-{S8} כמו התיבה הישנה „לא סלול“. למצב עדיין אין השפעה. בהמשך הניווט ישתמש בשניהם, אחרי התייעצות עם הקהילות.</p>',
             consPays: (p) => 'הגדרת {E1} / {E2} עבור ' + p + ':',
             hTronconB: '<p><b>קטע רציף</b>: עבור מקטע לא סלול (או במצב {E2}), הכרטיס מוסיף את אורך הקטע הרציף סביבו, כפי שנספר במקטעים ש-WME טען. לדברי הצוות, הניווט בוחן קטעים לא סלולים רציפים, לא מקטעים בודדים, והאפליקציה תזהיר מפני ארוכים. זה עוזר גם ב„לא לפצל“: 80 מ\' חצץ באמצע כביש סלול הם אי, לא קטע. האורך נעצר בצומת הראשון ובקצה המקטעים שנטענו, שחורגים מעט מהתצוגה: „≥“ מסמן קטע שמסתיים מחוץ לתצוגה ועשוי להימשך הלאה.</p>',
-            hMotifsB: 'מזום 17, כל פני כביש מדויקים מקבלים גם את דוגמת החומר שלהם בקו המתאר (תפרים, לבנים, אבני ריצוף, חצץ…); הערכים הכלליים והאספלט נשארים אחידים. ניתן לכבות את הדוגמאות בהגדרות.',
+            hMotifsB: 'מזום 17, כל פני כביש מדויקים מקבלים גם את דוגמת החומר שלהם בקו המתאר (תפרים, לבנים, אבני ריצוף, חצץ…); האספלט נשאר אחיד. הערכים הכלליים מצוירים בקו מקווקו בכל זום, כדי לזהות אותם בלי להסתמך על הצבע. ניתן לכבות את הדוגמאות בהגדרות.',
             sbHint: 'מציג את סוג פני הכביש ואת מצב הדרך (Project Manta) על המפה ומאתר חוסר עקביות.',
             secCalque: 'שכבה',
             lblCalque: 'הצגת השכבה',
@@ -1270,7 +1270,7 @@
             tipCtlMauvais: 'כביש מהיר או ראשי במצב גרוע הוא נדיר: בדקו שהנזק מתמשך. עבודות הן סגירה, לא מצב.',
             tipCtlCourt: (m) => 'מקטע קצר שפני הכביש שלו שונים משני שכניו באותו רחוב, שלושתם מפורטים. בדקו: לגשר או למעבר מים יש לרוב פני כביש משלהם; במקום אחר זו אולי טעות (מתחת ל-' + m + ').',
             hCouleursT: 'הצבעים',
-            hCouleursB: 'לכל סוג פני כביש צבע משלו, המצויר כמתאר משני צדי הכביש של WME, עם שוליים לבנים: הכביש של WME (ומה שסקריפטים אחרים מציירים עליו) נשאר גלוי באמצע. קווי המצב הגרוע עוברים על הכביש עצמו. סלולים בצבעים קרים (אפורים, כחולים, סגולים), לא סלולים בצבעים חמים (כתום, אוקר, חום, זית). מצב גרוע: קווים אדומים עם שוליים לבנים. סלול ולא סלול נשארים נבדלים בשלושת סוגי עיוורון הצבעים הנפוצים; בתוך אותה משפחה שני סוגים עשויים להיראות דומים: השם (כרטיס, טבלה) הוא הקובע.',
+            hCouleursB: 'לכל סוג פני כביש צבע משלו, המצויר כמתאר משני צדי הכביש של WME, עם שוליים לבנים: הכביש של WME (ומה שסקריפטים אחרים מציירים עליו) נשאר גלוי באמצע. קווי המצב הגרוע עוברים על הכביש עצמו. לערכים הכלליים יש קו מתאר צבעוני מקווקו. סלולים בצבעים קרים (אפורים, כחולים, סגולים), לא סלולים בצבעים חמים (כתום, אוקר, חום, זית). מצב גרוע: קווים אדומים עם שוליים לבנים. סלול ולא סלול נשארים נבדלים בשלושת סוגי עיוורון הצבעים הנפוצים; בתוך אותה משפחה שני סוגים עשויים להיראות דומים: השם (כרטיס, טבלה) הוא הקובע.',
             hCtlT: 'הבדיקות, אחת אחת',
             hFicheT: 'הכרטיס על המפה',
             hFicheB: '<p>הלוח הצדדי נסגר ברגע שבוחרים משהו במפה: הכרטיס מחליף אותו. הוא מציג את פני הכביש ואת המצב של המקטע הנבחר, במילים של WME, ומה זה משנה היום לניווט.</p><p>כשנבחרים כמה מקטעים, הוא מציג את ההתפלגות. בזמן מעבר על הבדיקות, הוא מסביר למה המקטע מסומן ומציע <b>הבא</b>.</p><p>סגרו אותו עם <b>×</b>: הוא יחזור בבחירה הבאה.</p>',
@@ -1331,8 +1331,8 @@
     // Motifs de matière (0.04, maquette validée le 15/12/2026) : un trait de MÊME largeur que la bande de couleur, en
     // tirets, posé sur elle et sous la route de WME : seuls ses bords se voient, de part et d'autre de la route. Une
     // entité de plus par segment, et seulement à partir du zoom 17. Le premier nombre est le trait DESSINÉ (joint,
-    // grain), le second le fond de couleur laissé visible. Les génériques (Bitumé, Non bitumé) et l'asphalte, surface
-    // lisse de référence, restent unis. WME rend un motif chiffré tel quel, en pixels (relevé le 13/12/2026).
+    // grain), le second le fond de couleur laissé visible. Les génériques (Bitumé, Non bitumé) n'ont pas de motif mais
+    // un contour en tirets (TIRET_GEN, à tout zoom) ; l'asphalte, surface lisse de référence, reste uni. WME rend un motif chiffré tel quel, en pixels (relevé le 13/12/2026).
     const MOTIFS = {
         3: ['1.5 14', '#ffffff'],                     // béton : dalles et joints
         4: ['1 2', '#9fd0f0'],                        // enduit : gravillons fins
@@ -1340,10 +1340,15 @@
         6: ['1.2 2.6', '#ffffff'],                    // pavé taillé : petits blocs réguliers
         7: ['1.4 3.5 1.4 2.2 1.4 4.2', '#ffffff'],    // pierres arrondies : irrégulier
         9: ['1.3 2.4', '#f6e7a8'],                    // gravier
-        10: ['7 5', '#9c6a45'],                       // terre : taches
+        10: ['7 5', '#b07c52'],                       // terre : taches (3,79:1 sur la bande, au lieu de 2,95)
         11: ['1 1.8', '#f2eeb0'],                     // sable fin
     };
     const ZOOM_MOTIFS = 17;
+    const TIRET_GEN = '14 6';
+    // La puce d'un revêtement, comme sur la carte : les génériques en tirets.
+    const fondPuce = s => generique(+s) ? `repeating-linear-gradient(90deg,${COULEURS[s]} 0 6px,#ffffff 6px 8px)` : COULEURS[s];
+    // Barre de précision : des couleurs ABSENTES du calque (un même orange y disait « précisé » et, sur la carte, « générique »).
+    const BARRE = { pb: '#144752', pnb: '#854c0f', gen: '#b8c2cc' };
     // Types qui ne portent pas de circulation : le staff leur donne des valeurs « sans effet sur le routage » (412264,
     // 16/09/2026). Ils ne comptent ni dans la précision de la zone ni dans un tronçon continu.
     // 5 sentier, 9 allée piétonne, 10 passerelle, 15 ferry, 16 escalier, 18 voie ferrée, 19 piste d'aéroport.
@@ -1850,7 +1855,7 @@
             ep: ctx => epaisseur(ctx.feature.properties, Number(ctx.zoomLevel) || 18),
             tiret: ctx => ctx.feature.properties.d,
             // Un motif en tirets se dessine à bouts carrés : arrondis, ses traits fins devenaient des pastilles.
-            bout: ctx => ctx.feature.properties.k === 'm' ? 'butt' : 'round',
+            bout: ctx => ctx.feature.properties.k === 'm' || (ctx.feature.properties.k === 's' && ctx.feature.properties.d !== 'solid') ? 'butt' : 'round',
         },
         styleRules: [{ style: { strokeColor: '${coul}', strokeWidth: '${ep}', strokeDashstyle: '${tiret}', strokeOpacity: 1, strokeLinecap: '${bout}', pointerEvents: 'none' } }],
     };
@@ -1918,7 +1923,9 @@
         // L'épaisseur se calcule au dessin selon le zoom (epaisseur) : le trait porte son type de route.
         if (a.couleur) {
             c.push({ type: 'Feature', id: 'wrs-l-' + s.id, geometry: s.geometry, properties: { c: '#ffffff', k: 'l', rt: s.roadType, d: 'solid' } });
-            c.push({ type: 'Feature', id: 'wrs-s-' + s.id, geometry: s.geometry, properties: { c: a.couleur, k: 's', rt: s.roadType, d: 'solid' } });
+            // Les génériques (Bitumé, Non bitumé) en tirets, à tout zoom : un indice qui ne dépend pas de la couleur
+            // (8 et 9 se confondent en protanopie ; décision de l'auteur, 15/12/2026).
+            c.push({ type: 'Feature', id: 'wrs-s-' + s.id, geometry: s.geometry, properties: { c: a.couleur, k: 's', rt: s.roadType, d: generique(s.surface) ? TIRET_GEN : 'solid' } });
         }
         if (a.motif) m.push({ type: 'Feature', id: 'wrs-m-' + s.id, geometry: s.geometry, properties: { c: a.motif[1], k: 'm', rt: s.roadType, d: a.motif[0] } });
         // Tirets rouges bordés de blanc : rouge seul sur orange (non bitumé) ne se voyait pas (essai en bêta, 13/12).
@@ -2202,7 +2209,7 @@
             // La famille entre parenthèses, avec le mot de WME (Bitumé / Non bitumé), sauf pour ces deux génériques.
             const fam = s.surface === 1 || s.surface === 8 ? '' : ' (' + nomSurface(nonBitume(s.surface) ? 8 : 1) + ')';
             corps = `<dl class="wrs-fi-dl"><dt>${esc(t('ficheType'))}</dt><dd><bdi>${esc(nomType(s.roadType))}</bdi></dd>` +
-                `<dt>${esc(t('ficheRev'))}</dt><dd><span class="wrs-puce" style="background:${COULEURS[s.surface]}"></span><bdi>${esc(nomSurface(s.surface) + fam)}</bdi></dd>` +
+                `<dt>${esc(t('ficheRev'))}</dt><dd><span class="wrs-puce" style="background:${fondPuce(s.surface)}"></span><bdi>${esc(nomSurface(s.surface) + fam)}</bdi></dd>` +
                 `<dt>${esc(t('ficheEtat'))}</dt><dd>${s.cond === 2 ? '<span class="wrs-puce wrs-puce-mauvais"></span>' : ''}${esc(s.cond ? nomEtat(s.cond) : '?')}</dd></dl>` +
                 // Chemin de terre, sentier et voies non routières : leur routage est celui de leur type (staff, 412264 #1).
                 `<p class="wrs-fi-effet">${esc(s.roadType === 8 || s.roadType === 5 || NON_ROUTIERS.has(s.roadType) ? t('ficheEffetType', nomType(s.roadType)) : (analyse.alertes.drapeau || []).includes(s.id) ? t('ficheEffetIncertain') : nonBitume(s.surface) ? t('ficheEffetNb') : t('ficheEffetAucun'))}</p>`;
@@ -2458,7 +2465,7 @@
             };
             const ligne = (puce, nom, v, cle) => `<tr class="${v.n ? '' : 'wrs-zero'}${cle && opts.masques.includes(cle) ? ' wrs-masque' : ''}${cle && effetLeg(cle) ? ' wrs-clic' : ''}"${cle ? ` data-legligne="${cle}"` : ''}><td class="wrs-o">${cle ? oeil(cle, nom.replace(/<[^>]*>/g, '')) : ''}</td><td>${puce}<bdi>${nom}</bdi></td><td class="wrs-n">${fmtNb(v.n, 0)}</td><td class="wrs-km">${v.n ? fmtKm(v.m) : '—'}</td></tr>`;
             const fam = txt => `<tr class="wrs-fam"><td colspan="4">${esc(txt)}</td></tr>`;
-            const puce = s => `<span class="wrs-puce" style="background:${COULEURS[s]}"></span>`;
+            const puce = s => `<span class="wrs-puce" style="background:${fondPuce(s)}"></span>`;
             const nomLeg = s => esc(nomSurface(s)) + (s === 1 || s === 8 ? ` <i class="wrs-gen">(${esc(t('generique'))})</i>` : '');
             let h = '<table class="wrs-leg">';
             [t('famPaved'), t('famUnpaved')].forEach((f, i) => { h += fam(f); for (const s of ORDRE_LEG[i]) h += ligne(puce(s), nomLeg(s), st.surf[s], String(s)); });
@@ -2488,6 +2495,8 @@
         const b = panneau.querySelector('#wrs-suivant');
         // aria-disabled et non disabled : un bouton désactivé n'affiche pas son infobulle, qui dit POURQUOI.
         b.setAttribute('aria-disabled', String(!tot));
+        // Un seul bouton plein, et seulement quand il mène quelque part (décision de l'auteur, 15/12/2026).
+        b.classList.toggle('wrs-btn', !!tot); b.classList.toggle('wrs-btn-sec', !tot);
         b.title = tot ? t('tipSuivant') : etat === 'ok' ? t('ctlAucun') : som.textContent || t('zoneVide');
         const csvB = panneau.querySelector('#wrs-csv');
         if (csvB) csvB.disabled = !(etat === 'ok' && st && st.n);
@@ -2527,10 +2536,10 @@
         // … ni à 0 % dès qu'un revêtement est précisé : l'effort des premiers éditeurs doit se voir.
         const pctTxt = pct === 0 && p.pb[u] + p.pnb[u] > 0 ? '<\u00A0' + fmtPct(1) : fmtPct(pct);
         const val = v => opts.unite === 'seg' ? fmtNb(v.n, 0) : fmtKm(v.m);
-        const barre = [['pb', '#046db2'], ['pnb', '#d4750f'], ['gen', '#b8c2cc']].map(([k, c]) => `<span style="width:${pc(p[k][u]).toFixed(2)}%;background:${c}"></span>`).join('');
+        const barre = [['pb', BARRE.pb], ['pnb', BARRE.pnb], ['gen', BARRE.gen]].map(([k, c]) => `<span style="width:${pc(p[k][u]).toFixed(2)}%;background:${c}"></span>`).join('');
         const lg = (k, c, cle) => `<li><span class="wrs-pastille" style="background:${c}"></span>${esc(t(cle))}<b>${val(p[k])}</b></li>`;
         poser(el, `<div class="wrs-prec"><div class="wrs-prec-tete"><b>${esc(pctTxt)}</b><span>${esc(t(opts.unite === 'seg' ? 'precLibSeg' : 'precLibKm'))}</span></div>` +
-            `<div class="wrs-prec-barre" role="img" aria-label="${esc(pctTxt)}">${barre}</div><ul class="wrs-prec-lg">${lg('pb', '#046db2', 'precPb')}${lg('pnb', '#d4750f', 'precPnb')}${lg('gen', '#b8c2cc', 'precGen')}</ul>` +
+            `<div class="wrs-prec-barre" role="img" aria-label="${esc(pctTxt)}">${barre}</div><ul class="wrs-prec-lg">${lg('pb', BARRE.pb, 'precPb')}${lg('pnb', BARRE.pnb, 'precPnb')}${lg('gen', BARRE.gen, 'precGen')}</ul>` +
             `<p class="wrs-sb-hint">${esc(t('precHint'))}</p></div>`);
     }
 
@@ -2539,7 +2548,7 @@
     function rendreGuide(corps) {
         if (corps._wrs) return;
         poser(corps, tH('hGuideB') + '<div class="wrs-guide">' + GUIDE.map(([s, cle, chemin], i) =>
-            `<figure class="wrs-carte"><img src="${PHOTOS + chemin}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption><span class="wrs-puce" style="background:${COULEURS[s]}"></span><b><bdi>${esc(nomSurface(s))}</bdi></b><span class="wrs-rang">${i + 1}/${GUIDE.length}</span><p>${esc(t(cle))}</p></figcaption></figure>`).join('') +
+            `<figure class="wrs-carte"><img src="${PHOTOS + chemin}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption><span class="wrs-puce" style="background:${fondPuce(s)}"></span><b><bdi>${esc(nomSurface(s))}</bdi></b><span class="wrs-rang">${i + 1}/${GUIDE.length}</span><p>${esc(t(cle))}</p></figcaption></figure>`).join('') +
             `</div><p class="wrs-sb-hint">${esc(t('guideSource'))}</p>`);
     }
 
@@ -2574,7 +2583,7 @@
             panneau.querySelector('[data-corps="limites"]').innerHTML = tH('hLimitesB');
             // Les couleurs : la phrase, puis chaque revêtement avec sa couleur et le nom que WME lui donne.
             panneau.querySelector('[data-corps="couleurs"]').innerHTML = '<p>' + tH('hCouleursB') + '</p><p>' + tH('hMotifsB') + '</p><table class="wrs-help-table">' +
-                Object.keys(SURFACES).map(k => `<tr><td><span class="wrs-puce" style="background:${COULEURS[k]}"></span></td><td><bdi>${esc(nomSurface(+k))}</bdi></td></tr>`).join('') +
+                Object.keys(SURFACES).map(k => `<tr><td><span class="wrs-puce" style="background:${fondPuce(k)}"></span></td><td><bdi>${esc(nomSurface(+k))}</bdi></td></tr>`).join('') +
                 `<tr><td><span class="wrs-puce wrs-puce-mauvais"></span></td><td><bdi>${esc(nomEtat(2))}</bdi></td></tr></table>`;
             majRendre();
             rendreOnglet();
@@ -2673,7 +2682,7 @@
 #wrs-fab-wrap:hover { box-shadow: 0 3px 10px rgba(0,0,0,.4); }
 #wrs-fab-btn { background: none; border: none; padding: 0; margin: 0; cursor: inherit; display: flex; align-items: center;
     justify-content: center; width: 100%; height: 100%; border-radius: 50%; }
-#wrs-fab-btn.actif { background: #e3f2fd; }
+#wrs-fab-btn.actif { background: #e3f2fd; box-shadow: inset 0 0 0 2px var(--wrs-blue-dk); }
 #wrs-fab-btn:focus-visible { outline: 2px solid var(--wrs-blue); outline-offset: 2px; }
 #wrs-sidebar h2 { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--wrs-blue-btn); margin: 0 0 8px; }
 #wrs-sidebar h2 .wrs-sb-ico { display: inline-flex; }
@@ -2696,7 +2705,8 @@
 .wrs-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
 .wrs-mode { height: auto; min-height: 0; margin: 0; padding: 3px 8px; border: 1px solid var(--wrs-border); border-radius: 50px; background: var(--wrs-surface); color: var(--wrs-text); font: 600 11px 'Rubik','Open Sans',sans-serif; cursor: pointer; }
 .wrs-mode:hover { background: #eef4fb; }
-.wrs-mode.on { background: var(--wrs-blue-btn); border-color: var(--wrs-blue-btn); color: #fff; }
+/* Pilule choisie : fond bleu pâle, texte et bord bleus (charte commune : un seul bouton plein par écran). */
+.wrs-mode.on { background: #e3f2fd; border-color: #1565c0; color: #1565c0; }
 .wrs-leg { width: 100%; border-collapse: collapse; font-size: 11px; }
 .wrs-leg td { padding: 2px 3px; border-bottom: 1px solid #eef1f4; }
 .wrs-leg td.wrs-n { text-align: end; font-variant-numeric: tabular-nums; color: var(--wrs-text2); width: 44px; }
@@ -2779,12 +2789,12 @@
 .wrs-prec-tete { display: flex; align-items: baseline; gap: 8px; }
 .wrs-prec-tete b { font-size: 20px; color: var(--wrs-blue-btn); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .wrs-prec-tete span { font-size: 11px; color: var(--wrs-text2); line-height: 1.35; }
-.wrs-prec-barre { display: flex; height: 8px; margin: 6px 0; border-radius: 4px; overflow: hidden; background: #eef1f4; }
+.wrs-prec-barre { --wrs-piste: #eef1f4; display: flex; height: 8px; margin: 6px 0; border-radius: 4px; overflow: hidden; background: var(--wrs-piste); }
 .wrs-prec-barre span { display: block; height: 100%; }
 .wrs-prec-lg { list-style: none; margin: 0 0 5px; padding: 0; }
 .wrs-prec-lg li { display: flex; align-items: center; gap: 6px; font-size: 11px; padding: 1px 0; }
 .wrs-prec-lg li b { margin-inline-start: auto; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.wrs-pastille { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+.wrs-pastille { --wrs-halo: #ffffff; width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; box-shadow: 0 0 0 1px var(--wrs-halo); }
 .wrs-leg-outils { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin-bottom: 3px; }
 .wrs-lien { height: auto; min-height: 0; margin: 0; padding: 0; border: 0; background: none; color: var(--wrs-blue-dk); font: 600 11px 'Rubik','Open Sans',sans-serif; cursor: pointer; }
 .wrs-lien:hover { text-decoration: underline; }
@@ -3158,7 +3168,7 @@
     // ==/WRS-SOMBRE==
 
     const _vmBloque = async () => { const j = await _vmVerdict(); if (j) { _vmBandeau(j); return true; } return false; };
-    // >>> DSX-DOCK 1.0.9 — rangement partagé des boutons de carte des scripts de DrSlump34.
+    // >>> DSX-DOCK 1.0.10 — rangement partagé des boutons de carte des scripts de DrSlump34.
     // Copie IDENTIQUE dans chaque script (source : Projets/DSX-Dock/dsx-dock.js ; contrôle :
     // node Projets/DSX-Dock/verifier-copies.js). Ne pas modifier ici : modifier la source, puis recopier.
     //
@@ -3172,7 +3182,7 @@
     //  - Le VRAI élément est déplacé, jamais recréé : ses écouteurs suivent.
     //  - Priorité pour rester visible : actif, puis épinglé (📌 dans le panneau), puis ordre fixe (identifiant).
     const dsxDock = (() => {
-        const V = '1.0.9';
+        const V = '1.0.10';
         const cmp = (a, b) => {
             const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number);
             for (let i = 0; i < 3; i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d < 0 ? -1 : 1; }
@@ -3266,6 +3276,14 @@ html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) .overlay
 html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]) .overlay-buttons-container :is([data-dsx-actif="1"], .actif, .on) > [data-dsx-boite]:not(#dsx-s1):not(#dsx-s2):not(#dsx-s3) { background: rgba(138,180,248,.24) !important; }
 html[wz-theme="dark"]:not([data-wme-studio]) .overlay-buttons-container [data-dsx-boite]:is([data-dsx-actif="1"], .actif, .on, :has(.actif, .on)):not(#dsx-s1):not(#dsx-s2):not(#dsx-s3),
 html[wz-theme="dark"]:not([data-wme-studio]) .overlay-buttons-container :is([data-dsx-actif="1"], .actif, .on) > [data-dsx-boite]:not(#dsx-s1):not(#dsx-s2):not(#dsx-s3) { background: #394457 !important; }
+/* 1.0.10 — Bouton « en cours d'usage » : un ANNEAU en plus du fond teinté. Le fond seul ne se distinguait presque pas
+   (#e3f2fd sur blanc : 1,14:1) ; charte commune des scripts, décision de l'auteur du 15/12/2026. Couleur par thème. */
+html[data-wme-studio], html[wz-theme="dark"] { --dsx-anneau: #1565c0; }
+html:is([data-wme-studio-theme="dark"],[data-wme-studio-theme="black"]), html[wz-theme="dark"]:not([data-wme-studio]) { --dsx-anneau: #8ab4f8; }
+html:is([data-wme-studio], [wz-theme="dark"]) .overlay-buttons-container [data-dsx-boite]:is([data-dsx-actif="1"], .actif, .on, :has(.actif, .on)):not(#dsx-s1):not(#dsx-s2):not(#dsx-s3),
+html:is([data-wme-studio], [wz-theme="dark"]) .overlay-buttons-container :is([data-dsx-actif="1"], .actif, .on) > [data-dsx-boite]:not(#dsx-s1):not(#dsx-s2):not(#dsx-s3) { box-shadow: inset 0 0 0 2px var(--dsx-anneau) !important; }
+html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-container [data-dsx-boite]:is([data-dsx-actif="1"], .actif, .on, :has(.actif, .on)):not(#dsx-s1):not(#dsx-s2):not(#dsx-s3),
+html[data-wme-studio]:not([data-wme-studio-compact="on"]) .overlay-buttons-container :is([data-dsx-actif="1"], .actif, .on) > [data-dsx-boite]:not(#dsx-s1):not(#dsx-s2):not(#dsx-s3) { box-shadow: inset 0 0 0 2px var(--dsx-anneau), var(--wme-studio-shadow, 0 2px 6px rgba(0,0,0,.3)) !important; }
 /* 1.0.7 — Dans le panneau « ⋯ », les icônes sont posées à plat, sans fond ni ombre, quel que soit le script :
    Magic Wand et Data Layers y gardaient leur carré blanc (vu le 12/12/2026). */
 #dsx-panneau [data-dsx-dock]:not(#dsx-s1):not(#dsx-s2), #dsx-panneau [data-dsx-dock]:not(#dsx-s1):not(#dsx-s2) > button { background: transparent !important; box-shadow: none !important; border-color: transparent !important; }
